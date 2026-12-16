@@ -12,6 +12,7 @@ import { relatedToolsMap } from "@/lib/site";
 import {
   absoluteUrl,
   buildPageMetadata,
+  faqPageJsonLd,
   webApplicationJsonLd,
 } from "@/lib/seo/metadata";
 import { normalizeRegistration } from "@/lib/vehicle/registration";
@@ -99,27 +100,32 @@ export default async function CompareCarsPage({
           </div>
 
           <div>
-            <SectionHeading title="Frequently asked questions" className="mb-6" />
-            <FAQ
-              items={[
-                {
-                  question: "Can I compare any two registrations?",
-                  answer:
-                    "Yes, when official MOT history is available for both vehicles.",
-                },
-                {
-                  question: "Is the buyer score official?",
-                  answer:
-                    "No. AutoViewer Buyer Score is an internal indication from available history, not a mechanical inspection.",
-                },
-              ]}
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify(faqPageJsonLd(compareFaqs)),
+              }}
             />
+            <SectionHeading title="Frequently asked questions" className="mb-6" />
+            <FAQ items={compareFaqs} />
           </div>
         </Container>
       </section>
     </>
   );
 }
+
+const compareFaqs = [
+  {
+    question: "Can I compare any two registrations?",
+    answer: "Yes, when official MOT history is available for both vehicles.",
+  },
+  {
+    question: "Is the buyer score official?",
+    answer:
+      "No. AutoViewer Buyer Score is an internal indication from available history, not a mechanical inspection.",
+  },
+];
 
 function ExampleCompare() {
   const left = getMockVehicle("AV19SWF");

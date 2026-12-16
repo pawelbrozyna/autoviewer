@@ -11,6 +11,7 @@ import {
 import { DvlaLookupReport } from "@/components/vehicle/DvlaLookupReport";
 import { VehicleSearchForm } from "@/components/vehicle/VehicleSearchForm";
 import type { CheckSource } from "@/lib/analytics";
+import { faqPageJsonLd } from "@/lib/seo/metadata";
 import { relatedToolsMap } from "@/lib/site";
 
 export function CheckerLandingPage({
@@ -112,6 +113,12 @@ export function CheckerLandingPage({
         </div>
 
         <div>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(faqPageJsonLd(faqs)),
+            }}
+          />
           <SectionHeading title="Frequently asked questions" />
           <FAQ items={faqs} />
         </div>
