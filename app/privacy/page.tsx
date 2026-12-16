@@ -26,12 +26,12 @@ export default function PrivacyPage() {
         </h1>
 
         <div className="prose-av mt-4 md:mt-5">
-          <p>Last updated: 13 September 2026</p>
+          <p>Last updated: 16 December 2026</p>
           <p>
             This policy explains how AutoViewer processes information when you
             use{" "}
-            <a href="https://autoviewer.co.uk">autoviewer.co.uk</a>. It is written
-            for the current website implementation.
+            <a href="https://www.autoviewer.co.uk">www.autoviewer.co.uk</a>. It is
+            written for the current website implementation.
           </p>
 
           <h2>Who we are</h2>
@@ -61,7 +61,9 @@ export default function PrivacyPage() {
           <p>
             The AutoViewer application does not build a personal account profile
             of your searches. Checks are processed to return results for that
-            request.
+            request. A successful result may be kept for up to 12 hours, keyed by
+            registration, so the same check is not requested again. That store is
+            not a cookie and is not tied to a user account.
           </p>
 
           <h3>Official vehicle-data sources</h3>
@@ -98,6 +100,13 @@ export default function PrivacyPage() {
             also be checked and is not used for ordinary correspondence.
           </p>
 
+          <h3>Free report by email</h3>
+          <p>
+            If you ask us to email a free report, we process the email address
+            you enter and the registration it relates to, then send that message
+            through our email provider.
+          </p>
+
           <h3>Technical and hosting data</h3>
           <p>
             The website is hosted by Vercel. Like most websites, hosting and
@@ -110,7 +119,10 @@ export default function PrivacyPage() {
           <h2>How we use information</h2>
           <ul>
             <li>to provide vehicle checks and related tools</li>
+            <li>to email a free report when you ask for one</li>
+            <li>to take payment for a Full Report</li>
             <li>to respond to contact messages</li>
+            <li>to limit abusive or excessive use</li>
             <li>to keep the website secure and working</li>
             <li>
               to understand aggregate site usage through Google Analytics 4, as
@@ -172,7 +184,16 @@ export default function PrivacyPage() {
           <ul>
             <li>Vercel, for website hosting and related infrastructure</li>
             <li>DVLA and/or DVSA, for vehicle data requests</li>
-            <li>Google, for GA4 measurement and for delivering contact-form email</li>
+            <li>Google, for GA4 measurement</li>
+            <li>our email provider, for contact messages and free report emails</li>
+            <li>
+              Stripe, for Full Report payments. Card details are entered on
+              Stripe. AutoViewer does not store the card number.
+            </li>
+            <li>
+              Upstash, for the short-lived vehicle-check store and for daily
+              limit counters
+            </li>
           </ul>
           <p>
             Those organisations process information under their own systems and
@@ -181,9 +202,11 @@ export default function PrivacyPage() {
 
           <h2>Retention</h2>
           <p>
-            Vehicle checks are processed to return results for the request. The
-            current AutoViewer application does not keep a long-term personal
-            search history account for users.
+            Vehicle checks are processed to return results for the request. A
+            successful result may be kept for up to 12 hours. Counts used to
+            limit checks and free report emails, including IP address and email
+            address, are kept until the end of that UTC day. The application does
+            not keep a long-term personal search history account for users.
           </p>
           <p>
             Contact-form messages are received by email. We have not published a

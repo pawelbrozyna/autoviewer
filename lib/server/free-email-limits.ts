@@ -129,12 +129,7 @@ async function tryConsumeFileStore(input: {
       const emailCount = store.byEmail[input.email] ?? 0;
       const regEmailCount = store.byRegEmail[input.regEmailKey] ?? 0;
 
-      if (
-        store.global >= FREE_EMAIL_GLOBAL_MAX_PER_DAY ||
-        ipCount >= FREE_EMAIL_MAX_PER_IP ||
-        emailCount >= FREE_EMAIL_MAX_PER_ADDRESS ||
-        regEmailCount >= FREE_EMAIL_MAX_PER_REG_EMAIL
-      ) {
+      if (fileStoreExceeded(store, input)) {
         allowed = false;
         return;
       }
@@ -240,15 +235,100 @@ function normalizeRegistration(value: string): string {
   return value.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
 }
 
-export function getRequestIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) {
-    const first = forwarded.split(",")[0]?.trim();
-    if (first) return first.slice(0, 64);
-  }
+type HeaderSource = { get(name: string): string | null };
+
+/** Prefer the platform IP. The first X-Forwarded-For value can be spoofed. */
+export function getRequestIp(request: { headers: HeaderSource }): string {
   const realIp = request.headers.get("x-real-ip")?.trim();
   if (realIp) return realIp.slice(0, 64);
+
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    const hops = forwarded
+      .split(",")
+      .map((part) => part.trim())
+      .filter(Boolean);
+    const last = hops[hops.length - 1];
+    if (last) return last.slice(0, 64);
+  }
+
   return "unknown";
+}
+
+function prepareFreeEmail(input: {
+  ip: string;
+  email: string;
+  registration: string;
+}): { ip: string; email: string; regEmailKey: string } | "bypass" {
+  const email = input.email.trim().toLowerCase();
+  if (FREE_EMAIL_LIMIT_BYPASS.has(email)) return "bypass";
+
+  const ip = input.ip.trim() || "unknown";
+  const registration = normalizeRegistration(input.registration);
+  return { ip, email, regEmailKey: `${registration}|${email}` };
+}
+
+function fileStoreExceeded(
+  store: DayStore,
+  input: { ip: string; email: string; regEmailKey: string },
+): boolean {
+  return (
+    store.global >= FREE_EMAIL_GLOBAL_MAX_PER_DAY ||
+    (store.byIp[input.ip] ?? 0) >= FREE_EMAIL_MAX_PER_IP ||
+    (store.byEmail[input.email] ?? 0) >= FREE_EMAIL_MAX_PER_ADDRESS ||
+    (store.byRegEmail[input.regEmailKey] ?? 0) >= FREE_EMAIL_MAX_PER_REG_EMAIL
+  );
+}
+
+async function peekFileStore(input: {
+  ip: string;
+  email: string;
+  regEmailKey: string;
+}): Promise<boolean> {
+  const store = await readFileStore();
+  return !fileStoreExceeded(store, input);
+}
+
+async function peekRedisStore(input: {
+  ip: string;
+  email: string;
+  regEmailKey: string;
+}): Promise<boolean> {
+  const redis = getRedis();
+  if (!redis) return false;
+
+  const day = utcDayKey();
+  const current = await redis.mget<number[]>([
+    `${KEY_PREFIX}:${day}:global`,
+    `${KEY_PREFIX}:${day}:ip:${input.ip}`,
+    `${KEY_PREFIX}:${day}:email:${input.email}`,
+    `${KEY_PREFIX}:${day}:reg-email:${input.regEmailKey}`,
+  ]);
+
+  return !(
+    asCount(current[0]) >= FREE_EMAIL_GLOBAL_MAX_PER_DAY ||
+    asCount(current[1]) >= FREE_EMAIL_MAX_PER_IP ||
+    asCount(current[2]) >= FREE_EMAIL_MAX_PER_ADDRESS ||
+    asCount(current[3]) >= FREE_EMAIL_MAX_PER_REG_EMAIL
+  );
+}
+
+/** True when another free report email would still be allowed. Does not record a send. */
+export async function isFreeReportEmailAllowed(input: {
+  ip: string;
+  email: string;
+  registration: string;
+}): Promise<boolean> {
+  const prepared = prepareFreeEmail(input);
+  if (prepared === "bypass") return true;
+
+  try {
+    if (shouldUseFileStore()) return await peekFileStore(prepared);
+    return await peekRedisStore(prepared);
+  } catch (error) {
+    console.error("Free email limit check failed.", error);
+    return false;
+  }
 }
 
 /**
@@ -262,19 +342,14 @@ export async function tryConsumeFreeReportEmail(input: {
   email: string;
   registration: string;
 }): Promise<boolean> {
-  const email = input.email.trim().toLowerCase();
-  if (FREE_EMAIL_LIMIT_BYPASS.has(email)) return true;
-
-  const ip = input.ip.trim() || "unknown";
-  const registration = normalizeRegistration(input.registration);
-  const regEmailKey = `${registration}|${email}`;
-  const payload = { ip, email, regEmailKey };
+  const prepared = prepareFreeEmail(input);
+  if (prepared === "bypass") return true;
 
   try {
     if (shouldUseFileStore()) {
-      return await tryConsumeFileStore(payload);
+      return await tryConsumeFileStore(prepared);
     }
-    return await tryConsumeRedisStore(payload);
+    return await tryConsumeRedisStore(prepared);
   } catch (error) {
     console.error("Free email limit store update failed.", error);
     return false;

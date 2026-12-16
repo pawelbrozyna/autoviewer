@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import {
   CHECKOUT_DATA_AVAILABILITY_NOTE,
+  FULL_REPORT_REFUND_NOTE,
   FULL_REPORT_CHECKOUT_PATH,
   FULL_REPORT_PRICE,
   isFullReportEligible,
@@ -178,7 +179,13 @@ export function FullReportUpsellCard({
             eligible ? "text-[#3b4a63]" : "text-[#6b7a90]"
           }`}
         >
-          {eligible ? CHECKOUT_DATA_AVAILABILITY_NOTE : FULL_REPORT_UNAVAILABLE_REASON}
+          {eligible ? (
+            <>
+              {CHECKOUT_DATA_AVAILABILITY_NOTE} {FULL_REPORT_REFUND_NOTE}
+            </>
+          ) : (
+            FULL_REPORT_UNAVAILABLE_REASON
+          )}
         </p>
       </div>
     </section>

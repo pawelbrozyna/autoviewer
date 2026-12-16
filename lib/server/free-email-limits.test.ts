@@ -25,8 +25,47 @@ async function main() {
   const {
     FREE_EMAIL_GLOBAL_MAX_PER_DAY,
     FREE_EMAIL_MAX_PER_IP,
+    getRequestIp,
+    isFreeReportEmailAllowed,
     tryConsumeFreeReportEmail,
   } = await import("./free-email-limits");
+
+  assert.equal(
+    getRequestIp(
+      new Request("https://autoviewer.co.uk", {
+        headers: {
+          "x-real-ip": "192.0.2.10",
+          "x-forwarded-for": "198.51.100.1, 203.0.113.5",
+        },
+      }),
+    ),
+    "192.0.2.10",
+  );
+  assert.equal(
+    getRequestIp(
+      new Request("https://autoviewer.co.uk", {
+        headers: { "x-forwarded-for": "198.51.100.1, 192.0.2.20" },
+      }),
+    ),
+    "192.0.2.20",
+  );
+  assert.equal(
+    await isFreeReportEmailAllowed({
+      ip: "203.0.113.9",
+      email: "peek@example.com",
+      registration: "PE11KAA",
+    }),
+    true,
+  );
+  assert.equal(
+    await tryConsumeFreeReportEmail({
+      ip: "203.0.113.9",
+      email: "peek@example.com",
+      registration: "PE11KAA",
+    }),
+    true,
+    "checking the limit does not use up a send",
+  );
 
   const ip = "203.0.113.7";
   const registration = "V1NTH";

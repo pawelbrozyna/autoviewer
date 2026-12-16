@@ -17,6 +17,8 @@ export const DATA_AVAILABILITY_NOTE =
   "Data availability: Some vehicle information may not be recorded or available from our data sources.";
 export const CHECKOUT_DATA_AVAILABILITY_NOTE =
   "Data availability varies by vehicle. Some information may not be available for every registration.";
+export const FULL_REPORT_REFUND_NOTE =
+  "Supplied immediately. By paying you agree supply starts now, so the 14-day cancellation right ends. No refund once the report is provided.";
 
 export const CHECKOUT_SOURCES = ["vehicle", "example", "full-report", "home"] as const;
 export type CheckoutSource = (typeof CHECKOUT_SOURCES)[number];

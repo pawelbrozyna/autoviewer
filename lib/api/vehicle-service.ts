@@ -35,12 +35,27 @@ import {
   rewriteVehicleDateYear,
   yearFromVehicleDate,
 } from "@/lib/vehicle/year";
+import { getRequestIp } from "@/lib/server/free-email-limits";
+import {
+  LOOKUP_LIMIT_MESSAGE,
+  tryConsumeVehicleLookup,
+} from "@/lib/server/lookup-limits";
 import {
   isDvlaKeyPaused,
   pauseDvlaKey,
   readCachedVehicleLookup,
   writeCachedVehicleLookup,
 } from "@/lib/server/vehicle-lookup-cache";
+
+/** HTTP requests have an IP. CLI scripts do not, and are not limited. */
+async function requestClientIp(): Promise<string | null> {
+  try {
+    const { headers } = await import("next/headers");
+    return getRequestIp({ headers: await headers() });
+  } catch {
+    return null;
+  }
+}
 
 /** Demo records must never answer a real lookup in production. */
 function isMockModeEnabled(): boolean {
@@ -138,6 +153,17 @@ export async function lookupVehicle(
 
   const cached = await readCachedVehicleLookup(registration);
   if (cached) return cached;
+
+  const clientIp = await requestClientIp();
+  if (clientIp && !(await tryConsumeVehicleLookup(clientIp))) {
+    return {
+      ok: false,
+      error: {
+        code: "RATE_LIMITED",
+        message: LOOKUP_LIMIT_MESSAGE,
+      },
+    };
+  }
 
   try {
     let detailsPart: ReturnType<typeof mapDvlaToDetails> | null = null;

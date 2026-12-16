@@ -7,6 +7,7 @@ import {
 import {
   FREE_EMAIL_LIMIT_MESSAGE,
   getRequestIp,
+  isFreeReportEmailAllowed,
   tryConsumeFreeReportEmail,
 } from "@/lib/server/free-email-limits";
 import {
@@ -58,11 +59,31 @@ export async function POST(request: Request) {
         { status: 400 },
       );
     }
+    const ip = getRequestIp(request);
+    const emailAllowed = await isFreeReportEmailAllowed({
+      ip,
+      email,
+      registration: requestedRegistration,
+    });
+    if (!emailAllowed) {
+      return NextResponse.json(
+        { error: FREE_EMAIL_LIMIT_MESSAGE },
+        { status: 429 },
+      );
+    }
+
     const result = await lookupVehicle(requestedRegistration);
     if (!result.ok) {
       return NextResponse.json(
         { error: result.error.message },
-        { status: result.error.code === "NOT_FOUND" ? 404 : 502 },
+        {
+          status:
+            result.error.code === "NOT_FOUND"
+              ? 404
+              : result.error.code === "RATE_LIMITED"
+                ? 429
+                : 502,
+        },
       );
     }
     vehicle = result.data;

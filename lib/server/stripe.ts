@@ -102,7 +102,7 @@ export async function createFullReportCheckoutSession({
     },
     custom_text: {
       submit: {
-        message: `One-off payment for the AutoViewer Full Vehicle Report${vehicleSuffix}. No subscription.`,
+        message: `One-off payment for the AutoViewer Full Vehicle Report${vehicleSuffix}. Supplied immediately. By paying you agree supply starts now and the 14-day cancellation right ends. No refund once the report is provided. No subscription.`,
       },
     },
     line_items: [

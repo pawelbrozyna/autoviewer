@@ -26,12 +26,30 @@ export default function TermsPage() {
         </h1>
 
         <div className="prose-av mt-4 md:mt-5">
-          <p>Last updated: 15 October 2026</p>
+          <p>Last updated: 16 December 2026</p>
           <h2>Service</h2>
           <p>
             AutoViewer provides tools to help users review vehicle-related
             information. Results depend on available data sources and may be
             incomplete, delayed or unavailable.
+          </p>
+          <h2>Paid reports</h2>
+          <p>
+            A Full Report costs £7.99. It is a one-off digital report, not a
+            subscription, and it is supplied immediately after payment.
+          </p>
+          <p>
+            By paying, you agree that supply starts immediately and that the
+            14-day cancellation right ends for that report.
+          </p>
+          <p>
+            There is no refund once the report has been provided. Supplying it
+            uses paid data from our suppliers, and that cost is incurred when the
+            report is provided.
+          </p>
+          <p>
+            If we take payment and do not provide the report, or if the same
+            report is charged twice, contact us and we will refund that payment.
           </p>
           <h2>No affiliation</h2>
           <p>
