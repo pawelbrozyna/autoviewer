@@ -21,8 +21,7 @@ import {
   FREE_ADVISORY_LIMIT,
   FREE_MILEAGE_LIMIT,
   FREE_SPEC_LIMIT,
-  advisoryRowsForPdf,
-  collectAdvisories,
+  buildReportNotes,
   mileageRowsForPdf,
   motRowsForFreePdf,
 } from "@/lib/reports/pdf-limits";
@@ -238,6 +237,14 @@ function motResultColor(result: string) {
   return "text-warning";
 }
 
+function noteBadgeClass(badge: string) {
+  if (badge === "MAJOR" || badge === "DANGEROUS") return "bg-danger-bg text-danger";
+  if (badge === "BUYER SCORE" || badge === "DATA NOTE" || badge === "OTHER") {
+    return "bg-[#ecf0f5] text-navy";
+  }
+  return "bg-warning-bg text-warning";
+}
+
 function SectionCard({
   title,
   children,
@@ -414,40 +421,7 @@ export function FreeReportHtml({
     ),
     FREE_MILEAGE_LIMIT,
   );
-  const advisoryItems = collectAdvisories(vehicle);
-  const advisorySource = [
-    ...(advisoryItems.length > 0
-      ? advisoryItems
-      : [
-          {
-            date: "",
-            type: "No advisories recorded",
-            text: "No MOT advisories are shown in the available history.",
-          },
-        ]),
-    ...(vehicle.recalls.dataAvailable !== false && vehicle.recalls.hasOpenRecalls
-      ? vehicle.recalls.items.map((item) => ({
-          date: item.date ?? "",
-          type: "Open recall",
-          text: item.title,
-        }))
-      : []),
-    ...(vehicle.buyerScore?.score != null
-      ? [
-          {
-            date: "",
-            type: `Buyer Score ${vehicle.buyerScore.score}/100`,
-            text: vehicle.buyerScore.label ?? "Available history assessed",
-          },
-        ]
-      : []),
-    ...vehicle.dataQuality.notes.slice(0, 2).map((note) => ({
-      date: "",
-      type: "Data note",
-      text: note,
-    })),
-  ];
-  const advisorySlice = advisoryRowsForPdf(advisorySource, FREE_ADVISORY_LIMIT);
+  const reportNotes = buildReportNotes(vehicle, FREE_ADVISORY_LIMIT);
   const specifications = [
     ["Colour", details.colour],
     [
@@ -1036,46 +1010,137 @@ export function FreeReportHtml({
               marginTopPt={0}
               headerExtra={<ReportIcon name="warning" sizePt={14} />}
             >
-              {advisorySlice.shown.map((item, index) => (
-                <div
-                  key={`${item.type}-${item.text}-${index}`}
-                  className={`flex items-start ${
-                    index > 0 ? "border-t border-[#f0d9a0]/70" : ""
-                  }`}
+              <div style={{ paddingBottom: pt(4) }}>
+                <p
+                  className="font-bold uppercase tracking-[0.04em] text-muted"
                   style={{
-                    minHeight: pt(30),
-                    gap: pt(8),
-                    paddingInline: pt(12),
-                    paddingBlock: pt(6),
+                    fontSize: pt(7),
+                    paddingInline: pt(10),
+                    paddingTop: pt(6),
+                    paddingBottom: pt(2),
                   }}
                 >
-                  <ReportIcon name="warning" sizePt={15} />
-                  <div className="min-w-0">
-                    <p
-                      className="font-bold leading-tight text-navy"
-                      style={{ fontSize: pt(8.4) }}
-                    >
-                      {item.type}
-                    </p>
-                    <p
-                      className="leading-snug text-muted"
-                      style={{ marginTop: pt(2), fontSize: pt(7.3) }}
-                    >
-                      {item.date
-                        ? `${item.text} - ${formatPdfDate(item.date)}`
-                        : item.text}
-                    </p>
-                  </div>
-                </div>
-              ))}
-              {advisorySlice.note ? (
-                <p
-                  className="border-t border-[#f0d9a0]/70 px-3 py-2 text-muted"
-                  style={{ fontSize: pt(7.2) }}
-                >
-                  {advisorySlice.note}
+                  MOT history
                 </p>
-              ) : null}
+                {reportNotes.motEmpty ? (
+                  <p
+                    className="leading-snug text-muted"
+                    style={{
+                      fontSize: pt(7.4),
+                      paddingInline: pt(10),
+                      paddingBottom: pt(3),
+                    }}
+                  >
+                    {reportNotes.motEmpty}
+                  </p>
+                ) : (
+                  reportNotes.motGroups.map((group, groupIndex) => (
+                    <div
+                      key={`${group.dateLabel ?? "mot"}-${groupIndex}`}
+                      style={{ breakInside: "avoid" }}
+                    >
+                      {group.dateLabel ? (
+                        <p
+                          className="font-bold leading-none text-navy"
+                          style={{
+                            fontSize: pt(8),
+                            paddingInline: pt(10),
+                            paddingTop: pt(3),
+                            paddingBottom: pt(1),
+                          }}
+                        >
+                          {group.dateLabel}
+                        </p>
+                      ) : null}
+                      {group.items.map((item, index) => (
+                        <div
+                          key={`${item.badge}-${item.text}-${index}`}
+                          className="flex items-start"
+                          style={{
+                            gap: pt(5),
+                            paddingInline: pt(10),
+                            paddingTop: pt(1),
+                            paddingBottom: pt(2),
+                          }}
+                        >
+                          <span
+                            className={`shrink-0 rounded-[2px] font-bold leading-none ${noteBadgeClass(item.badge)}`}
+                            style={{
+                              fontSize: pt(6.2),
+                              paddingInline: pt(3),
+                              paddingBlock: pt(2),
+                            }}
+                          >
+                            {item.badge}
+                          </span>
+                          <p
+                            className="min-w-0 leading-snug text-muted"
+                            style={{ fontSize: pt(7.4) }}
+                          >
+                            {item.text}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  ))
+                )}
+                {reportNotes.motHiddenNote ? (
+                  <p
+                    className="text-muted"
+                    style={{
+                      fontSize: pt(7.2),
+                      paddingInline: pt(10),
+                      paddingBottom: pt(3),
+                    }}
+                  >
+                    {reportNotes.motHiddenNote}
+                  </p>
+                ) : null}
+                {reportNotes.otherNotes.length > 0 ? (
+                  <div className="border-t border-[#f0d9a0]/70">
+                    <p
+                      className="font-bold uppercase tracking-[0.04em] text-muted"
+                      style={{
+                        fontSize: pt(7),
+                        paddingInline: pt(10),
+                        paddingTop: pt(6),
+                        paddingBottom: pt(2),
+                      }}
+                    >
+                      Other vehicle notes
+                    </p>
+                    {reportNotes.otherNotes.map((item, index) => (
+                      <div
+                        key={`${item.badge}-${index}`}
+                        className="flex items-start"
+                        style={{
+                          gap: pt(5),
+                          paddingInline: pt(10),
+                          paddingTop: pt(1),
+                          paddingBottom: pt(2),
+                        }}
+                      >
+                        <span
+                          className={`shrink-0 rounded-[2px] font-bold leading-none ${noteBadgeClass(item.badge)}`}
+                          style={{
+                            fontSize: pt(6.2),
+                            paddingInline: pt(3),
+                            paddingBlock: pt(2),
+                          }}
+                        >
+                          {item.badge}
+                        </span>
+                        <p
+                          className="min-w-0 leading-snug text-muted"
+                          style={{ fontSize: pt(7.4) }}
+                        >
+                          {item.text}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
             </SectionCard>
           </div>
 

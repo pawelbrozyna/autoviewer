@@ -16,6 +16,7 @@ export function VehicleReportSection({
   className = "",
   footer = null,
   notice = null,
+  openCardOnArrival = false,
 }: {
   vehicle: VehicleRecord;
   eyebrow: string;
@@ -26,6 +27,7 @@ export function VehicleReportSection({
   className?: string;
   footer?: React.ReactNode;
   notice?: React.ReactNode;
+  openCardOnArrival?: boolean;
 }) {
   const Heading = headingLevel;
 
@@ -36,7 +38,7 @@ export function VehicleReportSection({
       <Container>
         {notice}
         <div className="relative mb-4 grid gap-4 md:mb-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
-          <MobileVehicleCard vehicle={vehicle} />
+          <MobileVehicleCard vehicle={vehicle} openOnArrival={openCardOnArrival} />
           <div className="text-left max-md:max-w-[min(80%,calc(100%-74px))]">
             <p className="eyebrow">{eyebrow}</p>
             <Heading className="heading-section mt-2 md:whitespace-nowrap">
@@ -88,6 +90,7 @@ export function LiveVehicleReportSection({
       ownersLabel={vehicle.summary.isDemo ? "2" : null}
       className={className}
       notice={notice}
+      openCardOnArrival
       footer={
         <>
           <FullReportUpsellCard

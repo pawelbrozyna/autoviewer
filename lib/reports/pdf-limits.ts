@@ -70,6 +70,105 @@ export function mileageRowsForPdf<T>(
   );
 }
 
+/** Short group header, for example "02 Oct 2026". Month-only values omit the day. */
+export function shortAdvisoryDate(value?: string | null): string | null {
+  if (!value) return null;
+  const date = new Date(value.length === 7 ? `${value}-01T12:00:00Z` : value);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat("en-GB", {
+    day: value.length === 7 ? undefined : "2-digit",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(date);
+}
+
+export interface AdvisoryDateGroup<T> {
+  dateLabel: string | null;
+  items: T[];
+}
+
+/** Keep the existing row order. Adjacent rows that share a date become one group. */
+export function groupAdvisoriesByDate<T extends { date?: string | null }>(
+  items: T[],
+): AdvisoryDateGroup<T>[] {
+  const groups: AdvisoryDateGroup<T>[] = [];
+  for (const item of items) {
+    const dateLabel = shortAdvisoryDate(item.date);
+    const last = groups[groups.length - 1];
+    if (last && last.dateLabel === dateLabel) last.items.push(item);
+    else groups.push({ dateLabel, items: [item] });
+  }
+  return groups;
+}
+
+export const MOT_NOTES_EMPTY =
+  "No MOT advisories recorded in the available history.";
+
+export interface ReportNoteItem {
+  badge: string;
+  text: string;
+  date?: string | null;
+}
+
+export interface ReportNotesSection {
+  motGroups: AdvisoryDateGroup<ReportNoteItem>[];
+  motEmpty: string | null;
+  motHiddenNote: string | null;
+  otherNotes: ReportNoteItem[];
+}
+
+function motBadge(type: string): string {
+  if (type === "ADVISORY" || type === "MAJOR" || type === "DANGEROUS") return type;
+  if (type === "MINOR" || type === "PRS") return type;
+  return "OTHER";
+}
+
+/**
+ * MOT defects stay in dated groups. Recalls, buyer score and data notes stay
+ * in a separate list so they are not presented as MOT advisories.
+ */
+export function buildReportNotes(
+  vehicle: VehicleRecord,
+  motLimit: number,
+): ReportNotesSection {
+  const motItems: ReportNoteItem[] = collectAdvisories(vehicle).map((item) => ({
+    badge: motBadge(item.type),
+    text: item.text,
+    date: item.date,
+  }));
+  const motSlice = advisoryRowsForPdf(motItems, motLimit);
+  const otherNotes: ReportNoteItem[] = [
+    ...(vehicle.recalls.dataAvailable !== false && vehicle.recalls.hasOpenRecalls
+      ? vehicle.recalls.items.map((item) => ({
+          badge: "RECALL",
+          text: item.title,
+        }))
+      : []),
+    ...(vehicle.buyerScore?.score != null
+      ? [
+          {
+            badge: "BUYER SCORE",
+            text: `${vehicle.buyerScore.score}/100 - ${vehicle.buyerScore.label ?? "Available history assessed"}`,
+          },
+        ]
+      : []),
+    ...vehicle.dataQuality.notes.slice(0, 2).map((note) => ({
+      badge: "DATA NOTE",
+      text: note,
+    })),
+  ];
+  return {
+    motGroups: groupAdvisoriesByDate(motSlice.shown),
+    motEmpty: motItems.length === 0 ? MOT_NOTES_EMPTY : null,
+    motHiddenNote:
+      motSlice.hidden > 0
+        ? `+ ${motSlice.hidden} further MOT advisories in the online report`
+        : null,
+    otherNotes,
+  };
+}
+
 export function advisoryRowsForPdf<T>(
   rows: T[],
   limit: number,

@@ -15,8 +15,7 @@ import {
   FREE_ADVISORY_LIMIT,
   FREE_MILEAGE_LIMIT,
   FREE_SPEC_LIMIT,
-  advisoryRowsForPdf,
-  collectAdvisories,
+  buildReportNotes,
   mileageRowsForPdf,
   motRowsForFreePdf,
 } from "@/lib/reports/pdf-limits";
@@ -57,6 +56,7 @@ const INFO = rgb(0.09, 0.27, 0.51);
 const AMBER_BODY_BG = rgb(1, 0.992, 0.978);
 const AMBER_HEADER_BG = rgb(1, 0.96, 0.84);
 const YELLOW = rgb(0.98, 0.8, 0.14);
+const RED = rgb(0.75, 0.1, 0.12);
 const WHITE = rgb(1, 1, 1);
 const BLACK = rgb(0, 0, 0);
 
@@ -108,6 +108,88 @@ function fitText(
     value = value.slice(0, -1);
   }
   return `${value.trim()}...`;
+}
+
+function wrapText(
+  text: string,
+  font: PDFFont,
+  size: number,
+  maxWidth: number,
+): string[] {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return [""];
+  const lines: string[] = [];
+  let line = "";
+  const placeWord = (word: string, width: number) => {
+    if (font.widthOfTextAtSize(word, size) <= width) {
+      line = word;
+      return;
+    }
+    let chunk = "";
+    for (const char of word) {
+      const next = chunk + char;
+      if (font.widthOfTextAtSize(next, size) <= width) chunk = next;
+      else {
+        if (chunk) lines.push(chunk);
+        chunk = char;
+      }
+    }
+    line = chunk;
+  };
+  for (const word of words) {
+    const next = line ? `${line} ${word}` : word;
+    if (font.widthOfTextAtSize(next, size) <= maxWidth) line = next;
+    else {
+      if (line) lines.push(line);
+      line = "";
+      placeWord(word, maxWidth);
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function wrapAdvisoryLines(
+  text: string,
+  font: PDFFont,
+  size: number,
+  firstWidth: number,
+  restWidth: number,
+): string[] {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return [""];
+  const lines: string[] = [];
+  let line = "";
+  let limit = firstWidth;
+  const placeWord = (word: string) => {
+    if (font.widthOfTextAtSize(word, size) <= limit) {
+      line = word;
+      return;
+    }
+    let chunk = "";
+    for (const char of word) {
+      const next = chunk + char;
+      if (font.widthOfTextAtSize(next, size) <= limit) chunk = next;
+      else {
+        if (chunk) lines.push(chunk);
+        chunk = char;
+        limit = restWidth;
+      }
+    }
+    line = chunk;
+  };
+  for (const word of words) {
+    const next = line ? `${line} ${word}` : word;
+    if (font.widthOfTextAtSize(next, size) <= limit) line = next;
+    else {
+      if (line) lines.push(line);
+      line = "";
+      limit = restWidth;
+      placeWord(word);
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
 }
 
 function formatDate(value?: string | null): string {
@@ -1421,7 +1503,7 @@ export async function generateVehicleReportPdf(
     });
   }
 
-  const advisoryItems = collectAdvisories(vehicle);
+  const reportNotes = buildReportNotes(vehicle, FREE_ADVISORY_LIMIT);
   const mileageSlice = mileageRowsForPdf(
     [...vehicle.mileageHistory].sort(
       (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
@@ -1429,41 +1511,6 @@ export async function generateVehicleReportPdf(
     FREE_MILEAGE_LIMIT,
   );
   const mileageRows = mileageSlice.shown;
-  const advisorySource = [
-    ...(advisoryItems.length > 0
-      ? advisoryItems
-      : [
-          {
-            date: "",
-            type: "No advisories recorded",
-            text: "No MOT advisories are shown in the available history.",
-          },
-        ]),
-    ...(vehicle.recalls.dataAvailable !== false &&
-    vehicle.recalls.hasOpenRecalls
-      ? vehicle.recalls.items.map((item) => ({
-          date: item.date ?? "",
-          type: "Open recall",
-          text: item.title,
-        }))
-      : []),
-    ...(vehicle.buyerScore?.score != null
-      ? [
-          {
-            date: "",
-            type: `Buyer Score ${vehicle.buyerScore.score}/100`,
-            text: vehicle.buyerScore.label ?? "Available history assessed",
-          },
-        ]
-      : []),
-    ...vehicle.dataQuality.notes.slice(0, 2).map((note) => ({
-      date: "",
-      type: "Data note",
-      text: note,
-    })),
-  ];
-  const advisorySlice = advisoryRowsForPdf(advisorySource, FREE_ADVISORY_LIMIT);
-  const advisoryPreview = advisorySlice.shown;
   const detailTop = motPanelBottom - 16;
   const halfWidth = (CONTENT_WIDTH - 12) / 2;
   const mileageHeaderHeight = 26;
@@ -1578,11 +1625,82 @@ export async function generateVehicleReportPdf(
 
   const specX = MARGIN + halfWidth + 12;
   const advisoryHeaderHeight = 26;
-  const advisoryRowHeight = 30;
+  const advisoryTextSize = 7.3;
+  const advisoryBadgeSize = 6.4;
+  const advisoryLineHeight = 9;
+  const advisoryDateHeight = 12;
+  const advisoryItemPad = 2;
+  const advisoryTextWidth = halfWidth - 22;
+  const layoutNoteItem = (badge: string, text: string) => {
+    const badgeWidth = bold.widthOfTextAtSize(badge, advisoryBadgeSize);
+    const inlineWidth = advisoryTextWidth - badgeWidth - 8;
+    const inline = inlineWidth >= 48;
+    const lines = inline
+      ? wrapAdvisoryLines(
+          text,
+          regular,
+          advisoryTextSize,
+          inlineWidth,
+          advisoryTextWidth,
+        )
+      : wrapText(text, regular, advisoryTextSize, advisoryTextWidth);
+    const lineCount = Math.max(1, lines.length) + (inline ? 0 : 1);
+    return {
+      kind: "item" as const,
+      badge,
+      lines,
+      inline,
+      badgeWidth,
+      height: advisoryItemPad * 2 + lineCount * advisoryLineHeight,
+    };
+  };
+  const noteBlocks = [
+    { kind: "heading" as const, text: "MOT history", height: 12 },
+    ...(reportNotes.motEmpty
+      ? [
+          {
+            kind: "message" as const,
+            lines: wrapText(
+              reportNotes.motEmpty,
+              regular,
+              advisoryTextSize,
+              advisoryTextWidth,
+            ),
+            height:
+              3 +
+              wrapText(reportNotes.motEmpty, regular, advisoryTextSize, advisoryTextWidth)
+                .length *
+                advisoryLineHeight,
+          },
+        ]
+      : reportNotes.motGroups.flatMap((group) => [
+          ...(group.dateLabel
+            ? [{ kind: "date" as const, text: group.dateLabel, height: advisoryDateHeight }]
+            : []),
+          ...group.items.map((item) => layoutNoteItem(item.badge, item.text)),
+        ])),
+    ...(reportNotes.motHiddenNote
+      ? [
+          {
+            kind: "message" as const,
+            lines: wrapText(reportNotes.motHiddenNote, regular, 7.2, advisoryTextWidth),
+            height:
+              3 +
+              wrapText(reportNotes.motHiddenNote, regular, 7.2, advisoryTextWidth).length *
+                8.5,
+          },
+        ]
+      : []),
+    ...(reportNotes.otherNotes.length > 0
+      ? [
+          { kind: "heading" as const, text: "Other vehicle notes", height: 14 },
+          ...reportNotes.otherNotes.map((item) => layoutNoteItem(item.badge, item.text)),
+        ]
+      : []),
+  ];
   const notesHeight =
     advisoryHeaderHeight +
-    Math.max(1, advisoryPreview.length) * advisoryRowHeight +
-    (advisorySlice.note ? 16 : 0);
+    noteBlocks.reduce((total, block) => total + block.height, 0);
   const notesBottom = detailTop - notesHeight;
   drawSection(page2, specX, notesBottom, halfWidth, notesHeight, {
     fill: AMBER_BODY_BG,
@@ -1640,70 +1758,70 @@ export async function generateVehicleReportPdf(
       typeof item[1] === "string" && item[1] !== "Not available",
   );
   const advisoryContentTop = detailTop - advisoryHeaderHeight;
-  advisoryPreview.forEach((item, index) => {
-    const centerY = rowCenterY(advisoryContentTop, index, advisoryRowHeight);
-    if (index > 0) {
-      drawInnerHLine(
-        page2,
-        specX,
-        advisoryContentTop - index * advisoryRowHeight,
-        halfWidth,
-      );
-    }
-    const hasWarningIcon = drawEmbeddedIcon(
-      page2,
-      embeddedIcons,
-      "warning",
-      specX + 11,
-      centerY - 7,
-      15,
-    );
-    if (!hasWarningIcon) {
-      page2.drawCircle({
-        x: specX + 18,
-        y: centerY,
-        size: 4,
-        color: AMBER,
-      });
-      page2.drawText("!", {
-        x: specX + 16.8,
-        y: textY(centerY, 5.5),
-        size: 5.5,
+  let advisoryY = advisoryContentTop;
+  for (const block of noteBlocks) {
+    if (block.kind === "heading") {
+      if (block.text === "Other vehicle notes") {
+        drawInnerHLine(page2, specX, advisoryY, halfWidth);
+      }
+      page2.drawText(block.text.toUpperCase(), {
+        x: specX + 10,
+        y: advisoryY - 9,
+        size: 6.6,
         font: bold,
-        color: WHITE,
+        color: MUTED,
+      });
+    } else if (block.kind === "message") {
+      block.lines.forEach((line, index) => {
+        page2.drawText(line, {
+          x: specX + 10,
+          y: advisoryY - 9 - index * advisoryLineHeight,
+          size: advisoryTextSize,
+          font: regular,
+          color: MUTED,
+        });
+      });
+    } else if (block.kind === "date") {
+      page2.drawText(block.text, {
+        x: specX + 10,
+        y: advisoryY - 10,
+        size: 8,
+        font: bold,
+        color: NAVY,
+      });
+    } else {
+      const badgeColor =
+        block.badge === "MAJOR" || block.badge === "DANGEROUS"
+          ? RED
+          : block.badge === "BUYER SCORE" ||
+              block.badge === "DATA NOTE" ||
+              block.badge === "OTHER"
+            ? NAVY
+            : AMBER;
+      const firstBaseline = advisoryY - advisoryItemPad - advisoryBadgeSize;
+      const textX = specX + 10;
+      page2.drawText(block.badge, {
+        x: textX,
+        y: firstBaseline,
+        size: advisoryBadgeSize,
+        font: bold,
+        color: badgeColor,
+      });
+      block.lines.forEach((line, lineIndex) => {
+        const lineOffset = block.inline ? lineIndex : lineIndex + 1;
+        page2.drawText(line, {
+          x:
+            block.inline && lineIndex === 0
+              ? textX + block.badgeWidth + 4
+              : textX,
+          y: firstBaseline - lineOffset * advisoryLineHeight,
+          size: advisoryTextSize,
+          font: regular,
+          color: MUTED,
+        });
       });
     }
-    page2.drawText(fitText(item.type, bold, 8.6, halfWidth - 48), {
-      x: specX + 30,
-      y: textY(centerY + 5, 8.6),
-      size: 8.6,
-      font: bold,
-      color: NAVY,
-    });
-    page2.drawText(
-      fitText(
-        item.date ? `${item.text} - ${formatDate(item.date)}` : item.text,
-        regular,
-        7.4,
-        halfWidth - 48,
-      ),
-      {
-        x: specX + 30,
-        y: textY(centerY - 6, 7.4),
-        size: 7.4,
-        font: regular,
-        color: MUTED,
-      },
-    );
-  });
-  if (advisorySlice.note) {
-    page2.drawText(advisorySlice.note, {
-      x: specX + 12,
-      y: notesBottom + 6,
-      size: 7.5,
-      font: regular,
-      color: MUTED,
-    });
+    advisoryY -= block.height;
   }
 
   const advisoryTop = Math.min(mileageBottom, notesBottom) - 16;

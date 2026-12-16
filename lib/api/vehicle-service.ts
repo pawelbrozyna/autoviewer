@@ -35,6 +35,12 @@ import {
   rewriteVehicleDateYear,
   yearFromVehicleDate,
 } from "@/lib/vehicle/year";
+import {
+  isDvlaKeyPaused,
+  pauseDvlaKey,
+  readCachedVehicleLookup,
+  writeCachedVehicleLookup,
+} from "@/lib/server/vehicle-lookup-cache";
 
 /** Demo records must never answer a real lookup in production. */
 function isMockModeEnabled(): boolean {
@@ -84,10 +90,20 @@ const DVLA_REJECTION_RETRY_MS = 60 * 60 * 1000;
 let dvlaKeyRejectedAt: number | null = null;
 
 /** Skips DVLA for a while after it rejects the key, as long as DVSA can still serve the report. */
-function shouldCallDvla(): boolean {
+async function shouldCallDvla(): Promise<boolean> {
   if (!isDvlaConfigured()) return false;
-  if (dvlaKeyRejectedAt === null || !isDvsaConfigured()) return true;
-  return Date.now() - dvlaKeyRejectedAt >= DVLA_REJECTION_RETRY_MS;
+  if (!isDvsaConfigured()) return true;
+  if (
+    dvlaKeyRejectedAt !== null &&
+    Date.now() - dvlaKeyRejectedAt < DVLA_REJECTION_RETRY_MS
+  ) {
+    return false;
+  }
+  if (await isDvlaKeyPaused()) {
+    dvlaKeyRejectedAt = Date.now();
+    return false;
+  }
+  return true;
 }
 
 export async function lookupVehicle(
@@ -120,6 +136,9 @@ export async function lookupVehicle(
     return { ok: true, data: mock };
   }
 
+  const cached = await readCachedVehicleLookup(registration);
+  if (cached) return cached;
+
   try {
     let detailsPart: ReturnType<typeof mapDvlaToDetails> | null = null;
     let motTests = mapDvsaMotTests([]);
@@ -139,13 +158,14 @@ export async function lookupVehicle(
     const sources: VehicleRecord["dataQuality"]["sources"] = [];
 
     let dvla: Awaited<ReturnType<typeof fetchDvlaVehicle>> | null = null;
-    if (shouldCallDvla()) {
+    if (await shouldCallDvla()) {
       try {
         dvla = await fetchDvlaVehicle(registration);
       } catch (err) {
         if (!(err instanceof DvlaApiError) || !isDvsaConfigured()) throw err;
         if (err.status === 401 || err.status === 403) {
           dvlaKeyRejectedAt = Date.now();
+          await pauseDvlaKey(DVLA_REJECTION_RETRY_MS / 1000);
           console.warn(
             "DVLA rejected the configured API key. Using DVSA only and retrying DVLA in 1 hour.",
             { status: err.status },
@@ -427,7 +447,9 @@ export async function lookupVehicle(
       },
     };
 
-    return { ok: true, data: record };
+    const result = { ok: true as const, data: record };
+    await writeCachedVehicleLookup(registration, result);
+    return result;
   } catch (err) {
     if (err instanceof DvlaApiError || err instanceof DvsaApiError) {
       if (err.code === "NOT_FOUND") {

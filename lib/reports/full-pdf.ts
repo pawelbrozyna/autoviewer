@@ -21,8 +21,7 @@ import {
   PAID_ADVISORY_LIMIT,
   PAID_MILEAGE_LIMIT,
   PAID_SPEC_LIMIT,
-  advisoryRowsForPdf,
-  collectAdvisories,
+  buildReportNotes,
   mileageRowsForPdf,
   motRowsForPaidPdf,
 } from "@/lib/reports/pdf-limits";
@@ -89,6 +88,49 @@ function wrapText(text: string, font: PDFFont, size: number, maxWidth: number) {
     else {
       if (line) lines.push(line);
       line = word;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function wrapAdvisoryLines(
+  text: string,
+  font: PDFFont,
+  size: number,
+  firstWidth: number,
+  restWidth: number,
+): string[] {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return [""];
+  const lines: string[] = [];
+  let line = "";
+  let limit = firstWidth;
+  const placeWord = (word: string) => {
+    if (font.widthOfTextAtSize(word, size) <= limit) {
+      line = word;
+      return;
+    }
+    let chunk = "";
+    for (const char of word) {
+      const next = chunk + char;
+      if (font.widthOfTextAtSize(next, size) <= limit) chunk = next;
+      else {
+        if (chunk) lines.push(chunk);
+        chunk = char;
+        limit = restWidth;
+      }
+    }
+    line = chunk;
+  };
+  for (const word of words) {
+    const next = line ? `${line} ${word}` : word;
+    if (font.widthOfTextAtSize(next, size) <= limit) line = next;
+    else {
+      if (line) lines.push(line);
+      line = "";
+      limit = restWidth;
+      placeWord(word);
     }
   }
   if (line) lines.push(line);
@@ -1047,21 +1089,7 @@ export async function generateFullReportPdf(
     ),
     PAID_MILEAGE_LIMIT,
   ).shown;
-  const advisoryItems =
-    collectAdvisories(vehicle).length > 0
-      ? collectAdvisories(vehicle).map((item) => ({
-          date: item.date,
-          type: item.type,
-          text: item.text,
-        }))
-      : [
-          {
-            date: "",
-            type: "No advisories recorded",
-            text: "No MOT advisories are shown in the available history.",
-          },
-        ];
-  const advisoryRows = advisoryRowsForPdf(advisoryItems, PAID_ADVISORY_LIMIT).shown;
+  const reportNotes = buildReportNotes(vehicle, PAID_ADVISORY_LIMIT);
 
   const mileageHeaderHeight = 26;
   const mileageColHeaderHeight = 22;
@@ -1225,16 +1253,98 @@ export async function generateFullReportPdf(
   }
 
   const advisoryHeaderHeight = 26;
-  const advisoryRowHeight = 32;
+  const advisoryTextSize = 8.1;
+  const advisoryBadgeSize = 8;
+  const advisoryLineHeight = 10.2;
+  const advisoryDateHeight = 14;
+  const advisoryItemPad = 2;
+  const advisoryColumnWidth = CONTENT_WIDTH - 46;
 
-  const drawAdvisoryChunk = (
+  type AdvisoryVisual =
+    | { kind: "heading"; text: string; height: number }
+    | { kind: "message"; lines: string[]; height: number }
+    | { kind: "date"; label: string; height: number }
+    | {
+        kind: "item";
+        badge: string;
+        lines: string[];
+        inline: boolean;
+        badgeWidth: number;
+        height: number;
+        dateLabel: string | null;
+      };
+
+  const layoutPaidNote = (badge: string, text: string, dateLabel: string | null): AdvisoryVisual => {
+    const badgeWidth = bold.widthOfTextAtSize(badge, advisoryBadgeSize);
+    const inlineWidth = advisoryColumnWidth - badgeWidth - 6;
+    const inline = inlineWidth >= 80;
+    const lines = wrapAdvisoryLines(
+      text,
+      regular,
+      advisoryTextSize,
+      inline ? inlineWidth : advisoryColumnWidth,
+      advisoryColumnWidth,
+    );
+    const lineCount = Math.max(1, lines.length) + (inline ? 0 : 1);
+    return {
+      kind: "item",
+      badge,
+      lines,
+      inline,
+      badgeWidth,
+      height: advisoryItemPad * 2 + lineCount * advisoryLineHeight,
+      dateLabel,
+    };
+  };
+
+  const advisoryVisuals: AdvisoryVisual[] = [
+    { kind: "heading", text: "MOT history", height: 14 },
+    ...(reportNotes.motEmpty
+      ? [
+          {
+            kind: "message" as const,
+            lines: wrapText(reportNotes.motEmpty, regular, advisoryTextSize, advisoryColumnWidth),
+            height:
+              4 +
+              wrapText(reportNotes.motEmpty, regular, advisoryTextSize, advisoryColumnWidth)
+                .length *
+                advisoryLineHeight,
+          },
+        ]
+      : reportNotes.motGroups.flatMap((group) => [
+          ...(group.dateLabel
+            ? [{ kind: "date" as const, label: group.dateLabel, height: advisoryDateHeight }]
+            : []),
+          ...group.items.map((item) => layoutPaidNote(item.badge, item.text, group.dateLabel)),
+        ])),
+    ...(reportNotes.motHiddenNote
+      ? [
+          {
+            kind: "message" as const,
+            lines: wrapText(reportNotes.motHiddenNote, regular, 8, advisoryColumnWidth),
+            height:
+              4 +
+              wrapText(reportNotes.motHiddenNote, regular, 8, advisoryColumnWidth).length *
+                advisoryLineHeight,
+          },
+        ]
+      : []),
+    ...(reportNotes.otherNotes.length > 0
+      ? [
+          { kind: "heading" as const, text: "Other vehicle notes", height: 16 },
+          ...reportNotes.otherNotes.map((item) => layoutPaidNote(item.badge, item.text, null)),
+        ]
+      : []),
+  ];
+
+  const drawAdvisorySlice = (
     flowState: Flow,
-    chunk: typeof advisoryRows,
+    slice: AdvisoryVisual[],
     title: string,
   ) => {
+    const bodyHeight = slice.reduce((total, row) => total + row.height, 0);
     const panelTop = flowState.y;
-    const panelHeight =
-      advisoryHeaderHeight + Math.max(1, chunk.length) * advisoryRowHeight;
+    const panelHeight = advisoryHeaderHeight + bodyHeight;
     const panelBottom = panelTop - panelHeight;
     drawSection(
       flowState.page,
@@ -1261,80 +1371,123 @@ export async function generateFullReportPdf(
       headerIconY(panelBottom, panelHeight, advisoryHeaderHeight, 14),
       14,
     );
-    const contentTop = panelTop - advisoryHeaderHeight;
-    chunk.forEach((item, index) => {
-      const centerY = rowCenterY(contentTop, index, advisoryRowHeight);
-      if (index > 0) {
-        drawInnerHLine(
-          flowState.page,
-          MARGIN,
-          contentTop - index * advisoryRowHeight,
-          CONTENT_WIDTH,
-        );
+    let cursor = panelTop - advisoryHeaderHeight;
+    slice.forEach((row, index) => {
+      if (index > 0 && (row.kind === "date" || (row.kind === "heading" && row.text === "Other vehicle notes"))) {
+        drawInnerHLine(flowState.page, MARGIN, cursor, CONTENT_WIDTH);
       }
-      drawEmbeddedIcon(
-        flowState.page,
-        embeddedIcons,
-        "warning",
-        MARGIN + 11,
-        rowIconY(centerY, 15),
-        15,
-      );
-      const typeColor =
-        item.type === "MAJOR" || item.type === "DANGEROUS" ? RED : AMBER;
-      const textX = MARGIN + 38;
-      const textWidth = CONTENT_WIDTH - 52;
-      flowState.page.drawText(fitText(item.type, bold, 8.6, textWidth), {
-        x: textX,
-        y: textY(centerY + 6, 8.6),
-        size: 8.6,
-        font: bold,
-        color: typeColor,
-      });
-      flowState.page.drawText(
-        fitText(
-          item.date ? `${item.text} - ${formatDate(item.date)}` : item.text,
-          regular,
-          8.2,
-          textWidth,
-        ),
-        {
+      if (row.kind === "heading") {
+        flowState.page.drawText(row.text.toUpperCase(), {
+          x: MARGIN + 12,
+          y: cursor - 11,
+          size: 7.5,
+          font: bold,
+          color: MUTED,
+        });
+      } else if (row.kind === "message") {
+        row.lines.forEach((line, lineIndex) => {
+          flowState.page.drawText(line, {
+            x: MARGIN + 12,
+            y: cursor - 11 - lineIndex * advisoryLineHeight,
+            size: advisoryTextSize,
+            font: regular,
+            color: MUTED,
+          });
+        });
+      } else if (row.kind === "date") {
+        flowState.page.drawText(row.label, {
+          x: MARGIN + 12,
+          y: cursor - 11,
+          size: 9,
+          font: bold,
+          color: NAVY,
+        });
+      } else {
+        const badgeColor =
+          row.badge === "MAJOR" || row.badge === "DANGEROUS"
+            ? RED
+            : row.badge === "BUYER SCORE" || row.badge === "DATA NOTE" || row.badge === "OTHER"
+              ? NAVY
+              : AMBER;
+        const firstBaseline = cursor - advisoryItemPad - advisoryBadgeSize;
+        const textX = MARGIN + 12;
+        flowState.page.drawText(row.badge, {
           x: textX,
-          y: textY(centerY - 8, 8.2),
-          size: 8.2,
-          font: regular,
-          color: BODY,
-        },
-      );
+          y: firstBaseline,
+          size: advisoryBadgeSize,
+          font: bold,
+          color: badgeColor,
+        });
+        row.lines.forEach((line, lineIndex) => {
+          const lineOffset = row.inline ? lineIndex : lineIndex + 1;
+          flowState.page.drawText(line, {
+            x: row.inline && lineIndex === 0 ? textX + row.badgeWidth + 4 : textX,
+            y: firstBaseline - lineOffset * advisoryLineHeight,
+            size: advisoryTextSize,
+            font: regular,
+            color: BODY,
+          });
+        });
+      }
+      cursor -= row.height;
     });
     flowState.y = panelBottom - FLOW_GAP;
   };
 
   {
-    let remaining = [...advisoryRows];
+    let cursor = 0;
     let first = true;
-    while (remaining.length > 0) {
-      const headerBlock = advisoryHeaderHeight;
-      if (flow.y - (headerBlock + advisoryRowHeight) < FLOW_BOTTOM) {
+    while (cursor < advisoryVisuals.length) {
+      const next = advisoryVisuals[cursor];
+      const continuedDate =
+        next.kind === "item" && next.dateLabel ? advisoryDateHeight : 0;
+      const following =
+        next.kind === "date" || next.kind === "heading"
+          ? (advisoryVisuals[cursor + 1]?.height ?? 0)
+          : 0;
+      const minBlock = continuedDate + next.height + following;
+      if (flow.y - (advisoryHeaderHeight + minBlock) < FLOW_BOTTOM) {
         ensureSpace(
           flow,
-          headerBlock + advisoryRowHeight,
+          advisoryHeaderHeight + minBlock,
           "Technical Evidence",
           "Advisories",
         );
       }
-      const rowsThisPage = Math.max(
-        1,
-        Math.min(
-          remaining.length,
-          Math.floor((flow.y - FLOW_BOTTOM - headerBlock) / advisoryRowHeight),
-        ),
-      );
-      const chunk = remaining.slice(0, rowsThisPage);
-      remaining = remaining.slice(rowsThisPage);
-      drawAdvisoryChunk(
+      let room = flow.y - FLOW_BOTTOM - advisoryHeaderHeight - continuedDate;
+      const slice: AdvisoryVisual[] = [];
+      const sliceStart = cursor;
+      if (continuedDate > 0 && next.kind === "item" && next.dateLabel) {
+        slice.push({ kind: "date", label: next.dateLabel, height: advisoryDateHeight });
+      }
+      while (cursor < advisoryVisuals.length) {
+        const row = advisoryVisuals[cursor];
+        const withNext =
+          row.kind === "date" || row.kind === "heading"
+            ? (advisoryVisuals[cursor + 1]?.height ?? 0)
+            : 0;
+        const keepDateWithItem =
+          (row.kind === "date" || row.kind === "heading") && withNext > 0;
+        if (
+          cursor !== sliceStart &&
+          (row.height + (keepDateWithItem ? withNext : 0) > room)
+        ) {
+          break;
+        }
+        slice.push(row);
+        room -= row.height;
+        cursor += 1;
+        if (keepDateWithItem && cursor < advisoryVisuals.length) {
+          const item = advisoryVisuals[cursor];
+          slice.push(item);
+          room -= item.height;
+          cursor += 1;
+        }
+      }
+      if (cursor === sliceStart) break;
+      drawAdvisorySlice(
         flow,
-        chunk,
+        slice,
         first ? "Advisories / Notes" : "Advisories / Notes (continued)",
       );
       first = false;

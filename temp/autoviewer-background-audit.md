@@ -1,0 +1,580 @@
+# AutoViewer vehicle image background audit
+
+Read-only. No images were modified, moved, renamed, resized, or recompressed.
+
+## Executive answers
+
+- **How many images actually need changing?** 527 (38.4% of 1371)
+- **How many can be safely fixed automatically?** 307 (group B)
+- **How many need manual review?** 217 (group C)
+- **Is a batch cleanup technically safe without changing the vehicles themselves?** Partially. A careful edge-flood white replacement limited to **group B only** (307 files) should be able to remove studio floor/edge tint without editing vehicle pixels. **Do not** batch-process groups C (217) or D (3).
+
+## Summary counts
+
+| Group | Meaning | Count |
+| --- | --- | ---: |
+| A | Already OK | 844 |
+| B | Safe to clean automatically | 307 |
+| C | Manual review | 217 |
+| D | Do not touch | 3 |
+| **Total scanned** | | **1371** |
+| Requiring cleanup (B+C+D) | | 527 (38.4%) |
+
+## Method
+
+Each 1000x750 WebP was decoded to raw RGB. Checks used: 1px outer edges; 28x28 corners; flood-fill from border through near-white studio tones to isolate background from the vehicle; tint ratios only on flooded background pixels in bottom 15%, left/right 10%, and bottom corner patches; **lower side-gutter soft-glow extent** (long downward shading that still leaves 1px corners white); vertical band means for horizon/sweep; non-flooded core brightness for light bodywork/chrome risk; dark lower-edge adjacency to tinted floor for tyre risk; thin top structures against tinted bg for antenna risk.
+
+Localized soft contact shadow under the car with pure-white corners and edges is treated as **A (OK)**. Broad grey floors, side edge tint, tinted corners, or **long soft studio glow into the side gutters** (visible rectangular block on a white card) are treated as needing change.
+
+### Calibration example
+
+`isuzu-trooper-mk1-1987-1990.webp` (user example): outer edges and 28px corners are `#FFFFFF`, but a long soft grey glow extends downward under/around the vehicle (`glowRows=143`, `gutterSoft=0.586`, `botSoft=0.769`). Classified **C** (manual review) because cleanup risks tyre edges / light body separation against that glow.
+
+## B — Safe to clean automatically (307)
+
+- `alexander-dennis-enviro100ev-2023-2026.webp` — long soft studio glow / downward shading; visible horizon
+- `alexander-dennis-enviro200-2006-2016.webp` — long soft studio glow / downward shading; visible horizon
+- `alexander-dennis-enviro400-mmc-2014-2026.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `alexander-dennis-enviro400ev-2025-2026.webp` — long soft studio glow / downward shading; visible horizon
+- `alfa-romeo-gtv-916-1995-2005.webp` — long soft studio glow / downward shading
+- `alfa-romeo-spider-series-1-duetto-1966-1969.webp` — long soft studio glow / downward shading
+- `aston-martin-db11-2016-2023.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `aston-martin-db9-2004-2016.webp` — long soft studio glow / downward shading
+- `aston-martin-dbs-superleggera-2018-2024.webp` — long soft studio glow / downward shading; visible studio sweep
+- `aston-martin-rapide-rapide-original-liftback-2010-2013.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `aston-martin-rapide-rapide-s-liftback-2013-2020.webp` — long soft studio glow / downward shading
+- `aston-martin-virage-v8-virage-coupe-1989-1995.webp` — long soft studio glow / downward shading; visible studio sweep
+- `audi-a3-8p-facelift-2008-2012.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `audi-a3-8y-2020-2026.webp` — visible studio gradient; visible studio sweep
+- `audi-a5-b9-2016-2024.webp` — long soft studio glow / downward shading
+- `audi-q7-4l-facelift-suv-2009-2015.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `audi-q7-4l-original-suv-2006-2009.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `audi-r8-mk1-2007-2015.webp` — long soft studio glow / downward shading; visible studio sweep
+- `audi-rs4-b7-avant-estate-2006-2008.webp` — long soft studio glow / downward shading; visible studio sweep
+- `audi-rs4-b7-cabriolet-convertible-2006-2008.webp` — long soft studio glow / downward shading; visible studio sweep
+- `audi-s3-8l-hatchback-1999-2003.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `audi-s4-b5-saloon-1997-2001.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `austin-maestro-lm10-hatchback-1983-1994.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `bentley-arnage-facelift-saloon-2004-2009.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `bentley-brooklands-sz-saloon-saloon-1992-1998.webp` — long soft studio glow / downward shading; visible studio sweep
+- `bentley-flying-spur-mk2-2013-2019.webp` — long soft studio glow / downward shading; visible studio sweep
+- `bentley-flying-spur-mk3-2019-2026.webp` — long soft studio glow / downward shading; visible studio sweep
+- `bentley-mulsanne-sz-mulsanne-s-round-lamps-saloon-1989-1992.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `bmw-1-series-f20-facelift-2015-2019.webp` — long soft studio glow / downward shading; visible studio sweep
+- `bmw-1-series-f40-2019-2024.webp` — long soft studio glow / downward shading; visible studio sweep
+- `bmw-3-series-f30-facelift-2015-2019.webp` — long soft studio glow / downward shading; visible studio sweep
+- `bmw-7-series-e65-e66-facelift-saloon-2005-2008.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `bmw-z3-1995-2002.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `bmw-z3-e36-7-roadster-1995-2002.webp` — long soft studio glow / downward shading; visible studio sweep
+- `bmw-z3-e36-8-coupe-1998-2002.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `byd-bd11-2024-2026.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `byd-dolphin-surf-mk1-2025-2026.webp` — off-white studio floor/edges
+- `citroen-berlingo-mk2-multispace-2008-2012.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; tinted corners; visible studio gradient; visible studio sweep
+- `citroen-c3-mk3-2017-2020.webp` — visible studio gradient; visible studio sweep
+- `citroen-c4-mk3-2021-2026.webp` — long soft studio glow / downward shading; visible studio sweep
+- `citroen-dispatch-ii-2007-2016.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `citroen-dispatch-iii-2016-2024.webp` — long soft studio glow / downward shading
+- `citroen-relay-ii-facelift-beavertail-2014-2026.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; tinted corners; visible studio gradient; visible studio sweep
+- `citroen-spacetourer-mk1-2016-2026.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; tinted corners; visible studio gradient; visible studio sweep
+- `dacia-spring-2021-2026.webp` — long soft studio glow / downward shading; visible horizon
+- `daihatsu-copen-l880-l881-roadster-2002-2012.webp` — long soft studio glow / downward shading; visible studio sweep
+- `daihatsu-copen-la400-2014-2026.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `daihatsu-copen-la400-cero-roadster-2015-2026.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `daihatsu-copen-la400-robe-roadster-2014-2026.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `daihatsu-copen-la400-xplay-roadster-2014-2024.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `daihatsu-hijet-s100-s110-jdm-van-1994-1998.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `daihatsu-hijet-s200-s210-cargo-van-1999-2004.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `daihatsu-hijet-s320-s321-s330-s331-cargo-original-van-2004-2017.webp` — grey bottom floor; visible horizon; visible studio sweep
+- `daihatsu-hijet-s500-s510-truck-pickup-2014-2026.webp` — long soft studio glow / downward shading
+- `daihatsu-hijet-s65-s70-van-1981-1986.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `daihatsu-hijet-s700-s710-cargo-van-2021-2026.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `daihatsu-hijet-s80-s85-export-family-van-1986-2007.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `ferrari-360-1999-2005.webp` — long soft studio glow / downward shading
+- `ferrari-f8-2019-2023.webp` — long soft studio glow / downward shading; visible studio sweep
+- `ferrari-roma-2020-2026.webp` — long soft studio glow / downward shading; visible studio sweep
+- `fiat-500-classic-1957-1975.webp` — off-white studio floor/edges
+- `fiat-doblo-mk3-2022-2026.webp` — off-white left/right edges
+- `fiat-ducato-series-8-2021-2026.webp` — visible horizon
+- `ford-capri-mk2-1974-1978.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `ford-cortina-mk1-1962-1966.webp` — long soft studio glow / downward shading; visible studio sweep
+- `ford-cortina-mk3-1970-1976.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `ford-cougar-mc-coupe-1998-2002.webp` — visible studio sweep
+- `ford-escort-mk1-1968-1975.webp` — long soft studio glow / downward shading; visible studio sweep
+- `ford-escort-mk3-1980-1986.webp` — long soft studio glow / downward shading; visible studio sweep
+- `ford-focus-mk1-original-hatchback-1998-2001.webp` — long soft studio glow / downward shading; visible studio sweep
+- `ford-focus-mk1-original-saloon-1998-2001.webp` — long soft studio glow / downward shading; visible horizon
+- `ford-focus-mk2-5-facelift-saloon-2008-2011.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `ford-focus-mk2-estate-2005-2008.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; visible studio gradient; visible studio sweep
+- `ford-granada-mk2-1977-1985.webp` — long soft studio glow / downward shading; visible studio sweep
+- `ford-kuga-mk3-facelift-2024-2026.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `ford-mustang-s550-2015-2023.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `ford-puma-mk1-1997-2002.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `ford-puma-mk1-coupe-coupe-1997-2002.webp` — visible horizon; visible studio sweep
+- `ford-sportka-sportka-hatchback-2003-2008.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `ford-streetka-streetka-roadster-2003-2006.webp` — long soft studio glow / downward shading; visible studio sweep
+- `ford-transit-connect-mk1-facelift-2009-2013.webp` — visible horizon
+- `ford-transit-custom-2018-fire-investigation-unit.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `honda-accord-type-r-ch1-facelift-saloon-2001-2002.webp` — long soft studio glow / downward shading; visible studio sweep
+- `honda-cr-v-mk5-2018-2023.webp` — visible studio gradient; visible studio sweep
+- `honda-s2000-ap1-original-roadster-1999-2003.webp` — long soft studio glow / downward shading; visible studio sweep
+- `honda-s2000-ap1-uk-facelift-roadster-2003-2009.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `hyundai-tucson-jm-2004-2010.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `isuzu-trooper-mk2-1992-2005.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `isuzu-trooper-ubs-mk1-swb-suv-three-door-1981-1991.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `isuzu-trooper-ubs-mk2-facelift-lwb-suv-five-door-1998-2002.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `isuzu-trooper-ubs-mk2-facelift-swb-suv-three-door-1998-2002.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `isuzu-trooper-ubs-mk2-original-lwb-suv-five-door-1991-1998.webp` — long soft studio glow / downward shading; visible studio sweep
+- `isuzu-trooper-ubs-mk2-original-swb-suv-three-door-1992-1998.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `iveco-70c18ha8-2022-all-wheel-drive.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `jaguar-e-pace-x540-facelift-suv-2020-2026.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `jaguar-e-pace-x540-original-suv-2017-2020.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `jaguar-e-type-series-2-1968-1971.webp` — long soft studio glow / downward shading
+- `jaguar-s-type-x200-x202-saloon-1999-2004.webp` — long soft studio glow / downward shading; visible studio sweep
+- `jaguar-s-type-x204-facelift-saloon-2004-2007.webp` — visible studio sweep
+- `jaguar-xj-x300-saloon-1994-1997.webp` — long soft studio glow / downward shading; visible studio sweep
+- `jaguar-xj-xj40-saloon-1986-1994.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `jaguar-xkr-x100-1996-2005.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; tinted corners; visible studio gradient; visible studio sweep
+- `jaguar-xkr-x100-convertible-1998-2004.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `jaguar-xkr-x100-coupe-1998-2004.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `jaguar-xkr-x100-facelift-coupe-2004-2006.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `jaguar-xkr-x150-2007-2014.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; visible studio gradient; visible studio sweep
+- `jcb-2cx-2010-2026.webp` — off-white studio floor/edges
+- `jcb-3cx-2010-2026.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `jeep-cherokee-kj-suv-2001-2007.webp` — visible horizon
+- `jeep-cherokee-kk-suv-2008-2012.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `john-deere-3039-2010-2026.webp` — visible horizon
+- `john-deere-3320-2005-2014.webp` — visible horizon
+- `john-deere-4052r-2014-2026.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `kia-soul-ps-2014-2019.webp` — visible studio gradient; visible studio sweep
+- `kia-sportage-km-2004-2010.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `ktm-125-duke-2024-generation-2024-2026.webp` — visible horizon
+- `kubota-bx231-2010-2026.webp` — off-white studio floor/edges
+- `lamborghini-urus-2018-2026.webp` — visible studio gradient; visible studio sweep
+- `land-rover-freelander-1-l314-facelift-suv-five-door-2003-2006.webp` — long soft studio glow / downward shading; visible horizon
+- `land-rover-freelander-1-l314-facelift-suv-three-door-2003-2006.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `land-rover-freelander-1-l314-original-suv-five-door-1997-2003.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `land-rover-freelander-1-l314-original-suv-three-door-1997-2003.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `land-rover-series-1-1948-1958.webp` — visible horizon; visible studio sweep
+- `lexus-gs-s190-2006-2011.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; tinted corners; visible studio gradient; visible studio sweep
+- `lotus-elise-s1-type-111-roadster-1996-2001.webp` — long soft studio glow / downward shading; visible studio sweep
+- `lotus-elise-s2-type-111-roadster-2001-2010.webp` — long soft studio glow / downward shading; visible studio sweep
+- `man-tgs-2007-2020.webp` — visible horizon
+- `maserati-granturismo-m145-facelift-coupe-2017-2019.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `maserati-granturismo-m145-original-coupe-2007-2012.webp` — long soft studio glow / downward shading; visible studio sweep
+- `maserati-granturismo-m145-sport-nose-coupe-2012-2017.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `maserati-granturismo-m189-folgore-coupe-2023-2026.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; visible studio gradient; visible studio sweep
+- `maserati-granturismo-m189-ice-coupe-2023-2026.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `mazda-bongo-friendee-sg-facelift-auto-free-top-camper-mpv-1999-2005.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `mazda-bongo-friendee-sg-facelift-tin-top-mpv-1999-2005.webp` — visible horizon
+- `mazda-bongo-friendee-sg-original-auto-free-top-camper-mpv-1995-1999.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `mazda-bongo-friendee-sg-original-tin-top-mpv-1995-1999.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `mazda-mx-5-nc-2005-2015.webp` — long soft studio glow / downward shading; visible studio sweep
+- `mclaren-720s-2017-2023.webp` — long soft studio glow / downward shading; visible studio gradient; visible studio sweep
+- `mclaren-750s-2023-2026.webp` — long soft studio glow / downward shading
+- `mclaren-artura-2021-2026.webp` — long soft studio glow / downward shading; visible studio sweep
+- `mcv-volvo-bzl-single-deck-2022-2026.webp` — long soft studio glow / downward shading; visible horizon
+- `mercedes-amg-g63-w463a-2018-2024.webp` — long soft studio glow / downward shading; visible studio sweep
+- `mercedes-amg-g63-w465-2024-2026.webp` — long soft studio glow / downward shading; visible studio sweep
+- `mercedes-benz-actros-mp4-mp5-2011-2026.webp` — visible horizon
+- `mercedes-benz-atego-1218-2004-london-resilience-lorry.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `mercedes-benz-atego-1223-1224-2007-operational-support-unit.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `mercedes-benz-atego-1325f-2007-pumping-appliance.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `mercedes-benz-atego-1327f-2016-2021-pumping-appliance.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `mercedes-benz-atego-1527f-2021-fire-rescue-unit.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `mercedes-benz-cla-c117-facelift-2016-2019.webp` — visible studio gradient; visible studio sweep
+- `mercedes-benz-clk-c209-coupe-2002-2009.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `mercedes-benz-cls-c219-four-door-coupe-2004-2010.webp` — long soft studio glow / downward shading; visible studio sweep
+- `mercedes-benz-eqe-v295-2022-2026.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; visible studio gradient; visible studio sweep
+- `mercedes-benz-g-class-w463-1990-2012.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `mercedes-benz-g-class-w463-2012-2018.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; visible studio gradient; visible studio sweep
+- `mercedes-benz-g-class-w463-cabriolet-convertible-suv-1990-2013.webp` — visible horizon
+- `mercedes-benz-g-class-w463-original-swb-suv-three-door-1990-2011.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `mercedes-benz-g-class-w463a-2018-2024.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `mercedes-benz-g-class-w465-2024-2026.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; visible studio gradient; visible studio sweep
+- `mercedes-benz-g580-eq-2024-2026.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `mercedes-benz-gla-h247-2020-2026.webp` — visible studio gradient; visible studio sweep
+- `mercedes-benz-m-class-w163-suv-1997-2005.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `mercedes-benz-m-class-w164-suv-2005-2011.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `mercedes-benz-sl-r107-1971-1989.webp` — long soft studio glow / downward shading
+- `mercedes-benz-slk-r170-roadster-1996-2004.webp` — long soft studio glow / downward shading; visible studio sweep
+- `mercedes-benz-slk-r171-roadster-2004-2011.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `mercedes-benz-sprinter-416-2018-gp-van.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `mercedes-benz-sprinter-w907-2018-2026.webp` — visible studio gradient; visible studio sweep
+- `mercedes-benz-vito-114-2019-marked-red-minibus.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `mercedes-benz-vito-w639-facelift-2010-2014.webp` — visible horizon
+- `mercedes-e-class-w213-2016-2023.webp` — long soft studio glow / downward shading
+- `mg-tf-2002-2011.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `mg-zs-x20-facelift-zs180-bodykit-hatchback-2004-2005.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `mg-zs-x20-facelift-zs180-bodykit-saloon-2004-2005.webp` — long soft studio glow / downward shading; visible studio sweep
+- `mg-zs-x20-original-hatchback-2001-2004.webp` — long soft studio glow / downward shading; visible studio sweep
+- `mg-zs-x20-original-saloon-2001-2004.webp` — long soft studio glow / downward shading; visible studio sweep
+- `mg-zt-x10-original-saloon-2001-2004.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `mg-zt-x11-zt-t-facelift-estate-2004-2005.webp` — long soft studio glow / downward shading; visible studio gradient; visible studio sweep
+- `mg-zt-x11-zt-t-original-estate-2001-2004.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `mini-countryman-f60-2017-2023.webp` — long soft studio glow / downward shading
+- `mini-hatch-f56-2014-2024.webp` — visible studio gradient; visible studio sweep
+- `mini-hatch-r56-2006-2013.webp` — visible studio gradient; visible studio sweep
+- `mitsubishi-3000gt-z16a-uk-fixed-lamps-coupe-1994-2000.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `mitsubishi-3000gt-z16a-uk-pop-up-lamps-coupe-1992-1994.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `mitsubishi-delica-d5-original-mpv-2007-2019.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `mitsubishi-delica-l400-space-gear-original-mpv-1994-1997.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `mitsubishi-fto-de2a-de3a-original-coupe-1994-1997.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `nissan-cube-z11-mpv-2002-2008.webp` — visible horizon; visible studio sweep
+- `nissan-elgrand-e51-2002-2009.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; visible studio gradient; visible studio sweep
+- `nissan-elgrand-e52-highway-star-facelift-mpv-2014-2026.webp` — visible horizon; visible studio sweep
+- `nissan-juke-f15-2010-2019.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `nissan-pao-pk10-hatchback-1989-1991.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `nissan-townstar-mk1-2022-2026.webp` — off-white studio floor/edges
+- `optare-metrodecker-ev-2018-2026.webp` — long soft studio glow / downward shading; visible horizon
+- `peugeot-107-facelift-2009-2014.webp` — long soft studio glow / downward shading
+- `peugeot-partner-tepee-ii-2008-2018.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; visible studio gradient; visible studio sweep
+- `peugeot-rifter-k9-2018-2026.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; visible studio gradient; visible studio sweep
+- `porsche-911-964-1989-1994.webp` — long soft studio glow / downward shading
+- `porsche-911-992-2019-2026.webp` — long soft studio glow / downward shading; visible studio sweep
+- `porsche-cayman-987-1-coupe-2005-2008.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; visible studio gradient; visible studio sweep
+- `porsche-macan-95b-2014-2024.webp` — long soft studio glow / downward shading
+- `porsche-taycan-9j1-original-saloon-2019-2024.webp` — long soft studio glow / downward shading; visible studio sweep
+- `porsche-taycan-cross-turismo-estate-2021-2026.webp` — long soft studio glow / downward shading; visible studio sweep
+- `renault-captur-i-2013-2019.webp` — long soft studio glow / downward shading; visible studio sweep
+- `renault-captur-ii-2020-2026.webp` — visible horizon; visible studio sweep
+- `renault-clio-v-facelift-2023-2026.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `rolls-royce-phantom-viii-2017-2026.webp` — long soft studio glow / downward shading
+- `rolls-royce-silver-seraph-silver-seraph-saloon-1998-2002.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `rolls-royce-silver-spirit-sz-new-silver-spirit-saloon-1995-1997.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `rover-200-r3-hatchback-1995-1999.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `rover-200-r8-tomcat-coupe-1992-1998.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `rover-200-sd3-saloon-1984-1989.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `rover-25-r3-original-hatchback-1999-2004.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `rover-45-hh-r-facelift-saloon-2004-2005.webp` — visible horizon; visible studio sweep
+- `rover-45-hh-r-original-hatchback-1999-2004.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `rover-45-hh-r-original-saloon-1999-2004.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `rover-75-r40-facelift-saloon-2004-2005.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `rover-75-r40-original-saloon-1999-2004.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `rover-75-r41-tourer-facelift-estate-2004-2005.webp` — visible horizon; visible studio sweep
+- `rover-75-r41-tourer-original-estate-2001-2004.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `rover-mini-cooper-1990-2000.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `rover-sd1-1976-1986.webp` — long soft studio glow / downward shading; visible studio sweep
+- `scania-l360-2020-32m-turntable-ladder.webp` — visible horizon
+- `scania-p410-2020-2021-64m-turntable-ladder.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `smart-fortwo-453-2015-2019.webp` — long soft studio glow / downward shading; visible horizon
+- `subaru-legacy-gt-b4-bf-gt-estate-1989-1993.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `subaru-legacy-gt-b4-bp-gt-facelift-estate-2006-2009.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `subaru-legacy-gt-b4-bp-gt-original-estate-2003-2006.webp` — long soft studio glow / downward shading; visible studio sweep
+- `subaru-legacy-gt-b4-br-gt-estate-2009-2014.webp` — long soft studio glow / downward shading; visible studio sweep
+- `suzuki-burgman-street-125ex-mk1-2023-2026.webp` — visible horizon
+- `suzuki-grand-vitara-mk2-2005-2015.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `suzuki-ignis-sport-ht81s-sport-hatchback-2003-2005.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `suzuki-jimny-jb43-facelift-suv-three-door-2012-2018.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `suzuki-jimny-jb43-original-suv-three-door-2000-2012.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `toyota-ae86-1983-1987.webp` — long soft studio glow / downward shading; visible studio sweep
+- `toyota-altezza-xe10-saloon-1998-2005.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `toyota-c-hr-ax20-2024-2026.webp` — long soft studio glow / downward shading
+- `toyota-celica-t160-1985-1989.webp` — long soft studio glow / downward shading; visible studio sweep
+- `toyota-corolla-t-sport-e120-t-sport-facelift-hatchback-2004-2005.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `toyota-crown-athlete-s180-athlete-saloon-2003-2008.webp` — long soft studio glow / downward shading; visible studio sweep
+- `toyota-crown-athlete-s210-athlete-facelift-saloon-2015-2018.webp` — long soft studio glow / downward shading; visible studio sweep
+- `toyota-crown-athlete-s210-athlete-original-saloon-2012-2015.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `toyota-crown-s50-1967-1970.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `toyota-crown-s60-s70-1972-1974.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `toyota-mr2-mk1-aw11-1984-1989.webp` — visible studio gradient; visible studio sweep
+- `toyota-mr2-mk2-sw20-1989-1999.webp` — long soft studio glow / downward shading
+- `toyota-prius-xw60-2023-2026.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; tinted corners; visible studio gradient; visible studio sweep
+- `toyota-proace-city-mk1-2020-2024.webp` — off-white studio floor/edges
+- `toyota-proace-mk2-2016-2024.webp` — off-white left/right edges
+- `toyota-soarer-z20-1986-1991.webp` — visible studio gradient; visible studio sweep
+- `toyota-supra-a90-2019-2026.webp` — long soft studio glow / downward shading
+- `toyota-voxy-r60-mpv-2001-2007.webp` — visible horizon; visible studio sweep
+- `toyota-voxy-r80-mpv-2014-2021.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; visible studio gradient; visible studio sweep
+- `toyota-voxy-r90-mpv-2022-2026.webp` — visible horizon; visible studio sweep
+- `triumph-2000-2500-mk1-estate-1965-1969.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `triumph-2000-2500-mk1-saloon-1963-1969.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `triumph-2000-2500-mk2-estate-1969-1977.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `triumph-2000-2500-mk2-saloon-1969-1977.webp` — long soft studio glow / downward shading; visible studio sweep
+- `triumph-dolomite-dolomite-saloon-1972-1980.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `triumph-spitfire-mk1-mk3-1962-1970.webp` — long soft studio glow / downward shading
+- `triumph-tr7-1975-1981.webp` — long soft studio glow / downward shading
+- `tvr-griffith-roadster-1992-2002.webp` — long soft studio glow / downward shading; visible studio sweep
+- `vauxhall-astra-f-cabriolet-convertible-1993-2000.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `vauxhall-astra-f-uk-mk3-estate-1991-1998.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `vauxhall-astra-f-uk-mk3-saloon-1991-1998.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `vauxhall-astra-j-gtc-coupe-hatchback-2011-2018.webp` — long soft studio glow / downward shading; visible studio sweep
+- `vauxhall-astra-j-sports-tourer-estate-2010-2015.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `vauxhall-astra-l-2021-2026.webp` — off-white studio floor/edges
+- `vauxhall-astra-mk1-1980-1984.webp` — visible horizon; visible studio sweep
+- `vauxhall-combo-c-2001-2011.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `vauxhall-combo-cargo-d-2012-2018.webp` — visible horizon
+- `vauxhall-grandland-mk2-2024-2026.webp` — visible studio gradient; visible studio sweep
+- `vauxhall-mokka-b-2021-2026.webp` — long soft studio glow / downward shading; off-white left/right edges
+- `vauxhall-omega-b-1994-2003.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; visible studio gradient; visible studio sweep
+- `vauxhall-omega-b-facelift-estate-1999-2003.webp` — long soft studio glow / downward shading; visible studio sweep
+- `vauxhall-omega-b-original-saloon-1994-1999.webp` — long soft studio glow / downward shading; visible studio sweep
+- `vauxhall-signum-facelift-hatchback-2005-2008.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `vauxhall-signum-original-hatchback-2003-2005.webp` — long soft studio glow / downward shading; visible studio sweep
+- `vauxhall-tigra-a-coupe-1994-2000.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `vauxhall-tigra-b-twintop-roadster-2004-2009.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `vauxhall-vectra-b-facelift-estate-1999-2002.webp` — visible studio sweep
+- `vauxhall-vectra-b-facelift-hatchback-1999-2002.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `vauxhall-vectra-b-facelift-saloon-1999-2002.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `vauxhall-vectra-b-original-estate-1996-1999.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `vauxhall-vectra-b-original-hatchback-1995-1999.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `vauxhall-vectra-b-original-saloon-1995-1999.webp` — long soft studio glow / downward shading; visible studio sweep
+- `vauxhall-vectra-c-estate-2003-2005.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `vauxhall-vectra-c-facelift-hatchback-2005-2008.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `vauxhall-vectra-c-hatchback-2002-2005.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `vauxhall-vectra-c-saloon-2002-2005.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `volkswagen-beetle-a5-5c-cabriolet-convertible-2013-2019.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `volkswagen-beetle-a5-5c-hatchback-coupe-2011-2019.webp` — long soft studio glow / downward shading; visible studio sweep
+- `volkswagen-bora-1j-saloon-1998-2005.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `volkswagen-caddy-mk4-2015-2020.webp` — off-white studio floor/edges
+- `volkswagen-cc-2012-2017.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; visible studio gradient; visible studio sweep
+- `volkswagen-golf-mk7-5-2017-2020.webp` — off-white studio floor/edges
+- `volkswagen-transporter-t3-1979-1992.webp` — visible horizon; visible studio sweep
+- `volkswagen-transporter-t5-1-2010-2015.webp` — visible horizon
+- `volvo-850-p80-estate-1993-1997.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep
+- `volvo-850-p80-saloon-1991-1997.webp` — long soft studio glow / downward shading; visible studio sweep
+- `volvo-c30-p14-facelift-hatchback-2009-2013.webp` — long soft studio glow / downward shading; visible studio sweep
+- `volvo-v70-mk3-2007-2016.webp` — long soft studio glow / downward shading; visible studio sweep
+- `wrightbus-gb-kite-electroliner-2021-2026.webp` — long soft studio glow / downward shading
+- `wrightbus-new-routemaster-2012-2026.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep
+- `wrightbus-streetlite-2010-2026.webp` — visible horizon
+- `yamaha-mt-125-2014-2019.webp` — visible horizon
+- `yamaha-mt-125-2020-2024.webp` — grey bottom floor; visible horizon
+
+## C — Manual review (217)
+
+- `alexander-dennis-enviro400-city-2015-2026.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep; cleanup risks tyre edge
+- `alfa-romeo-stelvio-949-2017-2026.webp` — long soft studio glow / downward shading; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `aston-martin-dbs-2007-2012.webp` — long soft studio glow / downward shading; visible studio sweep; antenna intersects non-white background
+- `audi-a4-b8-facelift-2012-2015.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `audi-q5-8r-2008-2016.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `audi-q5-fy-2017-2024.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `bmw-1-series-f70-2024-2026.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `bmw-3-series-f30-2012-2015.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `bmw-6-series-gt-g32-2017-2023.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `bmw-7-series-e38-e38l-saloon-1994-2001.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `bmw-x1-u11-2022-2026.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `byd-atto-3-mk1-2023-2026.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `citroen-berlingo-mk2-facelift-2012-2018.webp` — long soft studio glow / downward shading; cleanup risks chrome
+- `citroen-c1-mk2-2014-2022.webp` — long soft studio glow / downward shading; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `citroen-c3-mk2-2010-2016.webp` — long soft studio glow / downward shading; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `citroen-c4-cactus-facelift-2018-2020.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `citroen-dispatch-iii-facelift-2024-2026.webp` — visible horizon; off-white left/right edges; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `citroen-dispatch-iii-facelift-crew-van-2024-2026.webp` — long soft studio glow / downward shading; off-white left/right edges; tinted corners; visible studio gradient; antenna intersects non-white background
+- `citroen-nemo-mk1-2008-2017.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `citroen-relay-ii-facelift-2014-2026.webp` — visible horizon; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `citroen-relay-ii-facelift-crew-cab-tipper-2014-2026.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `citroen-relay-ii-facelift-crew-cab-tipper-cage-2014-2026.webp` — long soft studio glow / downward shading; off-white left/right edges; tinted corners; visible studio gradient; cleanup risks chrome
+- `citroen-relay-ii-facelift-luton-2014-2026.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `citroen-relay-ii-facelift-tipper-2014-2026.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `dacia-sandero-ii-facelift-2017-2020.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `daf-cf-euro6-2013-2021.webp` — visible horizon; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `daf-lf-2001-2006.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `daf-lf-2006-2013.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `daf-lf-2021-2023.webp` — visible studio gradient; cleanup risks chrome
+- `daf-lf-euro6-2013-2021.webp` — visible studio gradient; cleanup risks chrome
+- `daf-lf-euro6-facelift-beavertail-2021-2023.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; tinted corners; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `daf-lf-euro6-tipper-crane-2013-2021.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `daf-lf-mk1-facelift-beavertail-2006-2013.webp` — long soft studio glow / downward shading; off-white left/right edges; tinted corners; visible studio gradient; antenna intersects non-white background
+- `daf-xb-2023-2026.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `daf-xd-2022-2026.webp` — visible studio gradient; cleanup risks chrome
+- `daf-xf-2017-2021.webp` — off-white left/right edges; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `daf-xf-2021-2026.webp` — off-white left/right edges; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `daf-xf-euro6-2013-2017.webp` — off-white left/right edges; visible studio gradient; cleanup risks chrome
+- `daf-xg-2021-2026.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `daihatsu-copen-la400-copen-coupe-coupe-2019-2019.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `daihatsu-copen-la400-gr-sport-roadster-2019-2026.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `daihatsu-hijet-s100-s110-jdm-pickup-1994-1998.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `daihatsu-hijet-s200-s201-s210-s211-truck-pickup-1999-2014.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `daihatsu-hijet-s321-s331-cargo-facelift-van-2017-2021.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `daihatsu-hijet-s65-s70-pickup-1981-1986.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep; cleanup risks chrome
+- `daihatsu-hijet-s80-s85-export-family-pickup-1986-2007.webp` — long soft studio glow / downward shading; visible studio gradient; cleanup risks chrome
+- `fiat-500-312-facelift-2015-2024.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `fiat-500x-facelift-2018-2024.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `fiat-ducato-series-8-luton-2021-2026.webp` — off-white left/right edges; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `fiat-ducato-x250-2006-2014.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `fiat-punto-199-facelift-2012-2018.webp` — off-white left/right edges; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `ford-c-max-mk2-2010-2015.webp` — long soft studio glow / downward shading; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `ford-cortina-mk4-1976-1979.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `ford-fiesta-uk-mk4-be91-hatchback-1995-1999.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep; antenna intersects non-white background
+- `ford-focus-mk1-facelift-hatchback-2001-2004.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `ford-focus-mk1-facelift-saloon-2001-2004.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep; antenna intersects non-white background
+- `ford-focus-mk2-5-facelift-estate-2008-2011.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `ford-focus-mk3-2011-2014.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `ford-kuga-mk1-2008-2012.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `ford-transit-connect-mk1-2002-2009.webp` — long soft studio glow / downward shading; off-white left/right edges; tinted corners; visible studio gradient; antenna intersects non-white background
+- `ford-transit-custom-mk1-2013-2018.webp` — visible horizon; antenna intersects non-white background
+- `ford-transit-custom-mk1-facelift-crew-van-2018-2023.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `ford-transit-custom-mk2-crew-van-2023-2026.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `ford-transit-mk6-2000-2006.webp` — off-white left/right edges; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `ford-transit-mk7-2006-2014.webp` — visible horizon; antenna intersects non-white background
+- `ford-transit-mk7-minibus-2006-2014.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `ford-transit-mk8-facelift-ii-minibus-2024-2026.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; tinted corners; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `ford-transit-mk8-facelift-ii-tipper-2024-2026.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `ford-transit-mk8-facelift-minibus-2019-2024.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `ford-transit-mk8-minibus-2014-2019.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `honda-accord-type-r-ch1-original-saloon-1998-2001.webp` — off-white left/right edges; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `honda-integra-dc2-1993-2001.webp` — long soft studio glow / downward shading; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `hyundai-inster-ax1e-2024-2026.webp` — long soft studio glow / downward shading; off-white left/right edges; tinted corners; visible studio gradient; antenna intersects non-white background
+- `isuzu-n75-n-series-2023-beavertail-2023-2026.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; tinted corners; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `isuzu-trooper-mk1-1987-1990.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `isuzu-trooper-ubs-mk1-lwb-suv-five-door-1984-1991.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `iveco-daily-2023-detection-identification-and-monitoring.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep; antenna intersects non-white background
+- `iveco-daily-vi-facelift-2019-2026.webp` — visible horizon; visible studio sweep; cleanup risks chrome
+- `iveco-s-way-2019-2026.webp` — visible horizon; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `iveco-stralis-2012-2019.webp` — visible horizon; visible studio sweep; cleanup risks chrome
+- `jaecoo-7-mk1-2025-2026.webp` — visible studio gradient; cleanup risks chrome
+- `jeep-compass-mp-2018-2025.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `kia-ceed-cd-2018-2026.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `kia-ev6-cv-2021-2026.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `kia-rio-ub-2011-2017.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `kia-sorento-mq4-facelift-2024-2026.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `kia-soul-ev-sk3-2020-2024.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `land-rover-range-rover-sport-l494-facelift-2018-2022.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `land-rover-series-2-2a-1958-1971.webp` — visible horizon; visible studio sweep; antenna intersects non-white background
+- `lexus-ct-200h-zwa10-facelift-2014-2020.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `lexus-rx-al20-2016-2022.webp` — visible studio gradient; cleanup risks chrome
+- `man-tgs-2020-2026.webp` — visible horizon; visible studio sweep; antenna intersects non-white background
+- `man-tgx-2020-2026.webp` — visible studio gradient; cleanup risks chrome
+- `maserati-quattroporte-m139-facelift-saloon-2008-2012.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `maxus-deliver-9-mk1-2020-2026.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `mazda-cx-5-ke-facelift-2015-2017.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `mazda-cx-5-kf-2017-2026.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `mazda-rx-7-fd-1992-2002.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `mcv-evoseti-double-deck-2015-2026.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep; cleanup risks tyre edge
+- `mercedes-a-class-w176-2012-2015.webp` — long soft studio glow / downward shading; visible studio gradient; cleanup risks chrome
+- `mercedes-benz-actros-mp2-mp3-2003-2011.webp` — visible horizon; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `mercedes-benz-arocs-2013-2026.webp` — visible horizon; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `mercedes-benz-atego-2013-2026.webp` — visible horizon; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `mercedes-benz-citan-w420-2021-2026.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `mercedes-benz-sprinter-w906-2006-2013.webp` — visible horizon; antenna intersects non-white background
+- `mercedes-benz-sprinter-w906-facelift-minibus-2013-2018.webp` — long soft studio glow / downward shading; off-white left/right edges; tinted corners; visible studio gradient; cleanup risks chrome
+- `mercedes-benz-sprinter-w906-minibus-2006-2013.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; tinted corners; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `mercedes-benz-sprinter-w907-minibus-2018-2026.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `mercedes-benz-vito-w447-facelift-2020-2024.webp` — visible studio gradient; cleanup risks chrome
+- `mercedes-benz-vito-w639-2003-2010.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `mg-hs-mk2-2024-2026.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `mg-zs-mk1-facelift-2020-2024.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `mg-zs-x20-facelift-hatchback-2004-2005.webp` — visible studio gradient; antenna intersects non-white background
+- `mitsubishi-delica-d5-facelift-mpv-2019-2026.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `mitsubishi-delica-l300-second-generation-mpv-1979-1986.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `mitsubishi-delica-l300-star-wagon-third-generation-mpv-1986-1999.webp` — visible horizon; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `mitsubishi-delica-l400-space-gear-facelift-mpv-1997-2007.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `mitsubishi-fto-1994-2000.webp` — long soft studio glow / downward shading; off-white left/right edges; visible studio gradient; cleanup risks chrome
+- `mitsubishi-fto-de2a-de3a-facelift-coupe-1997-2000.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `mitsubishi-outlander-gf-facelift-2015-2021.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `new-holland-t6-2012-2026.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep; antenna intersects non-white background
+- `nissan-370z-z34-2009-2020.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `nissan-elgrand-e51-facelift-mpv-2004-2010.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `nissan-elgrand-e51-original-mpv-2002-2004.webp` — long soft studio glow / downward shading; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `nissan-elgrand-e52-2011-2026.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `nissan-elgrand-e52-original-mpv-2010-2014.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `nissan-figaro-fk10-convertible-1991-1991.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `nissan-leaf-ze1-2018-2025.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `nissan-qashqai-j11-2014-2017.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `nissan-serena-2010-2016.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `nissan-stagea-wc34-series-1-estate-1996-1998.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `nissan-stagea-wgnc34-autech-260rs-estate-1997-2001.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `optare-switch-2023-command-support-unit.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep; antenna intersects non-white background
+- `peugeot-2008-p24-facelift-2023-2026.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `peugeot-208-p21-facelift-2024-2026.webp` — long soft studio glow / downward shading; visible studio sweep; cleanup risks chrome
+- `peugeot-3008-p84-facelift-2020-2024.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `peugeot-508-mk1-2011-2018.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `peugeot-boxer-ii-2006-2014.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `peugeot-boxer-ii-facelift-2014-2026.webp` — visible horizon; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `peugeot-boxer-ii-facelift-beavertail-2014-2026.webp` — long soft studio glow / downward shading; off-white left/right edges; tinted corners; visible studio gradient; antenna intersects non-white background
+- `peugeot-boxer-ii-facelift-minibus-2014-2026.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `peugeot-django-125-mk1-2017-2026.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `peugeot-expert-iii-facelift-2024-2026.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `peugeot-partner-ii-2008-2018.webp` — visible horizon; visible studio sweep; antenna intersects non-white background
+- `peugeot-partner-iii-2018-2026.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `peugeot-tweet-125-2023-generation-2023-2026.webp` — visible horizon; visible studio sweep; antenna intersects non-white background
+- `porsche-924-1976-1988.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `porsche-cayenne-9y0-2018-2026.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `renault-kangoo-ii-facelift-2013-2021.webp` — visible horizon; antenna intersects non-white background
+- `renault-kangoo-iii-2021-2026.webp` — off-white left/right edges; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `renault-master-iii-facelift-2019-2024.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `renault-megane-iii-2008-2012.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `renault-trafic-iii-2014-2021.webp` — long soft studio glow / downward shading; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `renault-trafic-iii-facelift-2021-2026.webp` — visible studio gradient; cleanup risks chrome
+- `renault-trucks-d-2013-2026.webp` — visible horizon; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `renault-trucks-t-2013-2026.webp` — visible horizon; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `renault-trucks-t-evolution-2021-2026.webp` — visible horizon; visible studio sweep; cleanup risks chrome
+- `renault-zoe-ze40-2017-2019.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `renault-zoe-ze50-2019-2024.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `rolls-royce-ghost-mk2-2020-2026.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `rover-200-r8-cabriolet-convertible-1992-1999.webp` — visible horizon; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `scania-p-series-2016-2026.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `seat-leon-mk2-facelift-2009-2012.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `seat-leon-mk3-2013-2020.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `skoda-octavia-mk3-2013-2020.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `ssangyong-musso-mk1-2018-2021.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `subaru-legacy-gt-b4-be-b4-saloon-1998-2003.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `subaru-legacy-gt-b4-bl-b4-facelift-saloon-2006-2009.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `subaru-legacy-gt-b4-bl-b4-original-saloon-2003-2006.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `subaru-legacy-gt-b4-bn-b4-saloon-2014-2020.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `suzuki-swift-mk3-2010-2017.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `toyota-altezza-xe10-gita-estate-2001-2005.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `toyota-auris-e150-facelift-2010-2012.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `toyota-aygo-ab10-2005-2014.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `toyota-aygo-ab40-2014-2021.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `toyota-c-hr-ax10-2017-2023.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `toyota-chaser-jzx100-1996-2001.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `toyota-corolla-e210-2019-2026.webp` — long soft studio glow / downward shading; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `toyota-crown-athlete-s170-athlete-estate-estate-1999-2007.webp` — visible studio gradient; cleanup risks chrome
+- `toyota-crown-athlete-s170-athlete-saloon-1999-2003.webp` — long soft studio glow / downward shading; off-white left/right edges; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `toyota-crown-athlete-s200-athlete-saloon-2008-2012.webp` — long soft studio glow / downward shading; visible studio sweep; antenna intersects non-white background
+- `toyota-crown-s200-2009-2011.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `toyota-glanza-v-ep91-hatchback-1996-1999.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `toyota-proace-city-mk1-facelift-2024-2026.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `toyota-proace-max-mk1-2024-2026.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `toyota-voxy-r70-mpv-2007-2014.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `toyota-yaris-xp130-2011-2014.webp` — long soft studio glow / downward shading; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `toyota-yaris-xp210-2020-2026.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `triumph-bonneville-street-twin-2016-2020.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep; antenna intersects non-white background
+- `triumph-bonneville-street-twin-2021-2026.webp` — grey bottom floor; visible horizon; cleanup risks tyre edge
+- `tvr-chimaera-faired-headlamp-mk3-roadster-2001-2003.webp` — long soft studio glow / downward shading; visible studio sweep; cleanup risks chrome
+- `tvr-chimaera-original-nose-roadster-1993-1996.webp` — long soft studio glow / downward shading; visible studio sweep; antenna intersects non-white background
+- `tvr-chimaera-revised-nose-roadster-1996-2001.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `vauxhall-astra-k-2015-2021.webp` — visible studio gradient; cleanup risks chrome
+- `vauxhall-combo-cargo-e-2018-2026.webp` — visible horizon; visible studio gradient; visible studio sweep; cleanup risks chrome
+- `vauxhall-corsa-b-hatchback-1993-2000.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `vauxhall-movano-c-2021-2026.webp` — visible horizon; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `vauxhall-nova-1983-1993.webp` — visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `vauxhall-vectra-c-facelift-estate-2005-2008.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `vauxhall-vivaro-a-2001-2014.webp` — long soft studio glow / downward shading; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `vauxhall-vivaro-b-2014-2019.webp` — visible horizon; antenna intersects non-white background
+- `vauxhall-vivaro-c-2019-2024.webp` — long soft studio glow / downward shading; off-white left/right edges; visible studio gradient; cleanup risks chrome
+- `volkswagen-caddy-mk3-facelift-2010-2015.webp` — visible horizon; visible studio sweep; cleanup risks chrome
+- `volkswagen-caddy-mk5-2020-2026.webp` — off-white left/right edges; visible studio gradient; cleanup risks chrome
+- `volkswagen-crafter-mk2-tipper-2017-2026.webp` — long soft studio glow / downward shading; visible horizon; off-white left/right edges; tinted corners; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `volkswagen-golf-mk1-1974-1983.webp` — long soft studio glow / downward shading; visible studio sweep; antenna intersects non-white background
+- `volkswagen-id-buzz-cargo-2022-2026.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `volkswagen-polo-aw-2017-2021.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `volkswagen-polo-aw-facelift-2021-2026.webp` — long soft studio glow / downward shading; visible studio sweep; antenna intersects non-white background
+- `volkswagen-touran-mk1-facelift-2006-2010.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `volkswagen-type-2-t2-1967-1979.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `volvo-fh-2012-2020.webp` — visible horizon; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `volvo-fh-2020-2026.webp` — visible horizon; antenna intersects non-white background
+- `volvo-fl42-2023-zepa.webp` — long soft studio glow / downward shading; visible horizon; visible studio gradient; visible studio sweep; antenna intersects non-white background
+- `volvo-xc90-mk2-2015-2026.webp` — visible studio gradient; visible studio sweep; cleanup risks chrome
+- `wrightbus-eclipse-gemini-2-2009-2017.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep; cleanup risks tyre edge
+- `wrightbus-eclipse-gemini-3-2013-2026.webp` — long soft studio glow / downward shading; visible horizon; visible studio sweep; antenna intersects non-white background
+
+## D — Do not touch (3)
+
+- `renault-master-iv-2024-2026.webp` — long soft studio glow / downward shading; background integral / vehicle fills frame
+- `vauxhall-mokka-a-2013-2020.webp` — background integral / vehicle fills frame
+- `volkswagen-crafter-mk2-2017-2026.webp` — long soft studio glow / downward shading; visible studio sweep; background integral / vehicle fills frame
+
+## Group A
+
+844 images met the white-card standard (white outer edges and corners; only localized soft grounding shadow). Full A filename list omitted for length; see `autoviewer-background-audit-data.json` field `A_filenames` if needed.
+
+## Manual-review notes
+
+- **C / white or light bodywork:** studio floor RGB overlaps paint and reflections; auto matte often eats edges or creates halos.
+- **C / tyre edge:** tread and sidewall sit inside grey floor; aggressive whitening clips or softens tyres.
+- **C / antenna:** thin roof antennas against tinted sweep are easy to erase.
+- **D:** vehicle fills the frame or background cannot be separated reliably from border flood.
+
+Generated: 2026-10-18T23:34:26.848Z

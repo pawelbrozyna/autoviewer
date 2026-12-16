@@ -157,13 +157,21 @@ function useImageFrame(src: string | null, force: boolean) {
  * horizontally centred wrapper: the tab offsets itself to sit flush with the viewport's
  * right edge and is vertically centred on that wrapper.
  */
-export function MobileVehicleCard({ vehicle }: { vehicle: VehicleRecord }) {
+export function MobileVehicleCard({
+  vehicle,
+  openOnArrival = false,
+}: {
+  vehicle: VehicleRecord;
+  /** Open the card once on a phone after a real check. The side tab still reopens it. */
+  openOnArrival?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const [pendingOpen, setPendingOpen] = useState(false);
   const [openFrame, setOpenFrame] = useState<ImageFrame | null>(null);
   const tabRef = useRef<HTMLButtonElement>(null);
+  const openedArrival = useRef<string | null>(null);
   const card = useMemo(() => (open ? buildVehicleCardData(vehicle) : null), [open, vehicle]);
-  const image = useImageFrame(vehicle.summary.imageSrc ?? VEHICLE_PLACEHOLDER_SRC, pendingOpen);
+  const image = useImageFrame(vehicle.summary.imageSrc ?? VEHICLE_PLACEHOLDER_SRC, pendingOpen || openOnArrival);
 
   const openCard = useCallback((frame: ImageFrame | null) => {
     setPendingOpen(false);
@@ -180,6 +188,15 @@ export function MobileVehicleCard({ vehicle }: { vehicle: VehicleRecord }) {
     const timer = window.setTimeout(() => openCard(null), IMAGE_FRAME_WAIT_MS);
     return () => window.clearTimeout(timer);
   }, [pendingOpen, image.settled, image.frame, openCard]);
+
+  const arrivalKey = vehicle.summary.registration;
+  useEffect(() => {
+    if (!openOnArrival || openedArrival.current === arrivalKey) return;
+    if (!window.matchMedia("(max-width: 767px)").matches) return;
+    openedArrival.current = arrivalKey;
+    if (image.settled) openCard(image.frame);
+    else setPendingOpen(true);
+  }, [openOnArrival, arrivalKey, image.settled, image.frame, openCard]);
 
   function requestOpen() {
     if (image.settled) openCard(image.frame);
