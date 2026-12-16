@@ -38,7 +38,6 @@ export type CheckSource =
   | "car-tax-check"
   | "mileage-check"
   | "recall-check"
-  | "vehicle-details"
   | "about"
   | "running-costs"
   | "guides"

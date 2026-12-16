@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
         destination: "/mileage-check",
         statusCode: 301,
       },
+      {
+        source: "/vehicle-details",
+        destination: "/check-a-vehicle",
+        statusCode: 301,
+      },
     ];
   },
 };

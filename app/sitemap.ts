@@ -13,7 +13,6 @@ const INDEXABLE_ROUTES = [
   "/mileage-check",
   "/car-tax-check",
   "/recall-check",
-  "/vehicle-details",
   "/compare-cars",
   "/running-costs",
   "/guides",

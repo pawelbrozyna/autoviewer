@@ -1,5 +1,4 @@
 import {
-  Car,
   ClipboardList,
   Fuel,
   Gauge,
@@ -34,12 +33,6 @@ const features = [
     title: "Car recall check",
     description: "See available manufacturer safety recall information.",
     href: "/recall-check",
-  },
-  {
-    icon: Car,
-    title: "Car details by registration",
-    description: "Make, model, fuel and year from the number plate.",
-    href: "/vehicle-details",
   },
   {
     icon: Fuel,

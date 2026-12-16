@@ -2,7 +2,6 @@ export const navLinks = [
   { href: "/check-a-vehicle", label: "Car Reg Check" },
   { href: "/mot-history", label: "MOT History" },
   { href: "/mileage-check", label: "Mileage Check" },
-  { href: "/vehicle-details", label: "Car Details" },
   { href: "/compare-cars", label: "Compare Cars" },
   { href: "/running-costs", label: "Running Costs" },
   { href: "/guides", label: "Guides" },
@@ -14,7 +13,6 @@ export const footerTools = [
   { href: "/mileage-check", label: "Mileage Check" },
   { href: "/car-tax-check", label: "Tax Check" },
   { href: "/recall-check", label: "Recall Check" },
-  { href: "/vehicle-details", label: "Car Details" },
   { href: "/compare-cars", label: "Compare Cars" },
   { href: "/running-costs", label: "Running Costs" },
   { href: "/guides", label: "Guides" },
@@ -54,11 +52,6 @@ const related = {
     href: "/recall-check",
     label: "Car recall check",
     description: "See available safety recall information.",
-  },
-  carDetails: {
-    href: "/vehicle-details",
-    label: "Car details by registration",
-    description: "Look up make, model, fuel and year by registration.",
   },
   compareCars: {
     href: "/compare-cars",
@@ -109,14 +102,9 @@ export const relatedToolsMap: Record<string, RelatedTool[]> = {
     related.carRegCheck,
     related.buyingChecklist,
   ],
-  "vehicle-details": [
-    related.carRegCheck,
-    related.compareCars,
-    related.runningCosts,
-  ],
   "compare-cars": [
     related.carRegCheck,
-    related.carDetails,
+    related.motHistory,
     related.runningCosts,
   ],
   "running-costs": [
