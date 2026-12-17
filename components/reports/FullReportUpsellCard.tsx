@@ -61,7 +61,7 @@ export function FullReportUpsellCard({
         alt=""
         fill
         sizes="(min-width: 1024px) 1100px, 1px"
-        className={`hidden origin-[100%_55%] scale-[1.375] object-contain object-right [mask-image:linear-gradient(to_right,transparent_20%,black_40%)] lg:block ${
+        className={`hidden origin-[100%_55%] -translate-y-[6px] scale-[1.375] object-contain object-right [mask-image:linear-gradient(to_right,transparent_20%,black_40%)] lg:block ${
           eligible ? "" : "opacity-40 grayscale"
         }`}
       />
