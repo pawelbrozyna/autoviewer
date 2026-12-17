@@ -24,6 +24,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { shareVehicleReport } from "@/lib/reports/share";
+import { IndicativeValueButton } from "@/components/vehicle/IndicativeValueButton";
 import {
   buildVehicleCardData,
   VEHICLE_CARD_DISCLAIMER,
@@ -32,6 +33,10 @@ import {
   type VehicleCardStatKey,
 } from "@/lib/vehicle/vehicle-card";
 import { renderVehicleCardImage } from "@/lib/vehicle/vehicle-card-image";
+import {
+  formatIndicativeGbp,
+  indicativeVehicleValue,
+} from "@/lib/valuation/indicative-value";
 import { plateFont } from "@/components/vehicle/plate-font";
 import {
   hasVehicleColourSwatch,
@@ -315,10 +320,22 @@ function VehicleCardDialog({
   async function downloadImage() {
     if (downloading || !dialogRef.current) return;
     setDownloading(true);
+    const indicative = indicativeVehicleValue({
+      make: vehicle.summary.make,
+      model: `${vehicle.summary.model} ${vehicle.summary.modelTitle ?? ""}`,
+      year: vehicle.summary.year,
+      mileage: vehicle.summary.latestMileage,
+      fuelType: vehicle.summary.fuelType,
+      vehicleCategory: vehicle.summary.vehicleCategory,
+    });
     const blob = await renderVehicleCardImage({
       card,
       frame: imageFrame,
       icons: collectStatIcons(dialogRef.current),
+      indicativeIcon: collectIndicativeIcon(dialogRef.current),
+      indicative: indicative
+        ? { amount: formatIndicativeGbp(indicative.amountGbp), tolerance: indicative.tolerance }
+        : { amount: null, tolerance: null },
       fontFamily: getComputedStyle(dialogRef.current).fontFamily,
     }).catch(() => null);
     setDownloading(false);
@@ -424,10 +441,11 @@ function VehicleCardDialog({
         ) : null}
 
         <div className="px-3 pb-3 pt-2">
+          <IndicativeValueButton vehicle={vehicle} />
           <button
             type="button"
             onClick={onViewReport}
-            className="flex min-h-[46px] w-full items-center gap-3 rounded-[14px] bg-blue px-4 text-left text-white shadow-[0_8px_18px_rgba(23,105,224,0.3)] transition hover:bg-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2"
+            className="mt-2 flex min-h-[46px] w-full items-center gap-3 rounded-[14px] bg-blue px-4 text-left text-white shadow-[0_8px_18px_rgba(23,105,224,0.3)] transition hover:bg-blue-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2"
           >
             <FileText className="h-5 w-5 shrink-0" aria-hidden />
             <span className="min-w-0 flex-1">
@@ -517,6 +535,17 @@ function collectStatIcons(root: HTMLElement): Partial<Record<VehicleCardStatKey,
     icons[key] = new XMLSerializer().serializeToString(clone).replaceAll("currentColor", "#1769e0");
   });
   return icons;
+}
+
+function collectIndicativeIcon(root: HTMLElement): string | null {
+  const svg = root.querySelector<SVGElement>("[data-indicative-value] svg");
+  if (!svg) return null;
+  const clone = svg.cloneNode(true) as SVGElement;
+  clone.removeAttribute("class");
+  clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  clone.setAttribute("width", "96");
+  clone.setAttribute("height", "96");
+  return new XMLSerializer().serializeToString(clone).replaceAll("currentColor", "#1b7a43");
 }
 
 function StatTile({ item }: { item: VehicleCardStat }) {

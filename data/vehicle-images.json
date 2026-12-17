@@ -1,8 +1,8 @@
 {
   "library": "AutoViewer vehicle image library v12",
-  "count": 1129,
+  "count": 1313,
   "format": "webp",
-  "selectionBasis": "Prioritised for UK used-vehicle and vehicle-parc relevance. Positions 1-300 cover common UK cars; 301-340 vans and light commercial vehicles; 341-370 motorcycles; 371-400 scooters; 401-450 pickups, larger/older commercial vans and van-based MPVs; 451-500 add high-priority UK used-car gaps, current EVs/hybrids and premium used models; 501-600 fill UK everyday-road gaps (2005-2020 hatchbacks, MPVs, budget family cars and small crossovers). 601-666 add current generations and facelifts of top sellers, new brands (BYD, Jaecoo, Omoda), London taxis, older common vans, used-car gaps and common UK buses. 667-678 fill real-lookup gaps and adjacent generations (Rifter, Partner Tepee, Fabia Mk1, Infiniti Q30, Smart #1, EQE saloon and SUV, Actros trucks, GB Kite Electroliner, BYD BD11 and B12). 679-689 add common London bus bodies (New Routemaster, Gemini 2 and 3, Enviro400 City, Enviro200 Mk1, MCV, StreetLite, MetroDecker EV, Enviro100EV, Enviro400EV). 690-746 add older UK cars (Jaguar X-Type, Saab 9-3, Citroen Xsara), Honda Stepwgn imports, Yadea scooters and common UK trucks (DAF, Scania, MAN, Volvo, Iveco, Renault Trucks, Mercedes-Benz Atego and Arocs). 747-873 add classic and modern-classic generations (British classics, older Ford, Vauxhall, Land Rover, VW, BMW, Mercedes-Benz and Porsche, French and Italian classics, Japanese modern classics). 874-881 add the Volkswagen Multivan T7, Porsche 911 996-992 and BMW 6 Series E63/E64, F06 Gran Coupe and 6 Series GT G32. 882-948 add luxury, supercar, JDM import and drift coverage (Rolls-Royce, Bentley, Aston Martin, Range Rover L322, Toyota, Lexus SC, Nissan, Mazda RX, Lamborghini, Ferrari, McLaren, Audi R8); 911, 916 and 917 share the images of 910, 915 and 913. 949-958 fill real-lookup gaps: Kia Sorento BL, XM, MQ4 and MQ4 facelift, Volkswagen Sharan Mk1 and Mk2, DAF XB, Volvo V50 and Suzuki Grand Vitara Mk1 and Mk2; 188 covers the whole Sorento UM 2015-2020 because the 2018 facelift looks almost the same. 959-1008 fill older and adjacent generations of common UK cars and vans found in real lookups (VW Transporter T5, Ford Transit Mk6, BMW E87/E60/E84/F15, Audi B7/C6/8R/8U/8J, Mercedes-Benz W169/W203/W211/W246/W167, Sprinter T1N, Vito W639, Discovery L319, Range Rover Sport L320, Astra G, Zafira A, Combo C, Vivaro A, Trafic II, Ducato X250, Dispatch II, Mondeo Mk3, Ka Mk1, Mustang S550, Jaguar XF X250/X260, Navara D40, L200 Series 4, Passat B5, Touran 1T3, Prius XW20, Yaris XP10, XC90 Mk1, V70 Mk3, MG ZS EV facelift, HR-V Mk3, CUPRA Leon, Santa Fe TM, Sportage KM, Tucson JM, Mazda6 GJ, MX-5 NC, 508 Mk1). 1009-1013 add street-test finds: Toyota Estima XR50, Dacia Spring facelift, Volkswagen ID. Buzz Cargo, Toyota Avensis T25 and Nissan Serena C26. pendingVehicles lists catalogued generations whose image is not generated yet; the matcher resolves them to the placeholder until each record moves into vehicles with its file. 1014-1072 add Sheffield Council visual families (minibuses, tippers, beavertails, Lutons, crew vans, plant and equipment). pendingVehicles 1073-1088 hold London Fire Brigade specialist-body families from the LFB Fleet List March 2025 audit (pumping appliances, FRU, CSU, DIM, FIU, HDU, hose layer, resilience/OSU, turntable ladders, AWD, Zepa, GP van and marked-red minibus); these are emergency-service body records and do not replace generic van/truck images. This is a practical image-bucket catalogue, not an exact sales ranking. 1100-1123 add AutoViewer audit-set classics and modern classics for Bongo, MG TF, Z3, Puma Mk1, Omega B, XKR, Copen, FTO, Trooper, Elgrand and Toyota Crown generations. 1124-1129 add Jaecoo 5/E5/8 and Omoda E5/7/9 Mk1 UK range coverage.",
+  "selectionBasis": "Prioritised for UK used-vehicle and vehicle-parc relevance. Positions 1-300 cover common UK cars; 301-340 vans and light commercial vehicles; 341-370 motorcycles; 371-400 scooters; 401-450 pickups, larger/older commercial vans and van-based MPVs; 451-500 add high-priority UK used-car gaps, current EVs/hybrids and premium used models; 501-600 fill UK everyday-road gaps (2005-2020 hatchbacks, MPVs, budget family cars and small crossovers). 601-666 add current generations and facelifts of top sellers, new brands (BYD, Jaecoo, Omoda), London taxis, older common vans, used-car gaps and common UK buses. 667-678 fill real-lookup gaps and adjacent generations (Rifter, Partner Tepee, Fabia Mk1, Infiniti Q30, Smart #1, EQE saloon and SUV, Actros trucks, GB Kite Electroliner, BYD BD11 and B12). 679-689 add common London bus bodies (New Routemaster, Gemini 2 and 3, Enviro400 City, Enviro200 Mk1, MCV, StreetLite, MetroDecker EV, Enviro100EV, Enviro400EV). 690-746 add older UK cars (Jaguar X-Type, Saab 9-3, Citroen Xsara), Honda Stepwgn imports, Yadea scooters and common UK trucks (DAF, Scania, MAN, Volvo, Iveco, Renault Trucks, Mercedes-Benz Atego and Arocs). 747-873 add classic and modern-classic generations (British classics, older Ford, Vauxhall, Land Rover, VW, BMW, Mercedes-Benz and Porsche, French and Italian classics, Japanese modern classics). 874-881 add the Volkswagen Multivan T7, Porsche 911 996-992 and BMW 6 Series E63/E64, F06 Gran Coupe and 6 Series GT G32. 882-948 add luxury, supercar, JDM import and drift coverage (Rolls-Royce, Bentley, Aston Martin, Range Rover L322, Toyota, Lexus SC, Nissan, Mazda RX, Lamborghini, Ferrari, McLaren, Audi R8); 911, 916 and 917 share the images of 910, 915 and 913. 949-958 fill real-lookup gaps: Kia Sorento BL, XM, MQ4 and MQ4 facelift, Volkswagen Sharan Mk1 and Mk2, DAF XB, Volvo V50 and Suzuki Grand Vitara Mk1 and Mk2; 188 covers the whole Sorento UM 2015-2020 because the 2018 facelift looks almost the same. 959-1008 fill older and adjacent generations of common UK cars and vans found in real lookups (VW Transporter T5, Ford Transit Mk6, BMW E87/E60/E84/F15, Audi B7/C6/8R/8U/8J, Mercedes-Benz W169/W203/W211/W246/W167, Sprinter T1N, Vito W639, Discovery L319, Range Rover Sport L320, Astra G, Zafira A, Combo C, Vivaro A, Trafic II, Ducato X250, Dispatch II, Mondeo Mk3, Ka Mk1, Mustang S550, Jaguar XF X250/X260, Navara D40, L200 Series 4, Passat B5, Touran 1T3, Prius XW20, Yaris XP10, XC90 Mk1, V70 Mk3, MG ZS EV facelift, HR-V Mk3, CUPRA Leon, Santa Fe TM, Sportage KM, Tucson JM, Mazda6 GJ, MX-5 NC, 508 Mk1). 1009-1013 add street-test finds: Toyota Estima XR50, Dacia Spring facelift, Volkswagen ID. Buzz Cargo, Toyota Avensis T25 and Nissan Serena C26. pendingVehicles lists catalogued generations whose image is not generated yet; the matcher resolves them to the placeholder until each record moves into vehicles with its file. 1014-1072 add Sheffield Council visual families (minibuses, tippers, beavertails, Lutons, crew vans, plant and equipment). pendingVehicles 1073-1088 hold London Fire Brigade specialist-body families from the LFB Fleet List March 2025 audit (pumping appliances, FRU, CSU, DIM, FIU, HDU, hose layer, resilience/OSU, turntable ladders, AWD, Zepa, GP van and marked-red minibus); these are emergency-service body records and do not replace generic van/truck images. This is a practical image-bucket catalogue, not an exact sales ranking. 1100-1123 add AutoViewer audit-set classics and modern classics for Bongo, MG TF, Z3, Puma Mk1, Omega B, XKR, Copen, FTO, Trooper, Elgrand and Toyota Crown generations. 1124-1129 add Jaecoo 5/E5/8 and Omoda E5/7/9 Mk1 UK range coverage. 1130 onwards register existing uncatalogued illustrations for used and classic vehicles that were already drawn, one primary body per generation. Later registrations add a body or facelift only when the production year, an explicit body or derivative word, or electric fuel distinguishes it. Coupe, convertible, cabriolet and roadster stay separate. An unqualified model name keeps the body already registered for that generation.",
   "imageStandard": {
     "format": "webp",
     "size": "1000x750",
@@ -4726,11 +4726,11 @@
     {
       "priority": 471,
       "make": "Ford",
-      "model": "Focus",
+      "model": "Focus Estate",
       "generation": "Mk1 facelift",
       "yearFrom": 2002,
       "yearTo": 2004,
-      "bodyType": "hatchback-estate",
+      "bodyType": "estate",
       "filename": "ford-focus-mk1-facelift-2002-2004.webp"
     },
     {
@@ -5876,11 +5876,11 @@
     {
       "priority": 586,
       "make": "Vauxhall",
-      "model": "Vectra",
+      "model": "Vectra Saloon",
       "generation": "C facelift",
       "yearFrom": 2005,
       "yearTo": 2008,
-      "bodyType": "hatchback-estate",
+      "bodyType": "saloon",
       "filename": "vauxhall-vectra-c-facelift-2005-2008.webp"
     },
     {
@@ -8807,10 +8807,10 @@
       "priority": 879,
       "make": "BMW",
       "model": "6 Series",
-      "generation": "E63/E64",
+      "generation": "E63",
       "yearFrom": 2004,
       "yearTo": 2010,
-      "bodyType": "coupe-roadster",
+      "bodyType": "coupe",
       "filename": "bmw-6-series-e63-2004-2010.webp"
     },
     {
@@ -9469,7 +9469,7 @@
       "model": "Mulsanne",
       "generation": "Mk1",
       "yearFrom": 2010,
-      "yearTo": 2020,
+      "yearTo": 2015,
       "bodyType": "saloon",
       "filename": "bentley-mulsanne-2010-2020.webp"
     },
@@ -11020,7 +11020,7 @@
       "generation": "SG",
       "yearFrom": 1995,
       "yearTo": 2005,
-      "bodyType": "mpv",
+      "bodyType": "van",
       "filename": "mazda-bongo-sg-1995-2005.webp"
     },
     {
@@ -11059,7 +11059,7 @@
       "model": "Omega",
       "generation": "B",
       "yearFrom": 1994,
-      "yearTo": 2003,
+      "yearTo": 1998,
       "bodyType": "saloon",
       "filename": "vauxhall-omega-b-1994-2003.webp"
     },
@@ -11069,7 +11069,7 @@
       "model": "XKR",
       "generation": "X100",
       "yearFrom": 1996,
-      "yearTo": 2005,
+      "yearTo": 2003,
       "bodyType": "coupe",
       "filename": "jaguar-xkr-x100-1996-2005.webp"
     },
@@ -11107,8 +11107,8 @@
       "priority": 1109,
       "make": "Mitsubishi",
       "model": "FTO",
-      "generation": "FTO",
-      "yearFrom": 1994,
+      "generation": "FTO facelift",
+      "yearFrom": 1997,
       "yearTo": 2000,
       "bodyType": "coupe",
       "filename": "mitsubishi-fto-1994-2000.webp"
@@ -11117,8 +11117,8 @@
       "priority": 1110,
       "make": "Isuzu",
       "model": "Trooper",
-      "generation": "Mk2",
-      "yearFrom": 1992,
+      "generation": "Mk2 facelift",
+      "yearFrom": 1998,
       "yearTo": 2005,
       "bodyType": "suv",
       "filename": "isuzu-trooper-mk2-1992-2005.webp"
@@ -11137,8 +11137,8 @@
       "priority": 1112,
       "make": "Nissan",
       "model": "Elgrand",
-      "generation": "E51",
-      "yearFrom": 2002,
+      "generation": "E51 facelift",
+      "yearFrom": 2004,
       "yearTo": 2009,
       "bodyType": "mpv",
       "filename": "nissan-elgrand-e51-2002-2009.webp"
@@ -11147,8 +11147,8 @@
       "priority": 1113,
       "make": "Nissan",
       "model": "Elgrand",
-      "generation": "E52",
-      "yearFrom": 2011,
+      "generation": "E52 facelift",
+      "yearFrom": 2014,
       "yearTo": 2026,
       "bodyType": "mpv",
       "filename": "nissan-elgrand-e52-2011-2026.webp"
@@ -11312,15 +11312,1848 @@
       "yearTo": 2026,
       "bodyType": "suv",
       "filename": "omoda-9-mk1-2025-2026.webp"
+    },
+    {
+      "priority": 1130,
+      "make": "Vauxhall",
+      "model": "Astra",
+      "generation": "F",
+      "yearFrom": 1992,
+      "yearTo": 1998,
+      "bodyType": "hatchback",
+      "filename": "vauxhall-astra-f-uk-mk3-hatchback-1991-1998.webp"
+    },
+    {
+      "priority": 1131,
+      "make": "Vauxhall",
+      "model": "Corsa",
+      "generation": "B",
+      "yearFrom": 1993,
+      "yearTo": 2000,
+      "bodyType": "hatchback",
+      "filename": "vauxhall-corsa-b-hatchback-1993-2000.webp"
+    },
+    {
+      "priority": 1132,
+      "make": "Vauxhall",
+      "model": "Vectra",
+      "generation": "B",
+      "yearFrom": 1995,
+      "yearTo": 1999,
+      "bodyType": "hatchback",
+      "filename": "vauxhall-vectra-b-original-hatchback-1995-1999.webp"
+    },
+    {
+      "priority": 1133,
+      "make": "Vauxhall",
+      "model": "Vectra",
+      "generation": "B facelift",
+      "yearFrom": 1999,
+      "yearTo": 2002,
+      "bodyType": "hatchback",
+      "filename": "vauxhall-vectra-b-facelift-hatchback-1999-2002.webp"
+    },
+    {
+      "priority": 1134,
+      "make": "Vauxhall",
+      "model": "Vectra",
+      "generation": "C",
+      "yearFrom": 2002,
+      "yearTo": 2005,
+      "bodyType": "hatchback",
+      "filename": "vauxhall-vectra-c-hatchback-2002-2005.webp"
+    },
+    {
+      "priority": 1135,
+      "make": "Vauxhall",
+      "model": "Signum",
+      "generation": "Original",
+      "yearFrom": 2003,
+      "yearTo": 2005,
+      "bodyType": "hatchback",
+      "filename": "vauxhall-signum-original-hatchback-2003-2005.webp"
+    },
+    {
+      "priority": 1136,
+      "make": "Vauxhall",
+      "model": "Signum",
+      "generation": "Facelift",
+      "yearFrom": 2005,
+      "yearTo": 2008,
+      "bodyType": "hatchback",
+      "filename": "vauxhall-signum-facelift-hatchback-2005-2008.webp"
+    },
+    {
+      "priority": 1137,
+      "make": "Vauxhall",
+      "model": "Tigra",
+      "generation": "A",
+      "yearFrom": 1994,
+      "yearTo": 2000,
+      "bodyType": "coupe",
+      "filename": "vauxhall-tigra-a-coupe-1994-2000.webp"
+    },
+    {
+      "priority": 1138,
+      "make": "Vauxhall",
+      "model": "Tigra",
+      "generation": "B",
+      "yearFrom": 2004,
+      "yearTo": 2009,
+      "bodyType": "roadster",
+      "filename": "vauxhall-tigra-b-twintop-roadster-2004-2009.webp"
+    },
+    {
+      "priority": 1139,
+      "make": "Ford",
+      "model": "Fiesta",
+      "generation": "Mk4",
+      "yearFrom": 1995,
+      "yearTo": 1999,
+      "bodyType": "hatchback",
+      "filename": "ford-fiesta-uk-mk4-be91-hatchback-1995-1999.webp"
+    },
+    {
+      "priority": 1140,
+      "make": "Ford",
+      "model": "Fiesta",
+      "generation": "Mk5",
+      "yearFrom": 1999,
+      "yearTo": 2002,
+      "bodyType": "hatchback",
+      "filename": "ford-fiesta-uk-mk5-be91-facelift-hatchback-1999-2002.webp"
+    },
+    {
+      "priority": 1141,
+      "make": "Ford",
+      "model": "Focus",
+      "generation": "Mk1",
+      "yearFrom": 1998,
+      "yearTo": 2001,
+      "bodyType": "hatchback",
+      "filename": "ford-focus-mk1-original-hatchback-1998-2001.webp"
+    },
+    {
+      "priority": 1142,
+      "make": "Ford",
+      "model": "Cougar",
+      "generation": "MC",
+      "yearFrom": 1998,
+      "yearTo": 2002,
+      "bodyType": "coupe",
+      "filename": "ford-cougar-mc-coupe-1998-2002.webp"
+    },
+    {
+      "priority": 1143,
+      "make": "Ford",
+      "model": "Probe",
+      "generation": "Mk2",
+      "yearFrom": 1994,
+      "yearTo": 1997,
+      "bodyType": "coupe",
+      "filename": "ford-probe-mk2-uk-coupe-1994-1997.webp"
+    },
+    {
+      "priority": 1144,
+      "make": "Ford",
+      "model": "SportKa",
+      "generation": "Mk1",
+      "yearFrom": 2003,
+      "yearTo": 2008,
+      "bodyType": "hatchback",
+      "filename": "ford-sportka-sportka-hatchback-2003-2008.webp"
+    },
+    {
+      "priority": 1145,
+      "make": "Ford",
+      "model": "StreetKa",
+      "generation": "Mk1",
+      "yearFrom": 2003,
+      "yearTo": 2006,
+      "bodyType": "roadster",
+      "filename": "ford-streetka-streetka-roadster-2003-2006.webp"
+    },
+    {
+      "priority": 1146,
+      "make": "Land Rover",
+      "model": "Freelander",
+      "generation": "L314",
+      "yearFrom": 1997,
+      "yearTo": 2003,
+      "bodyType": "suv",
+      "filename": "land-rover-freelander-1-l314-original-suv-five-door-1997-2003.webp"
+    },
+    {
+      "priority": 1147,
+      "make": "Land Rover",
+      "model": "Freelander",
+      "generation": "L314 facelift",
+      "yearFrom": 2003,
+      "yearTo": 2006,
+      "bodyType": "suv",
+      "filename": "land-rover-freelander-1-l314-facelift-suv-five-door-2003-2006.webp"
+    },
+    {
+      "priority": 1148,
+      "make": "Lotus",
+      "model": "Elise",
+      "generation": "S1",
+      "yearFrom": 1996,
+      "yearTo": 2001,
+      "bodyType": "roadster",
+      "filename": "lotus-elise-s1-type-111-roadster-1996-2001.webp"
+    },
+    {
+      "priority": 1149,
+      "make": "Lotus",
+      "model": "Elise",
+      "generation": "S2",
+      "yearFrom": 2001,
+      "yearTo": 2010,
+      "bodyType": "roadster",
+      "filename": "lotus-elise-s2-type-111-roadster-2001-2010.webp"
+    },
+    {
+      "priority": 1150,
+      "make": "TVR",
+      "model": "Griffith",
+      "generation": "1990s",
+      "yearFrom": 1992,
+      "yearTo": 2002,
+      "bodyType": "roadster",
+      "filename": "tvr-griffith-roadster-1992-2002.webp"
+    },
+    {
+      "priority": 1151,
+      "make": "TVR",
+      "model": "Chimaera",
+      "generation": "Original nose",
+      "yearFrom": 1993,
+      "yearTo": 1996,
+      "bodyType": "roadster",
+      "filename": "tvr-chimaera-original-nose-roadster-1993-1996.webp"
+    },
+    {
+      "priority": 1152,
+      "make": "TVR",
+      "model": "Chimaera",
+      "generation": "Revised nose",
+      "yearFrom": 1996,
+      "yearTo": 2001,
+      "bodyType": "roadster",
+      "filename": "tvr-chimaera-revised-nose-roadster-1996-2001.webp"
+    },
+    {
+      "priority": 1153,
+      "make": "TVR",
+      "model": "Chimaera",
+      "generation": "Faired headlamps",
+      "yearFrom": 2001,
+      "yearTo": 2003,
+      "bodyType": "roadster",
+      "filename": "tvr-chimaera-faired-headlamp-mk3-roadster-2001-2003.webp"
+    },
+    {
+      "priority": 1154,
+      "make": "TVR",
+      "model": "Cerbera",
+      "generation": "Original lamps",
+      "yearFrom": 1996,
+      "yearTo": 2000,
+      "bodyType": "coupe",
+      "filename": "tvr-cerbera-original-lamps-coupe-1996-2000.webp"
+    },
+    {
+      "priority": 1155,
+      "make": "TVR",
+      "model": "Cerbera",
+      "generation": "Revised lamps",
+      "yearFrom": 2000,
+      "yearTo": 2006,
+      "bodyType": "coupe",
+      "filename": "tvr-cerbera-revised-lamps-coupe-2000-2006.webp"
+    },
+    {
+      "priority": 1156,
+      "make": "Honda",
+      "model": "S2000",
+      "generation": "AP1",
+      "yearFrom": 1999,
+      "yearTo": 2003,
+      "bodyType": "roadster",
+      "filename": "honda-s2000-ap1-original-roadster-1999-2003.webp"
+    },
+    {
+      "priority": 1157,
+      "make": "Honda",
+      "model": "S2000",
+      "generation": "AP1 UK facelift",
+      "yearFrom": 2003,
+      "yearTo": 2009,
+      "bodyType": "roadster",
+      "filename": "honda-s2000-ap1-uk-facelift-roadster-2003-2009.webp"
+    },
+    {
+      "priority": 1158,
+      "make": "Honda",
+      "model": "Prelude",
+      "generation": "Fourth generation",
+      "yearFrom": 1991,
+      "yearTo": 1996,
+      "bodyType": "coupe",
+      "filename": "honda-prelude-ba8-ba9-bb1-bb4-coupe-1991-1996.webp"
+    },
+    {
+      "priority": 1159,
+      "make": "Honda",
+      "model": "Prelude",
+      "generation": "Fifth generation",
+      "yearFrom": 1996,
+      "yearTo": 2001,
+      "bodyType": "coupe",
+      "filename": "honda-prelude-bb5-bb9-coupe-1996-2001.webp"
+    },
+    {
+      "priority": 1160,
+      "make": "Honda",
+      "model": "Accord Type R",
+      "generation": "CH1",
+      "yearFrom": 1998,
+      "yearTo": 2001,
+      "bodyType": "saloon",
+      "filename": "honda-accord-type-r-ch1-original-saloon-1998-2001.webp"
+    },
+    {
+      "priority": 1161,
+      "make": "Honda",
+      "model": "Accord Type R",
+      "generation": "CH1 facelift",
+      "yearFrom": 2001,
+      "yearTo": 2002,
+      "bodyType": "saloon",
+      "filename": "honda-accord-type-r-ch1-facelift-saloon-2001-2002.webp"
+    },
+    {
+      "priority": 1162,
+      "make": "BMW",
+      "model": "Z4",
+      "generation": "E85",
+      "yearFrom": 2002,
+      "yearTo": 2008,
+      "bodyType": "roadster",
+      "filename": "bmw-z4-e85-roadster-2002-2008.webp"
+    },
+    {
+      "priority": 1163,
+      "make": "BMW",
+      "model": "7 Series",
+      "generation": "E38",
+      "yearFrom": 1994,
+      "yearTo": 2001,
+      "bodyType": "saloon",
+      "filename": "bmw-7-series-e38-e38l-saloon-1994-2001.webp"
+    },
+    {
+      "priority": 1164,
+      "make": "BMW",
+      "model": "7 Series",
+      "generation": "E65",
+      "yearFrom": 2001,
+      "yearTo": 2005,
+      "bodyType": "saloon",
+      "filename": "bmw-7-series-e65-e66-original-saloon-2001-2005.webp"
+    },
+    {
+      "priority": 1165,
+      "make": "BMW",
+      "model": "7 Series",
+      "generation": "E65 facelift",
+      "yearFrom": 2005,
+      "yearTo": 2008,
+      "bodyType": "saloon",
+      "filename": "bmw-7-series-e65-e66-facelift-saloon-2005-2008.webp"
+    },
+    {
+      "priority": 1166,
+      "make": "Jaguar",
+      "model": "S-Type",
+      "generation": "X200",
+      "yearFrom": 1999,
+      "yearTo": 2004,
+      "bodyType": "saloon",
+      "filename": "jaguar-s-type-x200-x202-saloon-1999-2004.webp"
+    },
+    {
+      "priority": 1167,
+      "make": "Jaguar",
+      "model": "S-Type",
+      "generation": "X204 facelift",
+      "yearFrom": 2004,
+      "yearTo": 2007,
+      "bodyType": "saloon",
+      "filename": "jaguar-s-type-x204-facelift-saloon-2004-2007.webp"
+    },
+    {
+      "priority": 1168,
+      "make": "Jaguar",
+      "model": "XJ",
+      "generation": "XJ40",
+      "yearFrom": 1988,
+      "yearTo": 1994,
+      "bodyType": "saloon",
+      "filename": "jaguar-xj-xj40-saloon-1986-1994.webp"
+    },
+    {
+      "priority": 1169,
+      "make": "Jaguar",
+      "model": "XJ",
+      "generation": "X300",
+      "yearFrom": 1994,
+      "yearTo": 1997,
+      "bodyType": "saloon",
+      "filename": "jaguar-xj-x300-saloon-1994-1997.webp"
+    },
+    {
+      "priority": 1170,
+      "make": "Jaguar",
+      "model": "E-Pace",
+      "generation": "X540",
+      "yearFrom": 2017,
+      "yearTo": 2020,
+      "bodyType": "suv",
+      "filename": "jaguar-e-pace-x540-original-suv-2017-2020.webp"
+    },
+    {
+      "priority": 1171,
+      "make": "Jaguar",
+      "model": "E-Pace",
+      "generation": "X540 facelift",
+      "yearFrom": 2020,
+      "yearTo": 2026,
+      "bodyType": "suv",
+      "filename": "jaguar-e-pace-x540-facelift-suv-2020-2026.webp"
+    },
+    {
+      "priority": 1172,
+      "make": "MG",
+      "model": "ZS",
+      "generation": "X20",
+      "yearFrom": 2001,
+      "yearTo": 2004,
+      "bodyType": "hatchback",
+      "filename": "mg-zs-x20-original-hatchback-2001-2004.webp"
+    },
+    {
+      "priority": 1173,
+      "make": "MG",
+      "model": "ZS",
+      "generation": "X20 facelift",
+      "yearFrom": 2004,
+      "yearTo": 2005,
+      "bodyType": "hatchback",
+      "filename": "mg-zs-x20-facelift-hatchback-2004-2005.webp"
+    },
+    {
+      "priority": 1174,
+      "make": "MG",
+      "model": "ZT",
+      "generation": "X10",
+      "yearFrom": 2001,
+      "yearTo": 2004,
+      "bodyType": "saloon",
+      "filename": "mg-zt-x10-original-saloon-2001-2004.webp"
+    },
+    {
+      "priority": 1175,
+      "make": "MG",
+      "model": "ZT",
+      "generation": "X10 facelift",
+      "yearFrom": 2004,
+      "yearTo": 2005,
+      "bodyType": "saloon",
+      "filename": "mg-zt-x10-facelift-saloon-2004-2005.webp"
+    },
+    {
+      "priority": 1176,
+      "make": "Rover",
+      "model": "25",
+      "generation": "R3",
+      "yearFrom": 1999,
+      "yearTo": 2004,
+      "bodyType": "hatchback",
+      "filename": "rover-25-r3-original-hatchback-1999-2004.webp"
+    },
+    {
+      "priority": 1177,
+      "make": "Rover",
+      "model": "25",
+      "generation": "R3 facelift",
+      "yearFrom": 2004,
+      "yearTo": 2005,
+      "bodyType": "hatchback",
+      "filename": "rover-25-r3-facelift-hatchback-2004-2005.webp"
+    },
+    {
+      "priority": 1178,
+      "make": "Rover",
+      "model": "45",
+      "generation": "HH-R",
+      "yearFrom": 1999,
+      "yearTo": 2004,
+      "bodyType": "hatchback",
+      "filename": "rover-45-hh-r-original-hatchback-1999-2004.webp"
+    },
+    {
+      "priority": 1179,
+      "make": "Rover",
+      "model": "45",
+      "generation": "HH-R facelift",
+      "yearFrom": 2004,
+      "yearTo": 2005,
+      "bodyType": "hatchback",
+      "filename": "rover-45-hh-r-facelift-hatchback-2004-2005.webp"
+    },
+    {
+      "priority": 1180,
+      "make": "Rover",
+      "model": "75",
+      "generation": "R40",
+      "yearFrom": 1999,
+      "yearTo": 2004,
+      "bodyType": "saloon",
+      "filename": "rover-75-r40-original-saloon-1999-2004.webp"
+    },
+    {
+      "priority": 1181,
+      "make": "Rover",
+      "model": "75",
+      "generation": "R40 facelift",
+      "yearFrom": 2004,
+      "yearTo": 2005,
+      "bodyType": "saloon",
+      "filename": "rover-75-r40-facelift-saloon-2004-2005.webp"
+    },
+    {
+      "priority": 1182,
+      "make": "Rover",
+      "model": "200",
+      "generation": "SD3",
+      "yearFrom": 1984,
+      "yearTo": 1989,
+      "bodyType": "saloon",
+      "filename": "rover-200-sd3-saloon-1984-1989.webp"
+    },
+    {
+      "priority": 1183,
+      "make": "Rover",
+      "model": "200",
+      "generation": "R8",
+      "yearFrom": 1989,
+      "yearTo": 1995,
+      "bodyType": "hatchback",
+      "filename": "rover-200-r8-hatchback-1989-1995.webp"
+    },
+    {
+      "priority": 1184,
+      "make": "Rover",
+      "model": "200",
+      "generation": "R3",
+      "yearFrom": 1995,
+      "yearTo": 1999,
+      "bodyType": "hatchback",
+      "filename": "rover-200-r3-hatchback-1995-1999.webp"
+    },
+    {
+      "priority": 1185,
+      "make": "Porsche",
+      "model": "Cayman",
+      "generation": "987.1",
+      "yearFrom": 2005,
+      "yearTo": 2008,
+      "bodyType": "coupe",
+      "filename": "porsche-cayman-987-1-coupe-2005-2008.webp"
+    },
+    {
+      "priority": 1186,
+      "make": "Porsche",
+      "model": "Cayman",
+      "generation": "987.2",
+      "yearFrom": 2009,
+      "yearTo": 2012,
+      "bodyType": "coupe",
+      "filename": "porsche-cayman-987-2-coupe-2009-2012.webp"
+    },
+    {
+      "priority": 1187,
+      "make": "Porsche",
+      "model": "Taycan",
+      "generation": "9J1",
+      "yearFrom": 2019,
+      "yearTo": 2024,
+      "bodyType": "saloon",
+      "filename": "porsche-taycan-9j1-original-saloon-2019-2024.webp"
+    },
+    {
+      "priority": 1188,
+      "make": "Porsche",
+      "model": "Taycan",
+      "generation": "9J1 facelift",
+      "yearFrom": 2024,
+      "yearTo": 2026,
+      "bodyType": "saloon",
+      "filename": "porsche-taycan-9j1-facelift-saloon-2024-2026.webp"
+    },
+    {
+      "priority": 1189,
+      "make": "Porsche",
+      "model": "Taycan Cross Turismo",
+      "generation": "9J1",
+      "yearFrom": 2021,
+      "yearTo": 2026,
+      "bodyType": "estate",
+      "filename": "porsche-taycan-cross-turismo-estate-2021-2026.webp"
+    },
+    {
+      "priority": 1190,
+      "make": "Audi",
+      "model": "A2",
+      "generation": "8Z",
+      "yearFrom": 1999,
+      "yearTo": 2005,
+      "bodyType": "hatchback",
+      "filename": "audi-a2-8z-hatchback-1999-2005.webp"
+    },
+    {
+      "priority": 1191,
+      "make": "Audi",
+      "model": "Q7",
+      "generation": "4L",
+      "yearFrom": 2006,
+      "yearTo": 2009,
+      "bodyType": "suv",
+      "filename": "audi-q7-4l-original-suv-2006-2009.webp"
+    },
+    {
+      "priority": 1192,
+      "make": "Audi",
+      "model": "Q7",
+      "generation": "4L facelift",
+      "yearFrom": 2009,
+      "yearTo": 2015,
+      "bodyType": "suv",
+      "filename": "audi-q7-4l-facelift-suv-2009-2015.webp"
+    },
+    {
+      "priority": 1193,
+      "make": "Audi",
+      "model": "S3",
+      "generation": "8L",
+      "yearFrom": 1999,
+      "yearTo": 2003,
+      "bodyType": "hatchback",
+      "filename": "audi-s3-8l-hatchback-1999-2003.webp"
+    },
+    {
+      "priority": 1194,
+      "make": "Audi",
+      "model": "S4",
+      "generation": "B5",
+      "yearFrom": 1997,
+      "yearTo": 2001,
+      "bodyType": "saloon",
+      "filename": "audi-s4-b5-saloon-1997-2001.webp"
+    },
+    {
+      "priority": 1195,
+      "make": "Audi",
+      "model": "RS4",
+      "generation": "B7",
+      "yearFrom": 2006,
+      "yearTo": 2008,
+      "bodyType": "saloon",
+      "filename": "audi-rs4-b7-saloon-2006-2008.webp"
+    },
+    {
+      "priority": 1196,
+      "make": "Volkswagen",
+      "model": "Bora",
+      "generation": "1J",
+      "yearFrom": 1998,
+      "yearTo": 2005,
+      "bodyType": "saloon",
+      "filename": "volkswagen-bora-1j-saloon-1998-2005.webp"
+    },
+    {
+      "priority": 1197,
+      "make": "Volkswagen",
+      "model": "Beetle",
+      "generation": "A5",
+      "yearFrom": 2011,
+      "yearTo": 2019,
+      "bodyType": "hatchback",
+      "filename": "volkswagen-beetle-a5-5c-hatchback-coupe-2011-2019.webp"
+    },
+    {
+      "priority": 1198,
+      "make": "Volkswagen",
+      "model": "Beetle Cabriolet",
+      "generation": "A5",
+      "yearFrom": 2013,
+      "yearTo": 2019,
+      "bodyType": "cabriolet",
+      "filename": "volkswagen-beetle-a5-5c-cabriolet-convertible-2013-2019.webp"
+    },
+    {
+      "priority": 1199,
+      "make": "Volvo",
+      "model": "850",
+      "generation": "P80",
+      "yearFrom": 1993,
+      "yearTo": 1997,
+      "bodyType": "estate",
+      "filename": "volvo-850-p80-estate-1993-1997.webp"
+    },
+    {
+      "priority": 1200,
+      "make": "Volvo",
+      "model": "C30",
+      "generation": "P14",
+      "yearFrom": 2006,
+      "yearTo": 2009,
+      "bodyType": "hatchback",
+      "filename": "volvo-c30-p14-original-hatchback-2006-2009.webp"
+    },
+    {
+      "priority": 1201,
+      "make": "Volvo",
+      "model": "C30",
+      "generation": "P14 facelift",
+      "yearFrom": 2009,
+      "yearTo": 2013,
+      "bodyType": "hatchback",
+      "filename": "volvo-c30-p14-facelift-hatchback-2009-2013.webp"
+    },
+    {
+      "priority": 1202,
+      "make": "Mercedes-Benz",
+      "model": "M-Class",
+      "generation": "W163",
+      "yearFrom": 1997,
+      "yearTo": 2005,
+      "bodyType": "suv",
+      "filename": "mercedes-benz-m-class-w163-suv-1997-2005.webp"
+    },
+    {
+      "priority": 1203,
+      "make": "Mercedes-Benz",
+      "model": "M-Class",
+      "generation": "W164",
+      "yearFrom": 2005,
+      "yearTo": 2011,
+      "bodyType": "suv",
+      "filename": "mercedes-benz-m-class-w164-suv-2005-2011.webp"
+    },
+    {
+      "priority": 1204,
+      "make": "Mercedes-Benz",
+      "model": "CLK",
+      "generation": "C208",
+      "yearFrom": 1997,
+      "yearTo": 2002,
+      "bodyType": "coupe",
+      "filename": "mercedes-benz-clk-c208-coupe-1997-2002.webp"
+    },
+    {
+      "priority": 1205,
+      "make": "Mercedes-Benz",
+      "model": "CLK",
+      "generation": "C209",
+      "yearFrom": 2002,
+      "yearTo": 2009,
+      "bodyType": "coupe",
+      "filename": "mercedes-benz-clk-c209-coupe-2002-2009.webp"
+    },
+    {
+      "priority": 1206,
+      "make": "Mercedes-Benz",
+      "model": "SLK",
+      "generation": "R170",
+      "yearFrom": 1996,
+      "yearTo": 2004,
+      "bodyType": "roadster",
+      "filename": "mercedes-benz-slk-r170-roadster-1996-2004.webp"
+    },
+    {
+      "priority": 1207,
+      "make": "Mercedes-Benz",
+      "model": "SLK",
+      "generation": "R171",
+      "yearFrom": 2004,
+      "yearTo": 2011,
+      "bodyType": "roadster",
+      "filename": "mercedes-benz-slk-r171-roadster-2004-2011.webp"
+    },
+    {
+      "priority": 1208,
+      "make": "Mercedes-Benz",
+      "model": "CL",
+      "generation": "C215",
+      "yearFrom": 1999,
+      "yearTo": 2006,
+      "bodyType": "coupe",
+      "filename": "mercedes-benz-cl-c215-coupe-1999-2006.webp"
+    },
+    {
+      "priority": 1209,
+      "make": "Mercedes-Benz",
+      "model": "CLS",
+      "generation": "C219",
+      "yearFrom": 2004,
+      "yearTo": 2010,
+      "bodyType": "saloon",
+      "filename": "mercedes-benz-cls-c219-four-door-coupe-2004-2010.webp"
+    },
+    {
+      "priority": 1210,
+      "make": "Jeep",
+      "model": "Cherokee",
+      "generation": "KJ",
+      "yearFrom": 2001,
+      "yearTo": 2007,
+      "bodyType": "suv",
+      "filename": "jeep-cherokee-kj-suv-2001-2007.webp"
+    },
+    {
+      "priority": 1211,
+      "make": "Jeep",
+      "model": "Cherokee",
+      "generation": "KK",
+      "yearFrom": 2008,
+      "yearTo": 2012,
+      "bodyType": "suv",
+      "filename": "jeep-cherokee-kk-suv-2008-2012.webp"
+    },
+    {
+      "priority": 1212,
+      "make": "Jeep",
+      "model": "Cherokee",
+      "generation": "KL",
+      "yearFrom": 2014,
+      "yearTo": 2023,
+      "bodyType": "suv",
+      "filename": "jeep-cherokee-kl-suv-2014-2023.webp"
+    },
+    {
+      "priority": 1213,
+      "make": "Toyota",
+      "model": "Voxy",
+      "generation": "R60",
+      "yearFrom": 2001,
+      "yearTo": 2007,
+      "bodyType": "mpv",
+      "filename": "toyota-voxy-r60-mpv-2001-2007.webp"
+    },
+    {
+      "priority": 1214,
+      "make": "Toyota",
+      "model": "Voxy",
+      "generation": "R70",
+      "yearFrom": 2007,
+      "yearTo": 2014,
+      "bodyType": "mpv",
+      "filename": "toyota-voxy-r70-mpv-2007-2014.webp"
+    },
+    {
+      "priority": 1215,
+      "make": "Toyota",
+      "model": "Voxy",
+      "generation": "R80",
+      "yearFrom": 2014,
+      "yearTo": 2021,
+      "bodyType": "mpv",
+      "filename": "toyota-voxy-r80-mpv-2014-2021.webp"
+    },
+    {
+      "priority": 1216,
+      "make": "Toyota",
+      "model": "Voxy",
+      "generation": "R90",
+      "yearFrom": 2022,
+      "yearTo": 2026,
+      "bodyType": "mpv",
+      "filename": "toyota-voxy-r90-mpv-2022-2026.webp"
+    },
+    {
+      "priority": 1217,
+      "make": "Toyota",
+      "model": "Altezza",
+      "generation": "XE10",
+      "yearFrom": 1998,
+      "yearTo": 2005,
+      "bodyType": "saloon",
+      "filename": "toyota-altezza-xe10-saloon-1998-2005.webp"
+    },
+    {
+      "priority": 1218,
+      "make": "Toyota",
+      "model": "Altezza Gita",
+      "generation": "XE10",
+      "yearFrom": 2001,
+      "yearTo": 2005,
+      "bodyType": "estate",
+      "filename": "toyota-altezza-xe10-gita-estate-2001-2005.webp"
+    },
+    {
+      "priority": 1219,
+      "make": "Toyota",
+      "model": "Aristo",
+      "generation": "S140",
+      "yearFrom": 1991,
+      "yearTo": 1997,
+      "bodyType": "saloon",
+      "filename": "toyota-aristo-s140-jzs147-uzs143-saloon-1991-1997.webp"
+    },
+    {
+      "priority": 1220,
+      "make": "Toyota",
+      "model": "Aristo",
+      "generation": "S160",
+      "yearFrom": 1997,
+      "yearTo": 2005,
+      "bodyType": "saloon",
+      "filename": "toyota-aristo-s160-jzs160-jzs161-saloon-1997-2005.webp"
+    },
+    {
+      "priority": 1221,
+      "make": "Toyota",
+      "model": "Starlet",
+      "generation": "P90",
+      "yearFrom": 1996,
+      "yearTo": 1999,
+      "bodyType": "hatchback",
+      "filename": "toyota-starlet-p90-ep91-ordinary-hatchback-1996-1999.webp"
+    },
+    {
+      "priority": 1222,
+      "make": "Toyota",
+      "model": "Glanza",
+      "generation": "V",
+      "yearFrom": 1996,
+      "yearTo": 1999,
+      "bodyType": "hatchback",
+      "filename": "toyota-glanza-v-ep91-hatchback-1996-1999.webp"
+    },
+    {
+      "priority": 1223,
+      "make": "Triumph",
+      "model": "Bonneville",
+      "generation": "Street Twin",
+      "yearFrom": 2016,
+      "yearTo": 2020,
+      "bodyType": "motorcycle",
+      "filename": "triumph-bonneville-street-twin-2016-2020.webp"
+    },
+    {
+      "priority": 1224,
+      "make": "Triumph",
+      "model": "Bonneville",
+      "generation": "Street Twin 2021",
+      "yearFrom": 2021,
+      "yearTo": 2026,
+      "bodyType": "motorcycle",
+      "filename": "triumph-bonneville-street-twin-2021-2026.webp"
+    },
+    {
+      "priority": 1225,
+      "make": "Triumph",
+      "model": "2000",
+      "generation": "Mk1",
+      "yearFrom": 1963,
+      "yearTo": 1969,
+      "bodyType": "saloon",
+      "filename": "triumph-2000-2500-mk1-saloon-1963-1969.webp"
+    },
+    {
+      "priority": 1226,
+      "make": "Triumph",
+      "model": "2000",
+      "generation": "Mk2",
+      "yearFrom": 1969,
+      "yearTo": 1977,
+      "bodyType": "saloon",
+      "filename": "triumph-2000-2500-mk2-saloon-1969-1977.webp"
+    },
+    {
+      "priority": 1227,
+      "make": "Triumph",
+      "model": "Dolomite",
+      "generation": "Mk1",
+      "yearFrom": 1972,
+      "yearTo": 1980,
+      "bodyType": "saloon",
+      "filename": "triumph-dolomite-dolomite-saloon-1972-1980.webp"
+    },
+    {
+      "priority": 1228,
+      "make": "Austin",
+      "model": "Maestro",
+      "generation": "LM10",
+      "yearFrom": 1983,
+      "yearTo": 1994,
+      "bodyType": "hatchback",
+      "filename": "austin-maestro-lm10-hatchback-1983-1994.webp"
+    },
+    {
+      "priority": 1229,
+      "make": "Austin",
+      "model": "Montego",
+      "generation": "LM11",
+      "yearFrom": 1984,
+      "yearTo": 1993,
+      "bodyType": "saloon",
+      "filename": "austin-montego-lm11-saloon-1984-1993.webp"
+    },
+    {
+      "priority": 1230,
+      "make": "Suzuki",
+      "model": "Ignis Sport",
+      "generation": "HT81S",
+      "yearFrom": 2003,
+      "yearTo": 2005,
+      "bodyType": "hatchback",
+      "filename": "suzuki-ignis-sport-ht81s-sport-hatchback-2003-2005.webp"
+    },
+    {
+      "priority": 1231,
+      "make": "Suzuki",
+      "model": "Jimny",
+      "generation": "JB43",
+      "yearFrom": 2000,
+      "yearTo": 2012,
+      "bodyType": "suv",
+      "filename": "suzuki-jimny-jb43-original-suv-three-door-2000-2012.webp"
+    },
+    {
+      "priority": 1232,
+      "make": "Suzuki",
+      "model": "Jimny",
+      "generation": "JB43 facelift",
+      "yearFrom": 2012,
+      "yearTo": 2018,
+      "bodyType": "suv",
+      "filename": "suzuki-jimny-jb43-facelift-suv-three-door-2012-2018.webp"
+    },
+    {
+      "priority": 1233,
+      "make": "Nissan",
+      "model": "Figaro",
+      "generation": "FK10",
+      "yearFrom": 1991,
+      "yearTo": 1991,
+      "bodyType": "roadster",
+      "filename": "nissan-figaro-fk10-convertible-1991-1991.webp"
+    },
+    {
+      "priority": 1234,
+      "make": "Nissan",
+      "model": "Pao",
+      "generation": "PK10",
+      "yearFrom": 1989,
+      "yearTo": 1991,
+      "bodyType": "hatchback",
+      "filename": "nissan-pao-pk10-hatchback-1989-1991.webp"
+    },
+    {
+      "priority": 1235,
+      "make": "Nissan",
+      "model": "Cube",
+      "generation": "Z11",
+      "yearFrom": 2002,
+      "yearTo": 2008,
+      "bodyType": "mpv",
+      "filename": "nissan-cube-z11-mpv-2002-2008.webp"
+    },
+    {
+      "priority": 1236,
+      "make": "Nissan",
+      "model": "Stagea",
+      "generation": "Series 1",
+      "yearFrom": 1996,
+      "yearTo": 1998,
+      "bodyType": "estate",
+      "filename": "nissan-stagea-wc34-series-1-estate-1996-1998.webp"
+    },
+    {
+      "priority": 1237,
+      "make": "Nissan",
+      "model": "Stagea",
+      "generation": "Series 2",
+      "yearFrom": 1998,
+      "yearTo": 2001,
+      "bodyType": "estate",
+      "filename": "nissan-stagea-wc34-series-2-estate-1998-2001.webp"
+    },
+    {
+      "priority": 1238,
+      "make": "Mitsubishi",
+      "model": "3000GT",
+      "generation": "Pop-up lamps",
+      "yearFrom": 1992,
+      "yearTo": 1994,
+      "bodyType": "coupe",
+      "filename": "mitsubishi-3000gt-z16a-uk-pop-up-lamps-coupe-1992-1994.webp"
+    },
+    {
+      "priority": 1239,
+      "make": "Mitsubishi",
+      "model": "3000GT",
+      "generation": "Fixed lamps",
+      "yearFrom": 1994,
+      "yearTo": 2000,
+      "bodyType": "coupe",
+      "filename": "mitsubishi-3000gt-z16a-uk-fixed-lamps-coupe-1994-2000.webp"
+    },
+    {
+      "priority": 1240,
+      "make": "Mitsubishi",
+      "model": "Delica L300",
+      "generation": "Second generation",
+      "yearFrom": 1979,
+      "yearTo": 1986,
+      "bodyType": "mpv",
+      "filename": "mitsubishi-delica-l300-second-generation-mpv-1979-1986.webp"
+    },
+    {
+      "priority": 1241,
+      "make": "Mitsubishi",
+      "model": "Delica L300",
+      "generation": "Star Wagon",
+      "yearFrom": 1986,
+      "yearTo": 1999,
+      "bodyType": "mpv",
+      "filename": "mitsubishi-delica-l300-star-wagon-third-generation-mpv-1986-1999.webp"
+    },
+    {
+      "priority": 1242,
+      "make": "Mitsubishi",
+      "model": "Delica L400",
+      "generation": "Space Gear",
+      "yearFrom": 1994,
+      "yearTo": 1997,
+      "bodyType": "mpv",
+      "filename": "mitsubishi-delica-l400-space-gear-original-mpv-1994-1997.webp"
+    },
+    {
+      "priority": 1243,
+      "make": "Mitsubishi",
+      "model": "Delica L400",
+      "generation": "Space Gear facelift",
+      "yearFrom": 1997,
+      "yearTo": 2007,
+      "bodyType": "mpv",
+      "filename": "mitsubishi-delica-l400-space-gear-facelift-mpv-1997-2007.webp"
+    },
+    {
+      "priority": 1244,
+      "make": "Mitsubishi",
+      "model": "Delica D5",
+      "generation": "Original",
+      "yearFrom": 2007,
+      "yearTo": 2019,
+      "bodyType": "mpv",
+      "filename": "mitsubishi-delica-d5-original-mpv-2007-2019.webp"
+    },
+    {
+      "priority": 1245,
+      "make": "Mitsubishi",
+      "model": "Delica D5",
+      "generation": "Facelift",
+      "yearFrom": 2019,
+      "yearTo": 2026,
+      "bodyType": "mpv",
+      "filename": "mitsubishi-delica-d5-facelift-mpv-2019-2026.webp"
+    },
+    {
+      "priority": 1246,
+      "make": "Subaru",
+      "model": "Legacy",
+      "generation": "BF",
+      "yearFrom": 1989,
+      "yearTo": 1993,
+      "bodyType": "estate",
+      "filename": "subaru-legacy-gt-b4-bf-gt-estate-1989-1993.webp"
+    },
+    {
+      "priority": 1247,
+      "make": "Subaru",
+      "model": "Legacy",
+      "generation": "BG",
+      "yearFrom": 1993,
+      "yearTo": 1998,
+      "bodyType": "estate",
+      "filename": "subaru-legacy-gt-b4-bg-gt-estate-1993-1998.webp"
+    },
+    {
+      "priority": 1248,
+      "make": "Subaru",
+      "model": "Legacy",
+      "generation": "BH",
+      "yearFrom": 1998,
+      "yearTo": 2003,
+      "bodyType": "estate",
+      "filename": "subaru-legacy-gt-b4-bh-gt-estate-1998-2003.webp"
+    },
+    {
+      "priority": 1249,
+      "make": "Subaru",
+      "model": "Legacy",
+      "generation": "BL",
+      "yearFrom": 2003,
+      "yearTo": 2006,
+      "bodyType": "saloon",
+      "filename": "subaru-legacy-gt-b4-bl-b4-original-saloon-2003-2006.webp"
+    },
+    {
+      "priority": 1250,
+      "make": "Subaru",
+      "model": "Legacy",
+      "generation": "BL facelift",
+      "yearFrom": 2006,
+      "yearTo": 2009,
+      "bodyType": "saloon",
+      "filename": "subaru-legacy-gt-b4-bl-b4-facelift-saloon-2006-2009.webp"
+    },
+    {
+      "priority": 1251,
+      "make": "Subaru",
+      "model": "Legacy",
+      "generation": "BM",
+      "yearFrom": 2009,
+      "yearTo": 2014,
+      "bodyType": "saloon",
+      "filename": "subaru-legacy-gt-b4-bm-b4-gt-saloon-2009-2014.webp"
+    },
+    {
+      "priority": 1252,
+      "make": "Subaru",
+      "model": "Legacy",
+      "generation": "BN",
+      "yearFrom": 2014,
+      "yearTo": 2020,
+      "bodyType": "saloon",
+      "filename": "subaru-legacy-gt-b4-bn-b4-saloon-2014-2020.webp"
+    },
+    {
+      "priority": 1253,
+      "make": "Aston Martin",
+      "model": "Rapide",
+      "generation": "Original",
+      "yearFrom": 2010,
+      "yearTo": 2013,
+      "bodyType": "hatchback",
+      "filename": "aston-martin-rapide-rapide-original-liftback-2010-2013.webp"
+    },
+    {
+      "priority": 1254,
+      "make": "Aston Martin",
+      "model": "Rapide",
+      "generation": "S",
+      "yearFrom": 2013,
+      "yearTo": 2020,
+      "bodyType": "hatchback",
+      "filename": "aston-martin-rapide-rapide-s-liftback-2013-2020.webp"
+    },
+    {
+      "priority": 1255,
+      "make": "Aston Martin",
+      "model": "Virage",
+      "generation": "V8",
+      "yearFrom": 1989,
+      "yearTo": 1995,
+      "bodyType": "coupe",
+      "filename": "aston-martin-virage-v8-virage-coupe-1989-1995.webp"
+    },
+    {
+      "priority": 1256,
+      "make": "Aston Martin",
+      "model": "Virage",
+      "generation": "VH",
+      "yearFrom": 2011,
+      "yearTo": 2012,
+      "bodyType": "coupe",
+      "filename": "aston-martin-virage-vh-virage-coupe-2011-2012.webp"
+    },
+    {
+      "priority": 1257,
+      "make": "Bentley",
+      "model": "Arnage",
+      "generation": "Original",
+      "yearFrom": 1998,
+      "yearTo": 2004,
+      "bodyType": "saloon",
+      "filename": "bentley-arnage-original-saloon-1998-2004.webp"
+    },
+    {
+      "priority": 1258,
+      "make": "Bentley",
+      "model": "Arnage",
+      "generation": "Facelift",
+      "yearFrom": 2004,
+      "yearTo": 2009,
+      "bodyType": "saloon",
+      "filename": "bentley-arnage-facelift-saloon-2004-2009.webp"
+    },
+    {
+      "priority": 1259,
+      "make": "Bentley",
+      "model": "Brooklands",
+      "generation": "SZ",
+      "yearFrom": 1992,
+      "yearTo": 1998,
+      "bodyType": "saloon",
+      "filename": "bentley-brooklands-sz-saloon-saloon-1992-1998.webp"
+    },
+    {
+      "priority": 1260,
+      "make": "Bentley",
+      "model": "Brooklands",
+      "generation": "Coupe",
+      "yearFrom": 2008,
+      "yearTo": 2011,
+      "bodyType": "coupe",
+      "filename": "bentley-brooklands-brooklands-coupe-coupe-2008-2011.webp"
+    },
+    {
+      "priority": 1261,
+      "make": "Bentley",
+      "model": "Mulsanne",
+      "generation": "SZ",
+      "yearFrom": 1980,
+      "yearTo": 1989,
+      "bodyType": "saloon",
+      "filename": "bentley-mulsanne-sz-rectangular-lamps-saloon-1980-1989.webp"
+    },
+    {
+      "priority": 1262,
+      "make": "Bentley",
+      "model": "Mulsanne",
+      "generation": "SZ S",
+      "yearFrom": 1989,
+      "yearTo": 1992,
+      "bodyType": "saloon",
+      "filename": "bentley-mulsanne-sz-mulsanne-s-round-lamps-saloon-1989-1992.webp"
+    },
+    {
+      "priority": 1263,
+      "make": "Rolls-Royce",
+      "model": "Silver Spirit",
+      "generation": "I-III",
+      "yearFrom": 1980,
+      "yearTo": 1995,
+      "bodyType": "saloon",
+      "filename": "rolls-royce-silver-spirit-sz-spirit-i-iii-saloon-1980-1995.webp"
+    },
+    {
+      "priority": 1264,
+      "make": "Rolls-Royce",
+      "model": "Silver Spirit",
+      "generation": "New",
+      "yearFrom": 1995,
+      "yearTo": 1997,
+      "bodyType": "saloon",
+      "filename": "rolls-royce-silver-spirit-sz-new-silver-spirit-saloon-1995-1997.webp"
+    },
+    {
+      "priority": 1265,
+      "make": "Rolls-Royce",
+      "model": "Silver Seraph",
+      "generation": "Mk1",
+      "yearFrom": 1998,
+      "yearTo": 2002,
+      "bodyType": "saloon",
+      "filename": "rolls-royce-silver-seraph-silver-seraph-saloon-1998-2002.webp"
+    },
+    {
+      "priority": 1266,
+      "make": "Maserati",
+      "model": "GranTurismo",
+      "generation": "M145",
+      "yearFrom": 2007,
+      "yearTo": 2012,
+      "bodyType": "coupe",
+      "filename": "maserati-granturismo-m145-original-coupe-2007-2012.webp"
+    },
+    {
+      "priority": 1267,
+      "make": "Maserati",
+      "model": "GranTurismo",
+      "generation": "M145 sport nose",
+      "yearFrom": 2012,
+      "yearTo": 2017,
+      "bodyType": "coupe",
+      "filename": "maserati-granturismo-m145-sport-nose-coupe-2012-2017.webp"
+    },
+    {
+      "priority": 1268,
+      "make": "Maserati",
+      "model": "GranTurismo",
+      "generation": "M145 facelift",
+      "yearFrom": 2017,
+      "yearTo": 2019,
+      "bodyType": "coupe",
+      "filename": "maserati-granturismo-m145-facelift-coupe-2017-2019.webp"
+    },
+    {
+      "priority": 1269,
+      "make": "Maserati",
+      "model": "GranTurismo",
+      "generation": "M189",
+      "yearFrom": 2023,
+      "yearTo": 2026,
+      "bodyType": "coupe",
+      "filename": "maserati-granturismo-m189-ice-coupe-2023-2026.webp"
+    },
+    {
+      "priority": 1270,
+      "make": "Maserati",
+      "model": "Quattroporte",
+      "generation": "M139",
+      "yearFrom": 2003,
+      "yearTo": 2008,
+      "bodyType": "saloon",
+      "filename": "maserati-quattroporte-m139-original-saloon-2003-2008.webp"
+    },
+    {
+      "priority": 1271,
+      "make": "Maserati",
+      "model": "Quattroporte",
+      "generation": "M139 facelift",
+      "yearFrom": 2008,
+      "yearTo": 2012,
+      "bodyType": "saloon",
+      "filename": "maserati-quattroporte-m139-facelift-saloon-2008-2012.webp"
+    },
+    {
+      "priority": 1272,
+      "make": "Ford",
+      "model": "Focus",
+      "generation": "Mk1 facelift",
+      "yearFrom": 2001,
+      "yearTo": 2004,
+      "bodyType": "hatchback",
+      "filename": "ford-focus-mk1-facelift-hatchback-2001-2004.webp"
+    },
+    {
+      "priority": 1273,
+      "make": "Ford",
+      "model": "Focus Estate",
+      "generation": "Mk1",
+      "yearFrom": 1998,
+      "yearTo": 2001,
+      "bodyType": "estate",
+      "filename": "ford-focus-mk1-original-estate-1998-2001.webp"
+    },
+    {
+      "priority": 1274,
+      "make": "Ford",
+      "model": "Focus Estate",
+      "generation": "Mk2",
+      "yearFrom": 2005,
+      "yearTo": 2008,
+      "bodyType": "estate",
+      "filename": "ford-focus-mk2-estate-2005-2008.webp"
+    },
+    {
+      "priority": 1275,
+      "make": "Ford",
+      "model": "Focus Estate",
+      "generation": "Mk2.5",
+      "yearFrom": 2008,
+      "yearTo": 2011,
+      "bodyType": "estate",
+      "filename": "ford-focus-mk2-5-facelift-estate-2008-2011.webp"
+    },
+    {
+      "priority": 1276,
+      "make": "Ford",
+      "model": "Focus CC",
+      "generation": "Mk2",
+      "yearFrom": 2006,
+      "yearTo": 2008,
+      "bodyType": "convertible",
+      "filename": "ford-focus-mk2-cc-convertible-2006-2008.webp"
+    },
+    {
+      "priority": 1277,
+      "make": "Ford",
+      "model": "Focus CC",
+      "generation": "Mk2.5",
+      "yearFrom": 2008,
+      "yearTo": 2010,
+      "bodyType": "convertible",
+      "filename": "ford-focus-mk2-5-cc-facelift-convertible-2008-2010.webp"
+    },
+    {
+      "priority": 1278,
+      "make": "Vauxhall",
+      "model": "Vectra",
+      "generation": "C facelift",
+      "yearFrom": 2005,
+      "yearTo": 2008,
+      "bodyType": "hatchback",
+      "filename": "vauxhall-vectra-c-facelift-hatchback-2005-2008.webp"
+    },
+    {
+      "priority": 1279,
+      "make": "Vauxhall",
+      "model": "Vectra Estate",
+      "generation": "B",
+      "yearFrom": 1996,
+      "yearTo": 1999,
+      "bodyType": "estate",
+      "filename": "vauxhall-vectra-b-original-estate-1996-1999.webp"
+    },
+    {
+      "priority": 1280,
+      "make": "Vauxhall",
+      "model": "Vectra Estate",
+      "generation": "B facelift",
+      "yearFrom": 1999,
+      "yearTo": 2002,
+      "bodyType": "estate",
+      "filename": "vauxhall-vectra-b-facelift-estate-1999-2002.webp"
+    },
+    {
+      "priority": 1281,
+      "make": "Vauxhall",
+      "model": "Vectra Estate",
+      "generation": "C",
+      "yearFrom": 2003,
+      "yearTo": 2005,
+      "bodyType": "estate",
+      "filename": "vauxhall-vectra-c-estate-2003-2005.webp"
+    },
+    {
+      "priority": 1282,
+      "make": "Vauxhall",
+      "model": "Vectra Estate",
+      "generation": "C facelift",
+      "yearFrom": 2005,
+      "yearTo": 2008,
+      "bodyType": "estate",
+      "filename": "vauxhall-vectra-c-facelift-estate-2005-2008.webp"
+    },
+    {
+      "priority": 1283,
+      "make": "Vauxhall",
+      "model": "Astra Estate",
+      "generation": "F",
+      "yearFrom": 1991,
+      "yearTo": 1998,
+      "bodyType": "estate",
+      "filename": "vauxhall-astra-f-uk-mk3-estate-1991-1998.webp"
+    },
+    {
+      "priority": 1284,
+      "make": "Vauxhall",
+      "model": "Astra Estate",
+      "generation": "J Sports Tourer",
+      "yearFrom": 2010,
+      "yearTo": 2015,
+      "bodyType": "estate",
+      "filename": "vauxhall-astra-j-sports-tourer-estate-2010-2015.webp"
+    },
+    {
+      "priority": 1285,
+      "make": "Vauxhall",
+      "model": "Astra Cabriolet",
+      "generation": "F",
+      "yearFrom": 1993,
+      "yearTo": 2000,
+      "bodyType": "cabriolet",
+      "filename": "vauxhall-astra-f-cabriolet-convertible-1993-2000.webp"
+    },
+    {
+      "priority": 1286,
+      "make": "Vauxhall",
+      "model": "Astra GTC",
+      "generation": "J",
+      "yearFrom": 2011,
+      "yearTo": 2018,
+      "bodyType": "coupe",
+      "filename": "vauxhall-astra-j-gtc-coupe-hatchback-2011-2018.webp"
+    },
+    {
+      "priority": 1287,
+      "make": "Vauxhall",
+      "model": "Omega",
+      "generation": "B facelift",
+      "yearFrom": 1999,
+      "yearTo": 2003,
+      "bodyType": "saloon",
+      "filename": "vauxhall-omega-b-facelift-saloon-1999-2003.webp"
+    },
+    {
+      "priority": 1288,
+      "make": "Rover",
+      "model": "75 Tourer",
+      "generation": "R41",
+      "yearFrom": 2001,
+      "yearTo": 2004,
+      "bodyType": "estate",
+      "filename": "rover-75-r41-tourer-original-estate-2001-2004.webp"
+    },
+    {
+      "priority": 1289,
+      "make": "Rover",
+      "model": "75 Tourer",
+      "generation": "R41 facelift",
+      "yearFrom": 2004,
+      "yearTo": 2005,
+      "bodyType": "estate",
+      "filename": "rover-75-r41-tourer-facelift-estate-2004-2005.webp"
+    },
+    {
+      "priority": 1290,
+      "make": "Rover",
+      "model": "200 Cabriolet",
+      "generation": "R8",
+      "yearFrom": 1992,
+      "yearTo": 1999,
+      "bodyType": "cabriolet",
+      "filename": "rover-200-r8-cabriolet-convertible-1992-1999.webp"
+    },
+    {
+      "priority": 1291,
+      "make": "Rover",
+      "model": "200 Coupe",
+      "generation": "R8 Tomcat",
+      "yearFrom": 1992,
+      "yearTo": 1998,
+      "bodyType": "coupe",
+      "filename": "rover-200-r8-tomcat-coupe-1992-1998.webp"
+    },
+    {
+      "priority": 1292,
+      "make": "MG",
+      "model": "ZT-T",
+      "generation": "X11",
+      "yearFrom": 2001,
+      "yearTo": 2004,
+      "bodyType": "estate",
+      "filename": "mg-zt-x11-zt-t-original-estate-2001-2004.webp"
+    },
+    {
+      "priority": 1293,
+      "make": "MG",
+      "model": "ZT-T",
+      "generation": "X11 facelift",
+      "yearFrom": 2004,
+      "yearTo": 2005,
+      "bodyType": "estate",
+      "filename": "mg-zt-x11-zt-t-facelift-estate-2004-2005.webp"
+    },
+    {
+      "priority": 1294,
+      "make": "Austin",
+      "model": "Montego Estate",
+      "generation": "LM11",
+      "yearFrom": 1984,
+      "yearTo": 1994,
+      "bodyType": "estate",
+      "filename": "austin-montego-lm11-estate-1984-1994.webp"
+    },
+    {
+      "priority": 1295,
+      "make": "Triumph",
+      "model": "2000 Estate",
+      "generation": "Mk1",
+      "yearFrom": 1965,
+      "yearTo": 1969,
+      "bodyType": "estate",
+      "filename": "triumph-2000-2500-mk1-estate-1965-1969.webp"
+    },
+    {
+      "priority": 1296,
+      "make": "Triumph",
+      "model": "2000 Estate",
+      "generation": "Mk2",
+      "yearFrom": 1969,
+      "yearTo": 1977,
+      "bodyType": "estate",
+      "filename": "triumph-2000-2500-mk2-estate-1969-1977.webp"
+    },
+    {
+      "priority": 1297,
+      "make": "Audi",
+      "model": "RS4 Avant",
+      "generation": "B7",
+      "yearFrom": 2006,
+      "yearTo": 2008,
+      "bodyType": "estate",
+      "filename": "audi-rs4-b7-avant-estate-2006-2008.webp"
+    },
+    {
+      "priority": 1298,
+      "make": "Audi",
+      "model": "RS4 Cabriolet",
+      "generation": "B7",
+      "yearFrom": 2006,
+      "yearTo": 2008,
+      "bodyType": "cabriolet",
+      "filename": "audi-rs4-b7-cabriolet-convertible-2006-2008.webp"
+    },
+    {
+      "priority": 1299,
+      "make": "Audi",
+      "model": "S4 Avant",
+      "generation": "B5",
+      "yearFrom": 1997,
+      "yearTo": 2002,
+      "bodyType": "estate",
+      "filename": "audi-s4-b5-avant-estate-1997-2002.webp"
+    },
+    {
+      "priority": 1300,
+      "make": "Aston Martin",
+      "model": "Virage Volante",
+      "generation": "V8",
+      "yearFrom": 1992,
+      "yearTo": 1996,
+      "bodyType": "convertible",
+      "filename": "aston-martin-virage-v8-virage-volante-convertible-1992-1996.webp"
+    },
+    {
+      "priority": 1301,
+      "make": "Aston Martin",
+      "model": "Virage Volante",
+      "generation": "VH",
+      "yearFrom": 2011,
+      "yearTo": 2012,
+      "bodyType": "convertible",
+      "filename": "aston-martin-virage-vh-virage-volante-convertible-2011-2012.webp"
+    },
+    {
+      "priority": 1302,
+      "make": "Toyota",
+      "model": "Corolla T Sport",
+      "generation": "E120",
+      "yearFrom": 2004,
+      "yearTo": 2005,
+      "bodyType": "hatchback",
+      "filename": "toyota-corolla-t-sport-e120-t-sport-facelift-hatchback-2004-2005.webp"
+    },
+    {
+      "priority": 1303,
+      "make": "Mitsubishi",
+      "model": "FTO",
+      "generation": "FTO",
+      "yearFrom": 1994,
+      "yearTo": 1997,
+      "bodyType": "coupe",
+      "filename": "mitsubishi-fto-de2a-de3a-original-coupe-1994-1997.webp"
+    },
+    {
+      "priority": 1304,
+      "make": "Bentley",
+      "model": "Mulsanne",
+      "generation": "Mk1 facelift",
+      "yearFrom": 2016,
+      "yearTo": 2020,
+      "bodyType": "saloon",
+      "filename": "bentley-mulsanne-modern-facelift-saloon-2016-2020.webp"
+    },
+    {
+      "priority": 1305,
+      "make": "Nissan",
+      "model": "Elgrand",
+      "generation": "E51",
+      "yearFrom": 2002,
+      "yearTo": 2004,
+      "bodyType": "mpv",
+      "filename": "nissan-elgrand-e51-original-mpv-2002-2004.webp"
+    },
+    {
+      "priority": 1306,
+      "make": "Nissan",
+      "model": "Elgrand",
+      "generation": "E52",
+      "yearFrom": 2010,
+      "yearTo": 2014,
+      "bodyType": "mpv",
+      "filename": "nissan-elgrand-e52-original-mpv-2010-2014.webp"
+    },
+    {
+      "priority": 1307,
+      "make": "Isuzu",
+      "model": "Trooper",
+      "generation": "Mk2",
+      "yearFrom": 1991,
+      "yearTo": 1998,
+      "bodyType": "suv",
+      "filename": "isuzu-trooper-ubs-mk2-original-lwb-suv-five-door-1991-1998.webp"
+    },
+    {
+      "priority": 1308,
+      "make": "Jaguar",
+      "model": "XKR",
+      "generation": "X100 facelift",
+      "yearFrom": 2004,
+      "yearTo": 2006,
+      "bodyType": "coupe",
+      "filename": "jaguar-xkr-x100-facelift-coupe-2004-2006.webp"
+    },
+    {
+      "priority": 1309,
+      "make": "BMW",
+      "model": "6 Series E64",
+      "generation": "E64",
+      "yearFrom": 2004,
+      "yearTo": 2010,
+      "bodyType": "convertible",
+      "filename": "bmw-6-series-e64-convertible-2004-2010.webp"
+    },
+    {
+      "priority": 1310,
+      "make": "Mazda",
+      "model": "Bongo Friendee",
+      "generation": "SG",
+      "yearFrom": 1995,
+      "yearTo": 1999,
+      "bodyType": "mpv",
+      "filename": "mazda-bongo-friendee-sg-original-tin-top-mpv-1995-1999.webp"
+    },
+    {
+      "priority": 1311,
+      "make": "Mazda",
+      "model": "Bongo Friendee",
+      "generation": "SG facelift",
+      "yearFrom": 1999,
+      "yearTo": 2005,
+      "bodyType": "mpv",
+      "filename": "mazda-bongo-friendee-sg-facelift-tin-top-mpv-1999-2005.webp"
+    },
+    {
+      "priority": 1312,
+      "make": "Maserati",
+      "model": "GranTurismo Folgore",
+      "generation": "Folgore",
+      "yearFrom": 2023,
+      "yearTo": 2026,
+      "bodyType": "coupe",
+      "filename": "maserati-granturismo-m189-folgore-coupe-2023-2026.webp"
+    },
+    {
+      "priority": 1313,
+      "make": "Volvo",
+      "model": "850",
+      "generation": "P80 saloon",
+      "yearFrom": 1991,
+      "yearTo": 1997,
+      "bodyType": "saloon",
+      "filename": "volvo-850-p80-saloon-1991-1997.webp"
     }
   ],
   "pendingVehicles": [],
-  "pendingImageFilenames": [
-    "jaecoo-5-mk1-2025-2026.webp",
-    "jaecoo-e5-mk1-2025-2026.webp",
-    "jaecoo-8-mk1-2025-2026.webp",
-    "omoda-e5-mk1-2024-2026.webp",
-    "omoda-7-mk1-2026-2026.webp",
-    "omoda-9-mk1-2025-2026.webp"
-  ]
+  "pendingImageFilenames": []
 }

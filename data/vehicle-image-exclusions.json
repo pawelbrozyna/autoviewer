@@ -1,0 +1,281 @@
+{
+  "role": "Intentionally unregistered files kept in public/cars. Each file remains because it repeats a registered picture, or because stored DVSA responses do not state the body, derivative or facelift that would select it.",
+  "exclusions": [
+    {
+      "filename": "bmw-z3-e36-7-roadster-1995-2002.webp",
+      "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
+    },
+    {
+      "filename": "bmw-z3-e36-8-coupe-1998-2002.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "daihatsu-copen-l880-l881-roadster-2002-2012.webp",
+      "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
+    },
+    {
+      "filename": "daihatsu-copen-la400-cero-roadster-2015-2026.webp",
+      "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
+    },
+    {
+      "filename": "daihatsu-copen-la400-copen-coupe-coupe-2019-2019.webp",
+      "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
+    },
+    {
+      "filename": "daihatsu-copen-la400-gr-sport-roadster-2019-2026.webp",
+      "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
+    },
+    {
+      "filename": "daihatsu-copen-la400-robe-roadster-2014-2026.webp",
+      "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
+    },
+    {
+      "filename": "daihatsu-copen-la400-xplay-roadster-2014-2024.webp",
+      "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
+    },
+    {
+      "filename": "daihatsu-hijet-s100-s110-jdm-pickup-1994-1998.webp",
+      "reason": "Ambiguous: the years overlap a different vehicle that would be hidden or would replace a correct match. Hijet vans and pickups overlap each other across export and JDM generations."
+    },
+    {
+      "filename": "daihatsu-hijet-s100-s110-jdm-van-1994-1998.webp",
+      "reason": "Ambiguous: the years overlap a different vehicle that would be hidden or would replace a correct match. Hijet vans and pickups overlap each other across export and JDM generations."
+    },
+    {
+      "filename": "daihatsu-hijet-s200-s201-s210-s211-truck-pickup-1999-2014.webp",
+      "reason": "Ambiguous: the years overlap a different vehicle that would be hidden or would replace a correct match. Hijet vans and pickups overlap each other across export and JDM generations."
+    },
+    {
+      "filename": "daihatsu-hijet-s200-s210-cargo-van-1999-2004.webp",
+      "reason": "Ambiguous: the years overlap a different vehicle that would be hidden or would replace a correct match. Hijet vans and pickups overlap each other across export and JDM generations."
+    },
+    {
+      "filename": "daihatsu-hijet-s320-s321-s330-s331-cargo-original-van-2004-2017.webp",
+      "reason": "Ambiguous: the years overlap a different vehicle that would be hidden or would replace a correct match. Hijet vans and pickups overlap each other across export and JDM generations."
+    },
+    {
+      "filename": "daihatsu-hijet-s321-s331-cargo-facelift-van-2017-2021.webp",
+      "reason": "Ambiguous: the years overlap a different vehicle that would be hidden or would replace a correct match. Hijet vans and pickups overlap each other across export and JDM generations."
+    },
+    {
+      "filename": "daihatsu-hijet-s500-s510-truck-pickup-2014-2026.webp",
+      "reason": "Ambiguous: the years overlap a different vehicle that would be hidden or would replace a correct match. Hijet vans and pickups overlap each other across export and JDM generations."
+    },
+    {
+      "filename": "daihatsu-hijet-s65-s70-pickup-1981-1986.webp",
+      "reason": "Ambiguous: the years overlap a different vehicle that would be hidden or would replace a correct match. Hijet vans and pickups overlap each other across export and JDM generations."
+    },
+    {
+      "filename": "daihatsu-hijet-s65-s70-van-1981-1986.webp",
+      "reason": "Ambiguous: the years overlap a different vehicle that would be hidden or would replace a correct match. Hijet vans and pickups overlap each other across export and JDM generations."
+    },
+    {
+      "filename": "daihatsu-hijet-s700-s710-cargo-van-2021-2026.webp",
+      "reason": "Ambiguous: the years overlap a different vehicle that would be hidden or would replace a correct match. Hijet vans and pickups overlap each other across export and JDM generations."
+    },
+    {
+      "filename": "daihatsu-hijet-s80-s85-export-family-pickup-1986-2007.webp",
+      "reason": "Ambiguous: the years overlap a different vehicle that would be hidden or would replace a correct match. Hijet vans and pickups overlap each other across export and JDM generations."
+    },
+    {
+      "filename": "daihatsu-hijet-s80-s85-export-family-van-1986-2007.webp",
+      "reason": "Ambiguous: the years overlap a different vehicle that would be hidden or would replace a correct match. Hijet vans and pickups overlap each other across export and JDM generations."
+    },
+    {
+      "filename": "ford-focus-mk1-facelift-saloon-2001-2004.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "ford-focus-mk1-original-saloon-1998-2001.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "ford-focus-mk2-5-facelift-saloon-2008-2011.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "ford-focus-mk2-saloon-2005-2008.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "ford-puma-mk1-coupe-coupe-1997-2002.webp",
+      "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
+    },
+    {
+      "filename": "isuzu-trooper-ubs-mk1-lwb-suv-five-door-1984-1991.webp",
+      "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
+    },
+    {
+      "filename": "isuzu-trooper-ubs-mk1-swb-suv-three-door-1981-1991.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "isuzu-trooper-ubs-mk2-facelift-lwb-suv-five-door-1998-2002.webp",
+      "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
+    },
+    {
+      "filename": "isuzu-trooper-ubs-mk2-facelift-swb-suv-three-door-1998-2002.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "isuzu-trooper-ubs-mk2-original-swb-suv-three-door-1992-1998.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "jaguar-xkr-x100-convertible-1998-2004.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "jaguar-xkr-x100-coupe-1998-2004.webp",
+      "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
+    },
+    {
+      "filename": "jaguar-xkr-x100-facelift-convertible-2004-2006.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "land-rover-freelander-1-l314-facelift-suv-three-door-2003-2006.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "land-rover-freelander-1-l314-original-suv-three-door-1997-2003.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "mazda-bongo-friendee-1995-2005.webp",
+      "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
+    },
+    {
+      "filename": "mazda-bongo-friendee-sg-facelift-auto-free-top-camper-mpv-1999-2005.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "mazda-bongo-friendee-sg-original-auto-free-top-camper-mpv-1995-1999.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "mercedes-benz-g-class-w463-cabriolet-convertible-suv-1990-2013.webp",
+      "reason": "Overlaps the catalogued G-Class W463. Another body would replace or hide that row."
+    },
+    {
+      "filename": "mercedes-benz-g-class-w463-original-swb-suv-three-door-1990-2011.webp",
+      "reason": "Overlaps the catalogued long-wheelbase G-Class. The short body cannot be selected on its own."
+    },
+    {
+      "filename": "mg-tf-tf-modern-roadster-2002-2011.webp",
+      "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
+    },
+    {
+      "filename": "mg-zs-x20-facelift-saloon-2004-2005.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "mg-zs-x20-facelift-zs180-bodykit-hatchback-2004-2005.webp",
+      "reason": "ZS 180 body kit overlaps the facelift hatch that is registered."
+    },
+    {
+      "filename": "mg-zs-x20-facelift-zs180-bodykit-saloon-2004-2005.webp",
+      "reason": "ZS 180 body kit overlaps the facelift hatch that is registered."
+    },
+    {
+      "filename": "mg-zs-x20-original-saloon-2001-2004.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "mitsubishi-fto-de2a-de3a-facelift-coupe-1997-2000.webp",
+      "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
+    },
+    {
+      "filename": "nissan-cube-z11g-cube-cubic-mpv-long-2003-2008.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "nissan-elgrand-e51-facelift-mpv-2004-2010.webp",
+      "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
+    },
+    {
+      "filename": "nissan-elgrand-e52-highway-star-facelift-mpv-2014-2026.webp",
+      "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
+    },
+    {
+      "filename": "nissan-stagea-wgnc34-autech-260rs-estate-1997-2001.webp",
+      "reason": "Autech 260RS overlaps the Series 2 Stagea. It is a special edition, not a separate selectable generation."
+    },
+    {
+      "filename": "rover-45-hh-r-facelift-saloon-2004-2005.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "rover-45-hh-r-original-saloon-1999-2004.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "subaru-legacy-gt-b4-be-b4-saloon-1998-2003.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "subaru-legacy-gt-b4-bp-gt-facelift-estate-2006-2009.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "subaru-legacy-gt-b4-bp-gt-original-estate-2003-2006.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "subaru-legacy-gt-b4-br-gt-estate-2009-2014.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "toyota-crown-athlete-s170-athlete-estate-estate-1999-2007.webp",
+      "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
+    },
+    {
+      "filename": "toyota-crown-athlete-s170-athlete-saloon-1999-2003.webp",
+      "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
+    },
+    {
+      "filename": "toyota-crown-athlete-s180-athlete-saloon-2003-2008.webp",
+      "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
+    },
+    {
+      "filename": "toyota-crown-athlete-s200-athlete-saloon-2008-2012.webp",
+      "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
+    },
+    {
+      "filename": "toyota-crown-athlete-s210-athlete-facelift-saloon-2015-2018.webp",
+      "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
+    },
+    {
+      "filename": "toyota-crown-athlete-s210-athlete-original-saloon-2012-2015.webp",
+      "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
+    },
+    {
+      "filename": "vauxhall-astra-f-uk-mk3-saloon-1991-1998.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "vauxhall-omega-b-facelift-estate-1999-2003.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "vauxhall-omega-b-original-estate-1994-1999.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "vauxhall-omega-b-original-saloon-1994-1999.webp",
+      "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
+    },
+    {
+      "filename": "vauxhall-vectra-b-facelift-saloon-1999-2002.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "vauxhall-vectra-b-original-saloon-1995-1999.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "vauxhall-vectra-c-saloon-2002-2005.webp",
+      "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    }
+  ]
+}

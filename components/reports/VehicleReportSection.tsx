@@ -3,6 +3,7 @@ import { FullReportUpsellCard } from "@/components/reports/FullReportUpsellCard"
 import { Container } from "@/components/ui/Container";
 import { ExampleReportActions } from "@/components/vehicle/ExampleReportActions";
 import { LiveReportNextSteps } from "@/components/vehicle/LiveReportNextSteps";
+import { IndicativeValueButton } from "@/components/vehicle/IndicativeValueButton";
 import { MobileVehicleCard } from "@/components/vehicle/MobileVehicleCard";
 import type { VehicleRecord } from "@/types/vehicle";
 
@@ -47,6 +48,11 @@ export function VehicleReportSection({
             <p className="body-copy mt-2 max-w-2xl md:whitespace-nowrap">
               {description}
             </p>
+            <IndicativeValueButton
+              vehicle={vehicle}
+              variant="report"
+              className="mt-3 w-full max-w-[360px]"
+            />
           </div>
           <div className="hidden md:block">
             <ExampleReportActions vehicle={vehicle} ownersLabel={ownersLabel} />

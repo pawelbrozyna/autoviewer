@@ -13,7 +13,7 @@ Source: `data/classics-image-candidates.json`. Catalogue baseline: `data/vehicle
 | Records in final batch | 6 |
 | Omitted source candidates | 0 |
 
-IDs map to the catalogue's existing numeric `priority` field when a future approved import occurs; `id` is the queue field. IDs are sequential in **generation order**, not original candidate-file order. Each queue entry keeps its 1-based sourceCandidateIndex and the complete original sourceCandidate for a lossless audit trail. This queue is not a runtime catalogue and no rows have been inserted into vehicle-images.json.
+IDs were allocated for a future import and were not reused as catalogue priorities. The pictures are already on disk. Rows that passed the image check are registered from priority 1130, and the queue status is `on_disk_registered` or `on_disk_excluded`. This file is not a runtime catalogue.
 
 ## Batch strategy
 

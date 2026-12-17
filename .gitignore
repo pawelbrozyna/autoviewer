@@ -28,6 +28,7 @@
 !/data/tfl-bus-fleet.json
 !/data/sheffield-council-fleet.json
 !/data/special-vehicle-registrations.json
+!/data/vehicle-image-exclusions.json
 
 # debug
 npm-debug.log*

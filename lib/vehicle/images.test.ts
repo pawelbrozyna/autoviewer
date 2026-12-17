@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import vehicleImagesLibrary from "@/data/vehicle-images.json";
+import vehicleImageExclusions from "@/data/vehicle-image-exclusions.json";
 import {
   matchCatalogModel,
   resolveVehicleImage,
@@ -723,11 +724,11 @@ run("Combo and Combo Cargo share one family across C, D and E", () => {
 
 run("audit 1100-1123: Bongo and Omega aliases, Puma Mk1, Toyota UNKNOWN", () => {
   assert.equal(matchCatalogModel("Mazda", "BONGO"), "Bongo");
-  assert.equal(matchCatalogModel("Mazda", "BONGO FRIENDEE"), "Bongo");
-  assert.equal(matchCatalogModel("Mazda", "BONGO/FRIENDEE"), "Bongo");
+  assert.equal(matchCatalogModel("Mazda", "BONGO FRIENDEE"), "Bongo Friendee");
+  assert.equal(matchCatalogModel("Mazda", "BONGO/FRIENDEE"), "Bongo Friendee");
   assert.equal(
     resolveVehicleImage({ make: "MAZDA", model: "BONGO FRIENDEE", year: 1998 }).filename,
-    "mazda-bongo-sg-1995-2005.webp",
+    "mazda-bongo-friendee-sg-original-tin-top-mpv-1995-1999.webp",
   );
 
   assert.equal(matchCatalogModel("Vauxhall", "OMEGA"), "Omega");
@@ -735,7 +736,7 @@ run("audit 1100-1123: Bongo and Omega aliases, Puma Mk1, Toyota UNKNOWN", () => 
   assert.equal(matchCatalogModel("Vauxhall", "OMEGA ELITE V6 AUTO"), "Omega");
   assert.equal(
     resolveVehicleImage({ make: "VAUXHALL", model: "OMEGA V6 SPECIAL", year: 2001 }).filename,
-    "vauxhall-omega-b-1994-2003.webp",
+    "vauxhall-omega-b-facelift-saloon-1999-2003.webp",
   );
 
   assert.equal(
@@ -758,16 +759,16 @@ run("audit 1100-1123: Bongo and Omega aliases, Puma Mk1, Toyota UNKNOWN", () => 
   assert.equal(matchCatalogModel("Toyota", "UNKNOWN"), null);
 
   assert.equal(
-    resolveVehicleImage({ make: "JAGUAR", model: "XKR", year: 2006 }).match,
-    "placeholder",
+    resolveVehicleImage({ make: "JAGUAR", model: "XKR", year: 2006 }).filename,
+    "jaguar-xkr-x100-facelift-coupe-2004-2006.webp",
   );
   assert.equal(
     resolveVehicleImage({ make: "DAIHATSU", model: "COPEN", year: 2013 }).match,
     "placeholder",
   );
   assert.equal(
-    resolveVehicleImage({ make: "NISSAN", model: "ELGRAND", year: 2010 }).match,
-    "placeholder",
+    resolveVehicleImage({ make: "NISSAN", model: "ELGRAND", year: 2010 }).filename,
+    "nissan-elgrand-e52-original-mpv-2010-2014.webp",
   );
 });
 
@@ -1193,10 +1194,24 @@ const FILENAMES_WITHOUT_YEARS = new Set(["yadea-g5s.webp", "yadea-c1s.webp"]);
 /** Records whose range changed after their image was named: the file keeps its original years. */
 const FILENAMES_WITH_WIDENED_RANGES = new Set([
   "kia-sorento-um-facelift-2018-2020.webp",
+  // Early Astra F face. Catalogue starts in 1992 so the 1991 Astra stays the Mk2.
+  "vauxhall-astra-f-uk-mk3-hatchback-1991-1998.webp",
+  // XJ40 picture. Catalogue starts in 1988 so 1986-1987 stays the Series 3.
+  "jaguar-xj-xj40-saloon-1986-1994.webp",
   // The image is the 2024 facelift, the only Spring sold in the UK.
   "dacia-spring-2021-2026.webp",
   // Representative 1960 example; catalogue covers the full MF 35 run.
   "massey-ferguson-35-1960.webp",
+]);
+/** Catalogue years narrowed so a later or earlier face can be selected. Filenames stay unchanged. */
+const FILENAMES_WITH_NARROWED_RANGES = new Set([
+  "vauxhall-omega-b-1994-2003.webp",
+  "mitsubishi-fto-1994-2000.webp",
+  "bentley-mulsanne-2010-2020.webp",
+  "nissan-elgrand-e51-2002-2009.webp",
+  "nissan-elgrand-e52-2011-2026.webp",
+  "jaguar-xkr-x100-1996-2005.webp",
+  "isuzu-trooper-mk2-1992-2005.webp",
 ]);
 /** LFB specialist bodies keep the year(s) then a body-role suffix after them. */
 const FILENAMES_WITH_SPECIALIST_BODY_SUFFIX = new Set([
@@ -1446,6 +1461,8 @@ run("874-881 Multivan, 911 and 6 Series resolve by generation and stated body", 
 
   assert.equal(file("BMW", "6 SERIES", "2007-06"), "bmw-6-series-e63-2004-2010.webp");
   assert.equal(file("BMW", "630I SE", "2005-06"), "bmw-6-series-e63-2004-2010.webp");
+  assert.equal(file("BMW", "650I CONVERTIBLE", "2006-06"), "bmw-6-series-e64-convertible-2004-2010.webp");
+  assert.equal(file("BMW", "640D M SPORT COUPE", "2008-06"), "bmw-6-series-e63-2004-2010.webp");
   assert.equal(file("BMW", "6 SERIES", "2018-10"), "bmw-6-series-f06-gran-coupe-2011-2018.webp");
   assert.equal(file("BMW", "640D M SPORT GRAN COUPE", "2015-06"), "bmw-6-series-f06-gran-coupe-2011-2018.webp");
   assert.equal(file("BMW", "640D M SPORT", "2014-06"), "bmw-6-series-f06-gran-coupe-2011-2018.webp");
@@ -1524,7 +1541,8 @@ run("882-948 luxury, supercar and JDM names resolve safely", () => {
   assert.equal(file("BENTLEY", "CONTINENTAL GTC", 2014), null);
   assert.equal(file("BENTLEY", "CONTINENTAL GT CONVERTIBLE", 2020), null);
   assert.equal(file("BENTLEY", "CONTINENTAL", 2008), null);
-  assert.equal(file("BENTLEY", "MULSANNE SPEED", 2016), "bentley-mulsanne-2010-2020.webp");
+  assert.equal(file("BENTLEY", "MULSANNE SPEED", 2016), "bentley-mulsanne-modern-facelift-saloon-2016-2020.webp");
+  assert.equal(file("BENTLEY", "MULSANNE", 2012), "bentley-mulsanne-2010-2020.webp");
 
   assert.equal(file("ROLLS ROYCE", "PHANTOM", 2010), "rolls-royce-phantom-vii-2003-2017.webp");
   assert.equal(file("ROLLS-ROYCE", "PHANTOM DROPHEAD COUPE", 2010), null);
@@ -1553,6 +1571,113 @@ run("a first registration years after manufacture never picks the generation", (
   assert.equal(uk.filename, "nissan-silvia-s13-1988-1994.webp");
 });
 
+run("stated body and derivative words select the recovered image", () => {
+  const file = (
+    make: string,
+    model: string,
+    year: number,
+    extra: { firstRegistrationDate?: string; fuelType?: string } = {},
+  ) => resolveVehicleImage({ make, model, year, ...extra }).filename;
+
+  assert.equal(file("FORD", "FOCUS", 2000), "ford-focus-mk1-original-hatchback-1998-2001.webp");
+  assert.equal(file("FORD", "FOCUS", 2003), "ford-focus-mk1-facelift-hatchback-2001-2004.webp");
+  assert.equal(file("FORD", "FOCUS ESTATE", 2000), "ford-focus-mk1-original-estate-1998-2001.webp");
+  assert.equal(file("FORD", "FOCUS 1.6 ZETEC ESTATE", 2006), "ford-focus-mk2-estate-2005-2008.webp");
+  assert.equal(file("FORD", "FOCUS", 2007), "ford-focus-mk2-2005-2008.webp");
+  assert.equal(file("FORD", "FOCUS CC", 2007), "ford-focus-mk2-cc-convertible-2006-2008.webp");
+  assert.equal(file("FORD", "FOCUS CONVERTIBLE", 2009), "ford-focus-mk2-5-cc-facelift-convertible-2008-2010.webp");
+
+  assert.equal(file("VAUXHALL", "VECTRA", 2004), "vauxhall-vectra-c-hatchback-2002-2005.webp");
+  assert.equal(file("VAUXHALL", "VECTRA", 2006), "vauxhall-vectra-c-facelift-hatchback-2005-2008.webp");
+  assert.equal(file("VAUXHALL", "VECTRA SALOON", 2006), "vauxhall-vectra-c-facelift-2005-2008.webp");
+  assert.equal(file("VAUXHALL", "VECTRA ESTATE", 2006), "vauxhall-vectra-c-facelift-estate-2005-2008.webp");
+  assert.equal(file("VAUXHALL", "ASTRA", 1996), "vauxhall-astra-f-uk-mk3-hatchback-1991-1998.webp");
+  assert.equal(file("VAUXHALL", "ASTRA ESTATE", 1996), "vauxhall-astra-f-uk-mk3-estate-1991-1998.webp");
+  assert.equal(file("VAUXHALL", "ASTRA", 1999), "vauxhall-astra-g-1998-2004.webp");
+  assert.equal(file("VAUXHALL", "ASTRA CABRIOLET", 1999), "vauxhall-astra-f-cabriolet-convertible-1993-2000.webp");
+  assert.equal(file("VAUXHALL", "ASTRA", 2012), "vauxhall-astra-j-2009-2015.webp");
+  assert.equal(file("VAUXHALL", "ASTRA SPORTS TOURER", 2012), "vauxhall-astra-j-sports-tourer-estate-2010-2015.webp");
+  assert.equal(file("VAUXHALL", "ASTRA ESTATE", 2012), "vauxhall-astra-j-sports-tourer-estate-2010-2015.webp");
+  assert.equal(file("VAUXHALL", "ASTRA", 2016), "vauxhall-astra-k-2015-2021.webp");
+  assert.equal(file("VAUXHALL", "ASTRA GTC", 2016), "vauxhall-astra-j-gtc-coupe-hatchback-2011-2018.webp");
+  assert.equal(file("VAUXHALL", "OMEGA", 1996), "vauxhall-omega-b-1994-2003.webp");
+
+  assert.equal(file("VOLVO", "850", 1991), "volvo-850-p80-saloon-1991-1997.webp");
+  assert.equal(file("VOLVO", "850", 1995), "volvo-850-p80-estate-1993-1997.webp");
+  assert.equal(file("VOLVO", "850 SALOON", 1995), "volvo-850-p80-saloon-1991-1997.webp");
+  assert.equal(file("VOLVO", "850 ESTATE", 1995), "volvo-850-p80-estate-1993-1997.webp");
+  assert.equal(
+    file("VOLVO", "850", 1993, { firstRegistrationDate: "1993-02-01" }),
+    "volvo-850-p80-estate-1993-1997.webp",
+  );
+
+  assert.equal(file("VOLKSWAGEN", "BEETLE", 2016), "volkswagen-beetle-a5-5c-hatchback-coupe-2011-2019.webp");
+  assert.equal(file("VOLKSWAGEN", "BEETLE CONVERTIBLE", 2016), "volkswagen-beetle-a5-5c-cabriolet-convertible-2013-2019.webp");
+  assert.equal(file("BMW", "Z3", 1999), "bmw-z3-1995-2002.webp");
+  assert.equal(file("BMW", "Z3 COUPE", 1999), null);
+  assert.equal(file("BMW", "Z3 ROADSTER", 1999), "bmw-z3-1995-2002.webp");
+
+  assert.equal(file("MAZDA", "BONGO", 2000), "mazda-bongo-sg-1995-2005.webp");
+  assert.equal(
+    file("MAZDA", "BONGO FRIENDEE", 1999, { firstRegistrationDate: "1999-02-01" }),
+    "mazda-bongo-friendee-sg-original-tin-top-mpv-1995-1999.webp",
+  );
+  assert.equal(
+    file("MAZDA", "BONGO/FRIENDEE", 1999, { firstRegistrationDate: "1999-10-01" }),
+    "mazda-bongo-friendee-sg-facelift-tin-top-mpv-1999-2005.webp",
+  );
+
+  assert.equal(file("MASERATI", "GRANTURISMO", 2024), "maserati-granturismo-m189-ice-coupe-2023-2026.webp");
+  assert.equal(
+    file("MASERATI", "GRANTURISMO", 2024, { fuelType: "Electric" }),
+    "maserati-granturismo-m189-folgore-coupe-2023-2026.webp",
+  );
+  assert.equal(
+    file("MASERATI", "GRANTURISMO", 2024, { fuelType: "Electricity" }),
+    "maserati-granturismo-m189-folgore-coupe-2023-2026.webp",
+  );
+  assert.equal(
+    file("MASERATI", "GRANTURISMO", 2024, { fuelType: "Petrol" }),
+    "maserati-granturismo-m189-ice-coupe-2023-2026.webp",
+  );
+  assert.equal(
+    file("MASERATI", "GRANTURISMO FOLGORE", 2024, { fuelType: "Petrol" }),
+    "maserati-granturismo-m189-folgore-coupe-2023-2026.webp",
+  );
+
+  assert.equal(file("AUDI", "RS4", 2007), "audi-rs4-b7-saloon-2006-2008.webp");
+  assert.equal(file("AUDI", "RS4 AVANT", 2007), "audi-rs4-b7-avant-estate-2006-2008.webp");
+  assert.equal(file("AUDI", "RS4 CABRIOLET", 2007), "audi-rs4-b7-cabriolet-convertible-2006-2008.webp");
+  assert.equal(file("AUDI", "S4", 2000), "audi-s4-b5-saloon-1997-2001.webp");
+  assert.equal(file("AUDI", "S4 AVANT", 2000), "audi-s4-b5-avant-estate-1997-2002.webp");
+  assert.equal(file("AUDI", "S4", 2002), "audi-s4-b5-avant-estate-1997-2002.webp");
+
+  assert.equal(file("ROVER", "200", 1994), "rover-200-r8-hatchback-1989-1995.webp");
+  assert.equal(file("ROVER", "200 CABRIOLET", 1994), "rover-200-r8-cabriolet-convertible-1992-1999.webp");
+  assert.equal(file("ROVER", "200 TOMCAT", 1994), "rover-200-r8-tomcat-coupe-1992-1998.webp");
+  assert.equal(file("ROVER", "75", 2003), "rover-75-r40-original-saloon-1999-2004.webp");
+  assert.equal(file("ROVER", "75 TOURER", 2003), "rover-75-r41-tourer-original-estate-2001-2004.webp");
+  assert.equal(file("MG", "ZT", 2003), "mg-zt-x10-original-saloon-2001-2004.webp");
+  assert.equal(file("MG", "ZT-T", 2003), "mg-zt-x11-zt-t-original-estate-2001-2004.webp");
+  assert.equal(file("AUSTIN", "MONTEGO", 1990), "austin-montego-lm11-saloon-1984-1993.webp");
+  assert.equal(file("AUSTIN", "MONTEGO ESTATE", 1990), "austin-montego-lm11-estate-1984-1994.webp");
+  assert.equal(file("TRIUMPH", "2000", 1972), "triumph-2000-2500-mk2-saloon-1969-1977.webp");
+  assert.equal(file("TRIUMPH", "2000 ESTATE", 1972), "triumph-2000-2500-mk2-estate-1969-1977.webp");
+  assert.equal(file("ASTON MARTIN", "VIRAGE", 1994), "aston-martin-virage-v8-virage-coupe-1989-1995.webp");
+  assert.equal(file("ASTON MARTIN", "VIRAGE VOLANTE", 1994), "aston-martin-virage-v8-virage-volante-convertible-1992-1996.webp");
+  assert.equal(file("TOYOTA", "COROLLA", 2005), "toyota-corolla-e120-2002-2007.webp");
+  assert.equal(file("TOYOTA", "COROLLA T SPORT", 2005), "toyota-corolla-t-sport-e120-t-sport-facelift-hatchback-2004-2005.webp");
+
+  assert.equal(file("MITSUBISHI", "FTO", 1995), "mitsubishi-fto-de2a-de3a-original-coupe-1994-1997.webp");
+  assert.equal(file("MITSUBISHI", "FTO", 1999), "mitsubishi-fto-1994-2000.webp");
+  assert.equal(file("NISSAN", "ELGRAND", 2003), "nissan-elgrand-e51-original-mpv-2002-2004.webp");
+  assert.equal(file("NISSAN", "ELGRAND", 2006), "nissan-elgrand-e51-2002-2009.webp");
+  assert.equal(file("NISSAN", "ELGRAND", 2016), "nissan-elgrand-e52-2011-2026.webp");
+  assert.equal(file("ISUZU", "TROOPER", 1995), "isuzu-trooper-ubs-mk2-original-lwb-suv-five-door-1991-1998.webp");
+  assert.equal(file("ISUZU", "TROOPER", 2000), "isuzu-trooper-mk2-1992-2005.webp");
+  assert.equal(file("JAGUAR", "XKR", 2002), "jaguar-xkr-x100-1996-2005.webp");
+});
+
 run("every catalogue record has its WebP file and no file is orphaned", () => {
   const files = new Set(readdirSync(join(process.cwd(), "public", "cars")));
   const missing = vehicles.filter((v) => !files.has(v.filename));
@@ -1573,11 +1698,17 @@ run("every catalogue record has its WebP file and no file is orphaned", () => {
     );
   }
   const referenced = new Set(vehicles.map((v) => v.filename));
+  const excluded = new Set(vehicleImageExclusions.exclusions.map((entry) => entry.filename));
+  const orphans = [...files].filter((file) => !referenced.has(file)).sort();
   assert.deepEqual(
-    [...files].filter((file) => !referenced.has(file)),
-    [],
-    "public/cars files not referenced by the catalogue",
+    orphans,
+    [...excluded].sort(),
+    "public/cars files not referenced by the catalogue or the exclusion list",
   );
+  for (const filename of excluded) {
+    assert.equal(referenced.has(filename), false, `${filename} is both catalogued and excluded`);
+    assert.equal(files.has(filename), true, `${filename} is excluded but missing from public/cars`);
+  }
 });
 
 run("catalogue filenames follow the slug and year convention", () => {
@@ -1587,6 +1718,7 @@ run("catalogue filenames follow the slug and year convention", () => {
     assert.ok(
       FILENAMES_WITHOUT_YEARS.has(v.filename) ||
         FILENAMES_WITH_WIDENED_RANGES.has(v.filename) ||
+        FILENAMES_WITH_NARROWED_RANGES.has(v.filename) ||
         FILENAMES_WITH_SPECIALIST_BODY_SUFFIX.has(v.filename) ||
         v.priority in SHARED_IMAGE_RECORDS ||
         v.filename.endsWith(`-${v.yearFrom}-${v.yearTo}.webp`),

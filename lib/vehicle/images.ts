@@ -167,16 +167,28 @@ const STRICT_MODEL_ALIASES: Record<
   ford: [
     { pattern: /^grand c max\b/, model: "C-Max" },
     { pattern: /^focus c max\b/, model: "Focus C-Max" },
+    // Stated open-top Focus before the estate alias. Plain Focus stays the hatch.
+    { pattern: /^focus\b.*\b(?:cc|cabriolet|cabrio|convertible)\b/, model: "Focus CC" },
+    { pattern: /^focus\b.*\bestate\b/, model: "Focus Estate" },
     // No convertible image: the S550 image is the fastback.
     { pattern: /^mustang\b(?!.*\bmach\b).*\b(?:convertible|cabrio|cabriolet)\b/, model: "Mustang Convertible" },
   ],
   vauxhall: [
+    // GTC, cabriolet and estate are different cars from the hatch. Plain Astra stays the hatch.
+    { pattern: /^astra\b.*\b(?:gtc|coupe)\b/, model: "Astra GTC" },
+    { pattern: /^astra\b.*\b(?:cabriolet|cabrio|convertible)\b/, model: "Astra Cabriolet" },
+    { pattern: /^astra\b.*\b(?:estate|sports tourer|sport tourer)\b/, model: "Astra Estate" },
+    { pattern: /^vectra\b.*\bestate\b/, model: "Vectra Estate" },
+    { pattern: /^vectra\b.*\bsaloon\b/, model: "Vectra Saloon" },
     // The glazed MPV is not the Combo van; it stays on the placeholder.
     { pattern: /^combo (?:e )?life\b/, model: "Combo Life" },
     // Trim strings such as OMEGA V6 SPECIAL map only when Omega is in the catalogue.
     { pattern: /^omega\b/, model: "Omega" },
   ],
   audi: [
+    { pattern: /^rs\s*4\b.*\bavant\b/, model: "RS4 Avant" },
+    { pattern: /^rs\s*4\b.*\b(?:cabriolet|cabrio|convertible)\b/, model: "RS4 Cabriolet" },
+    { pattern: /^s\s*4\b.*\bavant\b/, model: "S4 Avant" },
     // Only the B6/B7 A4 had a cabriolet; the image is the saloon.
     { pattern: /^a4\b.*\b(?:cabriolet|cabrio|convertible)\b/, model: "A4 Cabriolet" },
   ],
@@ -189,14 +201,16 @@ const STRICT_MODEL_ALIASES: Record<
   suzuki: [{ pattern: /^sx4 s cross\b/, model: "S-Cross" }],
   kia: [{ pattern: /^pro cee ?d\b/, model: "Ceed" }],
   mazda: [
-    // BONGO, BONGO FRIENDEE, BONGO/FRIENDEE (slash already becomes a space).
-    { pattern: /^bongo(?:\s+friendee)?\b/, model: "Bongo" },
+    // The Friendee is the raised-roof MPV. Plain BONGO stays the commercial van.
+    { pattern: /^bongo\b.*\bfriendee\b/, model: "Bongo Friendee" },
+    { pattern: /^bongo\b/, model: "Bongo" },
     { pattern: /^([2356])\b/, model: (match) => `Mazda${match[1]}` },
     { pattern: /^rx\s*7\b/, model: "RX-7" },
     { pattern: /^rx\s*8\b/, model: "RX-8" },
   ],
   toyota: [
     { pattern: /^corolla cross\b/, model: "Corolla Cross" },
+    { pattern: /^corolla\b.*\bt sport\b/, model: "Corolla T Sport" },
     { pattern: /^prius plus\b/, model: "Prius+" },
     // The Verso MPVs look nothing like the hatch and saloon images.
     { pattern: /^yaris verso\b/, model: "Yaris Verso" },
@@ -222,13 +236,17 @@ const STRICT_MODEL_ALIASES: Record<
     { pattern: /^continental gt\b/, model: "Continental GT" },
     { pattern: /^continental(?: |$)/, model: "Continental" },
   ],
-  "aston martin": [{ pattern: /^v(?:8|12)\s+vantage\b/, model: "Vantage" }],
+  "aston martin": [
+    { pattern: /^v(?:8|12)\s+vantage\b/, model: "Vantage" },
+    { pattern: /\bvirage\b.*\bvolante\b|\bvolante\b.*\bvirage\b/, model: "Virage Volante" },
+  ],
   ferrari: [{ pattern: /^(?:f\s*)?430\b/, model: "F430" }],
   mclaren: [
     { pattern: /^(?:mp4\s*)?12\s*c\b/, model: "12C" },
     { pattern: /^(?:540\s*c|570\s*(?:s|gt)|600\s*lt)\b/, model: "570S" },
   ],
   volkswagen: [
+    { pattern: /^beetle\b.*\b(?:cabriolet|cabrio|convertible)\b/, model: "Beetle Cabriolet" },
     { pattern: /^golf plus\b/, model: "Golf Plus" },
     { pattern: /^golf sv\b/, model: "Golf SV" },
     // Passat CC (2008-2012) before bare CC (2012-2017).
@@ -272,7 +290,19 @@ const STRICT_MODEL_ALIASES: Record<
       model: "G-Class",
     },
   ],
-  mg: [{ pattern: /^zs\s*ev\b/, model: "ZS EV" }],
+  mg: [
+    { pattern: /^zs\s*ev\b/, model: "ZS EV" },
+    { pattern: /^zt t\b/, model: "ZT-T" },
+    { pattern: /^zt\b.*\b(?:tourer|estate)\b/, model: "ZT-T" },
+  ],
+  rover: [
+    { pattern: /^75\b.*\b(?:tourer|estate)\b/, model: "75 Tourer" },
+    { pattern: /^200\b.*\b(?:cabriolet|cabrio|convertible)\b/, model: "200 Cabriolet" },
+    { pattern: /^200\b.*\b(?:tomcat|coupe)\b/, model: "200 Coupe" },
+  ],
+  triumph: [{ pattern: /^(?:2000|2500)\b.*\bestate\b/, model: "2000 Estate" }],
+  austin: [{ pattern: /^montego\b.*\bestate\b/, model: "Montego Estate" }],
+  maserati: [{ pattern: /^granturismo\b.*\bfolgore\b/, model: "GranTurismo Folgore" }],
   infiniti: [{ pattern: /^qx\s*30\b/, model: "Q30" }],
   peugeot: [{ pattern: /^partner tepee\b/, model: "Partner Tepee" }],
   yamaha: [{ pattern: /^mt\s*125\b/, model: "MT-125" }],
@@ -312,6 +342,10 @@ const YEAR_MODEL_ALIASES: Record<
       model: "C-Class Sportcoupe",
     },
   ],
+  audi: [
+    // The B5 saloon ended in 2001. 2002 production is the Avant.
+    { pattern: /^s\s*4\b/, fromYear: 2002, toYear: 2002, model: "S4 Avant" },
+  ],
   bmw: [
     // The E82 coupe and E88 convertible look different from the E87 hatch image.
     {
@@ -319,6 +353,13 @@ const YEAR_MODEL_ALIASES: Record<
       fromYear: 2007,
       toYear: 2014,
       model: "1 Series E82/E88",
+    },
+    // E64 is the convertible. A stated coupe, or a 6 Series with no body word, stays on the E63 coupe.
+    {
+      pattern: /^(?:6 series|6\d{2}[a-z]{0,2})\b.*\b(?:convertible|cabrio|cabriolet)\b/,
+      fromYear: 2004,
+      toYear: 2010,
+      model: "6 Series E64",
     },
     // The only F-generation image is the 4-door Gran Coupe; a stated coupe or convertible stays on the placeholder.
     {
@@ -765,9 +806,25 @@ function generationClueScore(
   return score;
 }
 
+const OPEN_BODY_COMPATIBILITY: Record<string, readonly string[]> = {
+  coupe: ["coupe"],
+  convertible: ["convertible", "cabriolet"],
+  cabriolet: ["cabriolet", "convertible"],
+  roadster: ["roadster"],
+};
+
+function openBodyStyles(text: string): string[] {
+  const styles: string[] = [];
+  if (/\broadster\b/.test(text)) styles.push("roadster");
+  if (/\b(?:cabriolet|cabrio)\b/.test(text)) styles.push("cabriolet");
+  if (/\bconvertible\b/.test(text)) styles.push("convertible");
+  if (/\bcoupe\b/.test(text)) styles.push("coupe");
+  return styles;
+}
+
 function normalizeBodyHints(input: VehicleImageInput): string[] {
   const text = normalizeKey(
-    [input.bodyType, input.vehicleType, input.wheelplan]
+    [input.model, input.derivative, input.bodyType, input.vehicleType, input.wheelplan]
       .filter(Boolean)
       .join(" "),
   );
@@ -778,12 +835,15 @@ function normalizeBodyHints(input: VehicleImageInput): string[] {
     ["motorcycle", /\b(motorcycle|motorbike|bike)\b/],
     ["scooter", /\b(scooter|moped)\b/],
     ["mpv", /\b(mpv|people carrier)\b/],
-    ["estate", /\b(estate|touring|wagon)\b/],
+    ["estate", /\b(estate|touring|wagon|avant|tourer)\b/],
     ["saloon", /\b(saloon|sedan)\b/],
     ["hatchback", /\b(hatchback|hatch)\b/],
     ["suv", /\b(suv|4x4|off road)\b/],
     ["crossover", /\bcrossover\b/],
-    ["coupe", /\b(coupe|convertible|cabriolet|roadster)\b/],
+    ["roadster", /\broadster\b/],
+    ["cabriolet", /\b(?:cabriolet|cabrio)\b/],
+    ["convertible", /\bconvertible\b/],
+    ["coupe", /\bcoupe\b/],
   ];
   for (const [bodyType, pattern] of rules) {
     if (pattern.test(text)) hints.push(bodyType);
@@ -791,9 +851,73 @@ function normalizeBodyHints(input: VehicleImageInput): string[] {
   return hints;
 }
 
+function bodyHintCompatible(entryBody: string, hint: string): boolean {
+  const compatible = OPEN_BODY_COMPATIBILITY[hint];
+  if (compatible) {
+    return openBodyStyles(entryBody).some((style) => compatible.includes(style));
+  }
+  if (hint === "estate") return /\b(?:estate|touring|wagon|avant|tourer)\b/.test(entryBody);
+  if (hint === "saloon") return /\b(?:saloon|sedan)\b/.test(entryBody);
+  if (hint === "hatchback") return /\bhatch/.test(entryBody);
+  return entryBody.includes(hint);
+}
+
 function bodyHintMatches(entry: VehicleImageEntry, hints: string[]): boolean {
   const entryBody = normalizeKey(entry.bodyType);
-  return hints.some((hint) => entryBody.includes(hint));
+  return hints.some((hint) => bodyHintCompatible(entryBody, hint));
+}
+
+function bodySelectionScore(entry: VehicleImageEntry, hints: string[]): number {
+  if (hints.length === 0) return 0;
+  const entryBody = normalizeKey(entry.bodyType);
+  return hints.reduce(
+    (score, hint) => score + (bodyHintCompatible(entryBody, hint) ? 80 : 0),
+    0,
+  );
+}
+
+function primaryBodyStyles(body: string): string[] {
+  const styles: string[] = [];
+  if (/\b(?:estate|touring|wagon|avant|tourer)\b/.test(body)) styles.push("estate");
+  if (/\b(?:saloon|sedan)\b/.test(body)) styles.push("saloon");
+  if (/\bhatch/.test(body)) styles.push("hatchback");
+  styles.push(...openBodyStyles(body));
+  if (/\bmpv\b/.test(body)) styles.push("mpv");
+  if (/\bsuv\b/.test(body)) styles.push("suv");
+  if (/\bvan\b/.test(body)) styles.push("van");
+  if (/\bpickup\b|\bpick up\b/.test(body)) styles.push("pickup");
+  return styles;
+}
+
+/** True when overlapping rows are different bodies, so a newer yearFrom must not guess one. */
+function bodiesNeedExplicitChoice(entries: VehicleImageEntry[]): boolean {
+  const sets = entries.map(
+    (entry) => new Set(primaryBodyStyles(normalizeKey(entry.bodyType))),
+  );
+  if (sets.some((styles) => styles.size === 0)) return false;
+  for (let index = 0; index < sets.length; index += 1) {
+    for (let other = index + 1; other < sets.length; other += 1) {
+      const shares = [...sets[index]].some((style) => sets[other].has(style));
+      if (!shares) return true;
+    }
+  }
+  return false;
+}
+
+function statedOpenBodyConflicts(entry: VehicleImageEntry, hints: string[]): boolean {
+  const hintStyles = hints.filter((hint) => hint in OPEN_BODY_COMPATIBILITY);
+  if (hintStyles.length === 0) return false;
+  const entryStyles = openBodyStyles(normalizeKey(entry.bodyType));
+  if (entryStyles.length === 0) return false;
+  return hintStyles.every(
+    (hint) => !entryStyles.some((style) => OPEN_BODY_COMPATIBILITY[hint].includes(style)),
+  );
+}
+
+function isElectricFuel(fuelType?: string | null): boolean {
+  const fuel = normalizeKey(fuelType ?? "");
+  if (!fuel || /\b(?:petrol|diesel|hybrid|phev|mhev|gas|lpg)\b/.test(fuel)) return false;
+  return /\b(?:electric|electricity|bev|battery)\b/.test(fuel);
 }
 
 /**
@@ -980,13 +1104,22 @@ function resolveCatalogueEntry(
     );
   }
 
-  const modelMatch = findCatalogModel(
+  let modelMatch = findCatalogModel(
     make,
     model,
     derivative,
     libraryEntries,
     year,
   );
+  if (
+    modelMatch?.model === "GranTurismo" &&
+    year != null &&
+    year >= 2023 &&
+    year <= 2026 &&
+    isElectricFuel(input.fuelType)
+  ) {
+    modelMatch = { model: "GranTurismo Folgore", method: "alias", score: 99 };
+  }
   if (!modelMatch) {
     return placeholderResult(
       `No catalogue model matched ${make} ${model}`.trim(),
@@ -1044,6 +1177,11 @@ function resolveCatalogueEntry(
     (entry) => year >= entry.yearFrom && year <= entry.yearTo,
   );
   if (exact.length === 1) {
+    if (statedOpenBodyConflicts(exact[0], bodyHints)) {
+      return placeholderResult(
+        `${make} ${model} states a different open body from the only catalogue image.`,
+      );
+    }
     return toResolution(exact[0], "exact", {
       confidence:
         modelMatch.method === "compact" ||
@@ -1062,10 +1200,12 @@ function resolveCatalogueEntry(
       .map((entry) => ({
         entry,
         clueScore: generationClueScore(entry, sourceText),
+        bodyScore: bodySelectionScore(entry, bodyHints),
       }))
       .sort(
         (a, b) =>
           b.clueScore - a.clueScore ||
+          b.bodyScore - a.bodyScore ||
           b.entry.yearFrom - a.entry.yearFrom ||
           a.entry.priority - b.entry.priority,
       );
@@ -1083,6 +1223,35 @@ function resolveCatalogueEntry(
         matchedFields: [...matchedFields, "generation:source-clue"],
         fallbackUsed: false,
         alternatives: exact.filter((entry) => entry !== bestClue.entry),
+      });
+    }
+
+    const rankedByBody = [...scored].sort(
+      (a, b) => b.bodyScore - a.bodyScore || a.entry.priority - b.entry.priority,
+    );
+    if (
+      rankedByBody[0].bodyScore > 0 &&
+      rankedByBody[0].bodyScore > (rankedByBody[1]?.bodyScore ?? Number.NEGATIVE_INFINITY)
+    ) {
+      return toResolution(rankedByBody[0].entry, "exact", {
+        confidence: "high",
+        reason: "Overlapping bodies were resolved by an explicit body or derivative word.",
+        matchedFields: [...matchedFields, "bodyType:hint"],
+        fallbackUsed: false,
+        alternatives: exact.filter((entry) => entry !== rankedByBody[0].entry),
+      });
+    }
+
+    if (bodiesNeedExplicitChoice(exact)) {
+      const chosen = [...exact].sort((a, b) => a.priority - b.priority)[0];
+      return toResolution(chosen, "exact", {
+        confidence: "low",
+        reason:
+          "Overlapping bodies had no stated body word, so the established catalogue body was kept.",
+        matchedFields: [...matchedFields, "body:established"],
+        fallbackUsed: false,
+        ambiguous: true,
+        alternatives: exact.filter((entry) => entry !== chosen),
       });
     }
 
