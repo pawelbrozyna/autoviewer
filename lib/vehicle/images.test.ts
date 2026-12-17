@@ -1891,6 +1891,55 @@ run("G580 EQ never comes from a generic G-Class string", () => {
   );
 });
 
+run("expansion rows 1-16 keep generation and facelift boundaries", () => {
+  const file = (make: string, model: string, year: number) =>
+    resolveVehicleImage({ make, model, year, firstRegistrationDate: `${year}-06-01` }).filename;
+
+  assert.equal(file("FORD", "FIESTA", 1991), "ford-fiesta-mk3-be13-hatchback-1989-1993.webp");
+  assert.equal(file("FORD", "FIESTA", 1993), "ford-fiesta-mk3-be13-hatchback-1989-1993.webp");
+  assert.equal(file("FORD", "FIESTA", 1994), "ford-fiesta-mk3-facelift-hatchback-1994-1995.webp");
+  assert.equal(file("FORD", "FIESTA", 1995), "ford-fiesta-uk-mk4-be91-hatchback-1995-1999.webp");
+  assert.equal(file("FORD", "FIESTA", 2003), "ford-fiesta-mk6-original-hatchback-2002-2005.webp");
+  assert.equal(file("FORD", "FIESTA", 2005), "ford-fiesta-mk6-2005-2008.webp");
+  assert.equal(file("FORD", "FIESTA", 2006), "ford-fiesta-mk6-2005-2008.webp");
+
+  assert.equal(file("FORD", "ESCORT", 1988), "ford-escort-mk4-1986-1990.webp");
+  assert.equal(file("FORD", "ESCORT", 1990), "ford-escort-mk5-hatchback-1990-1992.webp");
+  assert.equal(file("FORD", "ESCORT", 1991), "ford-escort-mk5-hatchback-1990-1992.webp");
+  assert.equal(file("FORD", "ESCORT", 1992), "ford-escort-mk5-facelift-hatchback-1992-1995.webp");
+  assert.equal(file("FORD", "ESCORT", 1994), "ford-escort-mk5-facelift-hatchback-1992-1995.webp");
+  assert.equal(file("FORD", "ESCORT", 1995), "ford-escort-mk6-hatchback-1995-2000.webp");
+  assert.equal(file("FORD", "ESCORT", 1998), "ford-escort-mk6-hatchback-1995-2000.webp");
+
+  assert.equal(file("VOLKSWAGEN", "POLO", 1996), "volkswagen-polo-6n-hatchback-1994-1999.webp");
+  assert.equal(file("VW", "POLO", 1998), "volkswagen-polo-6n-hatchback-1994-1999.webp");
+  assert.equal(file("VOLKSWAGEN", "POLO", 1999), "volkswagen-polo-6n2-hatchback-1999-2001.webp");
+  assert.equal(file("VOLKSWAGEN", "POLO", 2001), "volkswagen-polo-6n2-hatchback-1999-2001.webp");
+  assert.equal(file("VOLKSWAGEN", "POLO", 2003), "volkswagen-polo-9n-hatchback-2002-2005.webp");
+  assert.equal(file("VOLKSWAGEN", "POLO", 2005), "volkswagen-polo-mk4-facelift-9n3-2005-2009.webp");
+  assert.equal(file("VOLKSWAGEN", "GOLF", 1996), "volkswagen-golf-mk3-1991-1998.webp");
+
+  assert.equal(file("NISSAN", "MICRA", 1995), "nissan-micra-k11-hatchback-1993-1997.webp");
+  assert.equal(file("NISSAN", "MICRA", 1997), "nissan-micra-k11-hatchback-1993-1997.webp");
+  assert.equal(file("NISSAN", "MICRA", 1998), "nissan-micra-k11-facelift-hatchback-1998-2002.webp");
+  assert.equal(file("NISSAN", "MICRA", 2002), "nissan-micra-k11-facelift-hatchback-1998-2002.webp");
+  assert.equal(file("NISSAN", "MICRA", 2004), "nissan-micra-k12-original-hatchback-2003-2005.webp");
+  assert.equal(file("NISSAN", "MICRA", 2005), "nissan-micra-k12-facelift-2005-2010.webp");
+
+  assert.equal(file("FIAT", "PUNTO", 1996), "fiat-punto-176-hatchback-1993-1999.webp");
+  assert.equal(file("FIAT", "PUNTO", 1999), "fiat-punto-188-hatchback-1999-2003.webp");
+  assert.equal(file("FIAT", "PUNTO", 2001), "fiat-punto-188-hatchback-1999-2003.webp");
+  assert.equal(file("FIAT", "PUNTO", 2004), "fiat-punto-188-facelift-hatchback-2003-2006.webp");
+  assert.equal(file("FIAT", "PUNTO", 2006), "fiat-grande-punto-199-2006-2009.webp");
+  assert.equal(file("FIAT", "GRANDE PUNTO", 2007), "fiat-grande-punto-199-2006-2009.webp");
+  assert.equal(file("FIAT", "PUNTO", 2014), "fiat-punto-199-facelift-2012-2018.webp");
+
+  assert.equal(file("SEAT", "IBIZA", 1996), "seat-ibiza-6k-hatchback-1993-1999.webp");
+  assert.equal(file("SEAT", "IBIZA", 2014), "seat-ibiza-mk4-facelift-2012-2017.webp");
+  assert.equal(file("FORD", "ESCORT", 2003), null);
+  assert.equal(file("FORD", "FIESTA", 1998) === "ford-escort-mk6-hatchback-1995-2000.webp", false);
+});
+
 run("demo records use expected WebP resolver paths", () => {
   const swift = getMockVehicle("AV19SWF");
   const focus = getMockVehicle("CD34EFG");

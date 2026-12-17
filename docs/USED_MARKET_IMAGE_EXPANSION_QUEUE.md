@@ -2,9 +2,9 @@
 
 Audit date: 16 December 2026. Existing uncatalogued files were registered on 16 December 2026. No new images were generated.
 
-Current catalogue: 1,313 records. 69 files remain excluded in data/vehicle-image-exclusions.json. The figures below describe the 16 December registration, before the later body-style rows.
+Current catalogue: 1,329 records after rows 1-16. 69 files remain excluded in data/vehicle-image-exclusions.json. The audit table below still describes the 16 December registration, before the later body-style rows.
 
-Registration: 1,129 catalogue rows became 1,271. 142 files were added. 111 files stayed on disk at that point and were listed in data/vehicle-image-exclusions.json. The 165 rows below are still the generation queue, because those WebP files do not exist. Six rows were added on 17 December 2026 from production lookups. No image files were generated for them.
+Registration: 1,129 catalogue rows became 1,271. 142 files were added. 111 files stayed on disk at that point and were listed in data/vehicle-image-exclusions.json. Rows 1-16 were registered on 17 December 2026 as catalogue priorities 1314-1329. Those 16 WebP files are in public/cars and must not be generated again. The other 149 rows are still the generation queue, because those WebP files do not exist. Six rows were added on 17 December 2026 from production lookups. No image files were generated for them.
 
 ## Catalogue check
 
@@ -114,26 +114,26 @@ XK8 X100 is already catalogue priority 770. Do not treat the XKR files as a miss
 
 ## Generation queue
 
-165 new illustrations. P1 43, P2 17, P3 105. Not padded toward 250. Rows 160-165 were added on 17 December 2026 and have no WebP yet.
+149 illustrations still to generate. P1 27, P2 17, P3 105. Rows 1-16 are completed. Not padded toward 250. Rows 160-165 were added on 17 December 2026 and have no WebP yet.
 
 | # | Band | Make | Model | Generation | Body | Facelift | Years | Filename | Reason |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | P1 | Ford | Fiesta | Mk3 BE13 | hatchback | Original | 1989-1993 | `ford-fiesta-mk3-be13-hatchback-1989-1993.webp` | No Fiesta before the 1995 Mk4 file. Britain's long-running best seller. |
-| 2 | P1 | Ford | Fiesta | Mk3 BE13 | hatchback | Facelift | 1994-1995 | `ford-fiesta-mk3-facelift-hatchback-1994-1995.webp` | 1994 grille and lamps are a different front from the 1989 car. |
-| 3 | P1 | Ford | Fiesta | Mk6 JH/JD | hatchback | Original | 2002-2005 | `ford-fiesta-mk6-original-hatchback-2002-2005.webp` | Catalogue Mk6 starts at the 2005 facelift, so 2002-2004 currently borrows that later face. |
-| 4 | P1 | Ford | Escort | Mk5 | hatchback | Original | 1990-1992 | `ford-escort-mk5-hatchback-1990-1992.webp` | Catalogue stops at Mk4 in 1990. This was a UK best seller. |
-| 5 | P1 | Ford | Escort | Mk5 | hatchback | Facelift | 1992-1995 | `ford-escort-mk5-facelift-hatchback-1992-1995.webp` | 1992 nose does not match the 1990 Mk5 or the 1995 Mk6. |
-| 6 | P1 | Ford | Escort | Mk6 | hatchback | Facelift | 1995-2000 | `ford-escort-mk6-hatchback-1995-2000.webp` | Last Escort, oval lamps, no image. Cars ran to 2000. |
-| 7 | P1 | Volkswagen | Polo | 6N | hatchback | Original | 1994-1999 | `volkswagen-polo-6n-hatchback-1994-1999.webp` | Polo coverage starts at the 2005 9N3. 6N is a different car. |
-| 8 | P1 | Volkswagen | Polo | 6N2 | hatchback | Facelift | 1999-2001 | `volkswagen-polo-6n2-hatchback-1999-2001.webp` | 6N2 lamps and bumpers do not match 6N or the 2002 9N. |
-| 9 | P1 | Volkswagen | Polo | 9N | hatchback | Original | 2002-2005 | `volkswagen-polo-9n-hatchback-2002-2005.webp` | New 2002 body. Catalogue has only the 2005 9N3 facelift. |
-| 10 | P1 | Nissan | Micra | K11 | hatchback | Original | 1993-1997 | `nissan-micra-k11-hatchback-1993-1997.webp` | No K11 at all. Micra was a regular UK top seller. |
-| 11 | P1 | Nissan | Micra | K11 | hatchback | Facelift | 1998-2002 | `nissan-micra-k11-facelift-hatchback-1998-2002.webp` | 1998 lamps are a different face. More of these remain than the early K11. |
-| 12 | P1 | Nissan | Micra | K12 | hatchback | Original | 2003-2005 | `nissan-micra-k12-original-hatchback-2003-2005.webp` | Catalogue K12 is the 2005 facelift only. |
-| 13 | P1 | Fiat | Punto | 176 | hatchback | Original | 1993-1999 | `fiat-punto-176-hatchback-1993-1999.webp` | Catalogue starts at Grande Punto in 2006. Illustrate the later Mk1 bumper. |
-| 14 | P1 | Fiat | Punto | 188 | hatchback | Original | 1999-2003 | `fiat-punto-188-hatchback-1999-2003.webp` | Mk2 is a new body, still common as an older used car. |
-| 15 | P1 | Fiat | Punto | 188 | hatchback | Facelift | 2003-2006 | `fiat-punto-188-facelift-hatchback-2003-2006.webp` | 2003 front does not match the 1999 Mk2 or the 2006 Grande Punto. |
-| 16 | P1 | SEAT | Ibiza | 6K | hatchback | Original | 1993-1999 | `seat-ibiza-6k-hatchback-1993-1999.webp` | Ibiza coverage starts at the 2012 Mk4 facelift. |
+| 1 | P1 | Ford | Fiesta | Mk3 BE13 | hatchback | Original | 1989-1993 | `ford-fiesta-mk3-be13-hatchback-1989-1993.webp` | Completed. Registered 17 December 2026, priority 1314. |
+| 2 | P1 | Ford | Fiesta | Mk3 BE13 | hatchback | Facelift | 1994-1995 | `ford-fiesta-mk3-facelift-hatchback-1994-1995.webp` | Completed. Registered 17 December 2026, priority 1315. 1995 stays with Mk4. |
+| 3 | P1 | Ford | Fiesta | Mk6 JH/JD | hatchback | Original | 2002-2005 | `ford-fiesta-mk6-original-hatchback-2002-2005.webp` | Completed. Registered 17 December 2026, priority 1316. 2005 stays with the later Mk6 face. |
+| 4 | P1 | Ford | Escort | Mk5 | hatchback | Original | 1990-1992 | `ford-escort-mk5-hatchback-1990-1992.webp` | Completed. Registered 17 December 2026, priority 1317. |
+| 5 | P1 | Ford | Escort | Mk5 | hatchback | Facelift | 1992-1995 | `ford-escort-mk5-facelift-hatchback-1992-1995.webp` | Completed. Registered 17 December 2026, priority 1318. |
+| 6 | P1 | Ford | Escort | Mk6 | hatchback | Facelift | 1995-2000 | `ford-escort-mk6-hatchback-1995-2000.webp` | Completed. Registered 17 December 2026, priority 1319. |
+| 7 | P1 | Volkswagen | Polo | 6N | hatchback | Original | 1994-1999 | `volkswagen-polo-6n-hatchback-1994-1999.webp` | Completed. Registered 17 December 2026, priority 1320. |
+| 8 | P1 | Volkswagen | Polo | 6N2 | hatchback | Facelift | 1999-2001 | `volkswagen-polo-6n2-hatchback-1999-2001.webp` | Completed. Registered 17 December 2026, priority 1321. |
+| 9 | P1 | Volkswagen | Polo | 9N | hatchback | Original | 2002-2005 | `volkswagen-polo-9n-hatchback-2002-2005.webp` | Completed. Registered 17 December 2026, priority 1322. 2005 stays with 9N3. |
+| 10 | P1 | Nissan | Micra | K11 | hatchback | Original | 1993-1997 | `nissan-micra-k11-hatchback-1993-1997.webp` | Completed. Registered 17 December 2026, priority 1323. |
+| 11 | P1 | Nissan | Micra | K11 | hatchback | Facelift | 1998-2002 | `nissan-micra-k11-facelift-hatchback-1998-2002.webp` | Completed. Registered 17 December 2026, priority 1324. |
+| 12 | P1 | Nissan | Micra | K12 | hatchback | Original | 2003-2005 | `nissan-micra-k12-original-hatchback-2003-2005.webp` | Completed. Registered 17 December 2026, priority 1325. 2005 stays with the K12 facelift. |
+| 13 | P1 | Fiat | Punto | 176 | hatchback | Original | 1993-1999 | `fiat-punto-176-hatchback-1993-1999.webp` | Completed. Registered 17 December 2026, priority 1326. |
+| 14 | P1 | Fiat | Punto | 188 | hatchback | Original | 1999-2003 | `fiat-punto-188-hatchback-1999-2003.webp` | Completed. Registered 17 December 2026, priority 1327. |
+| 15 | P1 | Fiat | Punto | 188 | hatchback | Facelift | 2003-2006 | `fiat-punto-188-facelift-hatchback-2003-2006.webp` | Completed. Registered 17 December 2026, priority 1328. 2006 stays with Grande Punto. |
+| 16 | P1 | SEAT | Ibiza | 6K | hatchback | Original | 1993-1999 | `seat-ibiza-6k-hatchback-1993-1999.webp` | Completed. Registered 17 December 2026, priority 1329. |
 | 17 | P1 | SEAT | Ibiza | 6K2 | hatchback | Facelift | 1999-2002 | `seat-ibiza-6k2-hatchback-1999-2002.webp` | 6K2 is a different nose from 6K and from the 2002 6L. |
 | 18 | P1 | SEAT | Ibiza | 6L | hatchback | Original | 2002-2008 | `seat-ibiza-6l-hatchback-2002-2008.webp` | One 6L shell. The 2006 lamp change is not a new body. |
 | 19 | P1 | SEAT | Ibiza | 6J | hatchback | Original | 2008-2012 | `seat-ibiza-6j-original-hatchback-2008-2012.webp` | Catalogue has the 2012 facelift only, so 2008-2011 can show that later face. |
