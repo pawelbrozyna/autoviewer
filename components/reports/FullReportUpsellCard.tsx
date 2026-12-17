@@ -8,10 +8,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import {
-  CHECKOUT_DATA_AVAILABILITY_NOTE,
-  FULL_REPORT_REFUND_NOTE,
   FULL_REPORT_CHECKOUT_PATH,
   FULL_REPORT_PRICE,
+  PROMO_DATA_AVAILABILITY_NOTE,
   isFullReportEligible,
 } from "@/lib/full-report";
 import {
@@ -72,7 +71,7 @@ export function FullReportUpsellCard({
           alt=""
           fill
           sizes="(max-width: 767px) 75vw, 1px"
-          className={`origin-[0%_50%] -translate-x-[15px] translate-y-[12px] scale-[1.27] object-cover object-left [mask-image:linear-gradient(to_right,transparent,black_30%)] ${
+          className={`origin-[0%_50%] -translate-x-[15px] translate-y-0 scale-[1.27] object-cover object-left [mask-image:linear-gradient(to_right,transparent,black_30%)] ${
             eligible ? "" : "opacity-40 grayscale"
           }`}
         />
@@ -179,13 +178,7 @@ export function FullReportUpsellCard({
             eligible ? "text-[#3b4a63]" : "text-[#6b7a90]"
           }`}
         >
-          {eligible ? (
-            <>
-              {CHECKOUT_DATA_AVAILABILITY_NOTE} {FULL_REPORT_REFUND_NOTE}
-            </>
-          ) : (
-            FULL_REPORT_UNAVAILABLE_REASON
-          )}
+          {eligible ? PROMO_DATA_AVAILABILITY_NOTE : FULL_REPORT_UNAVAILABLE_REASON}
         </p>
       </div>
     </section>

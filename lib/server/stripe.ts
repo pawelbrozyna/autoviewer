@@ -1,7 +1,18 @@
 import "server-only";
 import Stripe from "stripe";
+import { buildPurchaseConfirmationMessage } from "@/lib/mail/purchase-confirmation";
+import { normalizeEmail } from "@/lib/mail/messages";
+import {
+  getMailConfig,
+  logMailError,
+  MailConfigurationError,
+  sendMail,
+} from "@/lib/server/mail";
 import {
   type CheckoutSource,
+  DIGITAL_SUPPLY_CONSENT_STATEMENT,
+  DIGITAL_SUPPLY_CONSENT_VALUE,
+  DIGITAL_SUPPLY_CONSENT_VERSION,
   FULL_REPORT_AMOUNT_PENCE,
   FULL_REPORT_CURRENCY,
   FULL_REPORT_PRODUCT_NAME,
@@ -54,6 +65,8 @@ export type FullReportCheckoutInput = {
   registration: string | null;
   reportId?: string | null;
   origin: string;
+  /** Server time when the customer accepted immediate digital supply. */
+  consentAcceptedAt: Date;
 };
 
 function checkoutCancelPath(source: CheckoutSource, registration: string | null): string {
@@ -74,6 +87,7 @@ export async function createFullReportCheckoutSession({
   registration,
   reportId,
   origin,
+  consentAcceptedAt,
 }: FullReportCheckoutInput): Promise<string> {
   const metadata: Record<string, string> = {
     product: "full_vehicle_report",
@@ -81,6 +95,10 @@ export async function createFullReportCheckoutSession({
   };
   if (registration) metadata.registration = registration;
   if (reportId) metadata.reportId = reportId;
+  metadata.digitalSupplyConsent = DIGITAL_SUPPLY_CONSENT_VALUE;
+  metadata.digitalSupplyConsentAt = consentAcceptedAt.toISOString();
+  metadata.digitalSupplyConsentVersion = DIGITAL_SUPPLY_CONSENT_VERSION;
+  metadata.digitalSupplyConsentText = DIGITAL_SUPPLY_CONSENT_STATEMENT;
 
   const vehicleSuffix = registration ? ` for ${formatRegistrationDisplay(registration)}` : "";
   const successPath = registration
@@ -102,7 +120,7 @@ export async function createFullReportCheckoutSession({
     },
     custom_text: {
       submit: {
-        message: `One-off payment for the AutoViewer Full Vehicle Report${vehicleSuffix}. Supplied immediately. By paying you agree supply starts now and the 14-day cancellation right ends. No refund once the report is provided. No subscription.`,
+        message: `One-off payment for the AutoViewer Full Vehicle Report${vehicleSuffix}. You have already requested immediate digital supply. No subscription.`,
       },
     },
     line_items: [
@@ -147,5 +165,45 @@ export async function handleCheckoutSessionCompleted(
   console.info("[stripe] checkout.session.completed", {
     sessionId: session.id,
     registration: session.metadata?.registration ?? null,
+    digitalSupplyConsent: session.metadata?.digitalSupplyConsent ?? null,
+    digitalSupplyConsentAt: session.metadata?.digitalSupplyConsentAt ?? null,
+    digitalSupplyConsentVersion: session.metadata?.digitalSupplyConsentVersion ?? null,
   });
+  await sendPurchaseConfirmation(session);
+}
+
+async function sendPurchaseConfirmation(session: Stripe.Checkout.Session): Promise<void> {
+  const recipient = normalizeEmail(
+    session.customer_details?.email ?? session.customer_email,
+  );
+  if (!recipient) {
+    console.info("[stripe] purchase confirmation skipped, no customer email", {
+      sessionId: session.id,
+    });
+    return;
+  }
+
+  const consentAcceptedAt = session.metadata?.digitalSupplyConsentAt;
+  if (session.metadata?.digitalSupplyConsent !== "accepted" || !consentAcceptedAt) {
+    console.info("[stripe] purchase confirmation skipped, consent was not recorded", {
+      sessionId: session.id,
+    });
+    return;
+  }
+
+  try {
+    const config = getMailConfig();
+    await sendMail(
+      config,
+      buildPurchaseConfirmationMessage(config, {
+        recipient,
+        registration: session.metadata.registration ?? null,
+        consentAcceptedAt,
+        paymentReference: session.id,
+      }),
+    );
+  } catch (error) {
+    logMailError("[stripe] purchase confirmation email failed.", error);
+    if (!(error instanceof MailConfigurationError)) throw error;
+  }
 }

@@ -2,8 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Calendar, Fuel, Settings2 } from "lucide-react";
 import {
-  CHECKOUT_DATA_AVAILABILITY_NOTE,
-  FULL_REPORT_REFUND_NOTE,
+  PROMO_DATA_AVAILABILITY_NOTE,
   DATA_AVAILABILITY_NOTE,
   FULL_REPORT_CHECKOUT_PATH,
   FULL_REPORT_PRICE,
@@ -157,7 +156,7 @@ function CheckoutDataNote() {
       className="max-w-full text-center leading-snug text-muted"
       style={{ marginTop: pt(6), fontSize: pt(6.5) }}
     >
-      {CHECKOUT_DATA_AVAILABILITY_NOTE} {FULL_REPORT_REFUND_NOTE}
+      {PROMO_DATA_AVAILABILITY_NOTE}
     </p>
   );
 }

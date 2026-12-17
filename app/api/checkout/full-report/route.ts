@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import {
+  fullReportConsentPath,
+  hasDigitalSupplyConsent,
   isFullReportEligible,
   parseCheckoutSource,
   sanitizeReportId,
@@ -50,6 +52,7 @@ export async function POST(request: Request) {
     );
   }
 
+  const reportId = isGeneric ? null : sanitizeReportId(form.get("reportId"));
   const errorPath =
     source === "home"
       ? "/?checkout=error"
@@ -59,12 +62,20 @@ export async function POST(request: Request) {
         ? `/full-report?registration=${encodeURIComponent(registration)}&checkout=error`
         : "/full-report?checkout=error";
 
+  if (!hasDigitalSupplyConsent(form.get("digitalSupplyConsent"))) {
+    return redirectTo(
+      request,
+      fullReportConsentPath({ source, registration, reportId }),
+    );
+  }
+
   try {
     const checkoutUrl = await createFullReportCheckoutSession({
       source,
       registration,
-      reportId: isGeneric ? null : sanitizeReportId(form.get("reportId")),
+      reportId,
       origin: new URL(request.url).origin,
+      consentAcceptedAt: new Date(),
     });
     return NextResponse.redirect(checkoutUrl, 303);
   } catch (error) {

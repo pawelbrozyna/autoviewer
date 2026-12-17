@@ -153,7 +153,7 @@ export async function renderVehicleCardImage({
   card: VehicleCardData;
   frame: VehicleCardImageFrame | null;
   icons: Partial<Record<VehicleCardStatKey, string>>;
-  indicative: { amount: string | null; tolerance: string | null };
+  indicative: { amount: string | null };
   indicativeIcon: string | null;
   fontFamily: string;
 }): Promise<Blob> {
@@ -201,7 +201,7 @@ export async function renderVehicleCardImage({
   if (variantLine) body += s(4) + s(16);
   body += s(6) + s(24);
   if (rows > 0) body += s(8) + gridH;
-  body += s(8) + s(58) + s(12);
+  if (indicative.amount) body += s(8) + s(58) + s(12);
 
   const width = CARD_W + margin * 2;
   const height = body + margin * 2;
@@ -366,42 +366,39 @@ export async function renderVehicleCardImage({
     y += gridH;
   }
 
-  y += s(8);
-  const valueX = cardX + s(12);
-  const valueW = CARD_W - s(24);
-  const valueH = s(58);
-  roundedRect(ctx, valueX, y, valueW, valueH, s(12));
-  ctx.fillStyle = "#f3faf6";
-  ctx.fill();
-  ctx.lineWidth = Math.max(1, s(1));
-  ctx.strokeStyle = "#c5e3d1";
-  ctx.stroke();
-  roundedRect(ctx, valueX + s(10), y, s(16), s(2), [0, 0, s(2), s(2)]);
-  ctx.fillStyle = "#1b7a43";
-  ctx.fill();
+  if (indicative.amount) {
+    y += s(8);
+    const valueX = cardX + s(12);
+    const valueW = CARD_W - s(24);
+    const valueH = s(58);
+    roundedRect(ctx, valueX, y, valueW, valueH, s(12));
+    ctx.fillStyle = "#f3faf6";
+    ctx.fill();
+    ctx.lineWidth = Math.max(1, s(1));
+    ctx.strokeStyle = "#c5e3d1";
+    ctx.stroke();
+    roundedRect(ctx, valueX + s(10), y, s(16), s(2), [0, 0, s(2), s(2)]);
+    ctx.fillStyle = "#1b7a43";
+    ctx.fill();
 
-  const valueIconSize = s(18);
-  const valueIconLeft = valueX + s(12);
-  if (valueIcon) {
-    ctx.drawImage(valueIcon, valueIconLeft, y + (valueH - valueIconSize) / 2, valueIconSize, valueIconSize);
+    const valueIconSize = s(18);
+    const valueIconLeft = valueX + s(12);
+    if (valueIcon) {
+      ctx.drawImage(valueIcon, valueIconLeft, y + (valueH - valueIconSize) / 2, valueIconSize, valueIconSize);
+    }
+    const valueTextLeft = valueIconLeft + valueIconSize + s(10);
+    const valueTextWidth = valueX + valueW - s(12) - valueTextLeft;
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#3e6b50";
+    ctx.font = font(600, 11);
+    setLetterSpacing(ctx, `${s(11) * 0.08}px`);
+    ctx.fillText("INDICATIVE VALUE", valueTextLeft, y + valueH / 2 - s(12));
+    setLetterSpacing(ctx, "0px");
+    ctx.font = font(800, 22);
+    ctx.fillStyle = "#143026";
+    ctx.fillText(truncate(ctx, indicative.amount, valueTextWidth), valueTextLeft, y + valueH / 2 + s(10));
   }
-  const valueTextLeft = valueIconLeft + valueIconSize + s(10);
-  ctx.textBaseline = "middle";
-  ctx.textAlign = "right";
-  ctx.font = font(600, 13);
-  ctx.fillStyle = "#3e6b50";
-  const tolerance = indicative.amount ? indicative.tolerance : null;
-  if (tolerance) ctx.fillText(tolerance, valueX + valueW - s(12), y + valueH / 2);
-  const toleranceWidth = tolerance ? ctx.measureText(tolerance).width + s(12) : 0;
-  const valueTextWidth = valueX + valueW - s(12) - toleranceWidth - valueTextLeft;
-  ctx.textAlign = "left";
-  ctx.font = font(600, 11);
-  setLetterSpacing(ctx, `${s(11) * 0.08}px`);
-  ctx.fillText("INDICATIVE VALUE", valueTextLeft, y + valueH / 2 - s(12));
-  setLetterSpacing(ctx, "0px");
-  ctx.font = font(800, indicative.amount ? 22 : 14);
-  ctx.fillStyle = indicative.amount ? "#143026" : "#3e6b50";
-  ctx.fillText(truncate(ctx, indicative.amount ?? "Not available", valueTextWidth), valueTextLeft, y + valueH / 2 + s(10));
 
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("PNG export failed"))), "image/png");

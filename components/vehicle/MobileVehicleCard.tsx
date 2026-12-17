@@ -333,9 +333,7 @@ function VehicleCardDialog({
       frame: imageFrame,
       icons: collectStatIcons(dialogRef.current),
       indicativeIcon: collectIndicativeIcon(dialogRef.current),
-      indicative: indicative
-        ? { amount: formatIndicativeGbp(indicative.amountGbp), tolerance: indicative.tolerance }
-        : { amount: null, tolerance: null },
+      indicative: { amount: indicative ? formatIndicativeGbp(indicative.amountGbp) : null },
       fontFamily: getComputedStyle(dialogRef.current).fontFamily,
     }).catch(() => null);
     setDownloading(false);
@@ -352,7 +350,7 @@ function VehicleCardDialog({
 
   return (
     <div
-      className="fixed inset-0 z-[120] flex items-center justify-center bg-navy/55 p-3 min-[375px]:p-4 md:hidden"
+      className="fixed inset-0 z-[120] flex items-center justify-center bg-navy/55 p-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] min-[375px]:p-4 min-[375px]:pt-[max(1rem,env(safe-area-inset-top))] min-[375px]:pb-[max(1rem,env(safe-area-inset-bottom))] md:hidden"
       role="presentation"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
@@ -363,9 +361,9 @@ function VehicleCardDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby="vehicle-card-title"
-        className="relative flex max-h-[92svh] w-full max-w-[420px] flex-col overflow-y-auto overscroll-contain rounded-[24px] border-[1.5px] border-[#bfd2ec] bg-white shadow-[0_0_0_4px_rgba(255,255,255,0.3),0_24px_60px_rgba(7,26,61,0.35)]"
+        className="relative flex max-h-[calc(100dvh-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px)-2rem)] w-full max-w-[420px] flex-col overflow-y-auto overscroll-contain rounded-[24px] border-[1.5px] border-[#bfd2ec] bg-white shadow-[0_0_0_4px_rgba(255,255,255,0.3),0_24px_60px_rgba(7,26,61,0.35)]"
       >
-        <div className="flex shrink-0 items-center justify-between px-4 pt-2.5">
+        <div className="sticky top-0 z-10 flex shrink-0 items-center justify-between bg-white px-4 pt-2.5">
           <span className="relative block h-[21px] w-[100px]">
             <Image
               src="/autoviewer-mark-optimized.png"
@@ -503,7 +501,7 @@ function VehicleCardImage({
   const style: CSSProperties = { aspectRatio: frame ? String(frame.aspect) : "4 / 3" };
 
   return (
-    <div className="relative mx-[6%] mt-1 shrink-0 overflow-hidden" style={style}>
+    <div className="relative mt-1 w-[88%] shrink-0 self-center overflow-hidden" style={style}>
       <Image
         src={src}
         alt={alt}

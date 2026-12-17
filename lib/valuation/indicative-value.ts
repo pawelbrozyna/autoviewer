@@ -1,10 +1,10 @@
 /**
  * Indicative private-sale guide from vehicle class, age and mileage.
- * One midpoint for ordinary UK cars. Not market evidence and not the
+ * One midpoint for an identified passenger car or supported light van.
+ * Trucks, buses, specialist vehicles, agricultural vehicles and
+ * unidentified models are not priced. Not market evidence and not the
  * researched valuation database.
  */
-
-export const INDICATIVE_VALUE_TOLERANCE = "+/- 10%";
 
 const DEFAULT_YEAR = 2026;
 
@@ -59,7 +59,6 @@ export type IndicativeValueInput = {
 
 export type IndicativeValue = {
   amountGbp: number;
-  tolerance: typeof INDICATIVE_VALUE_TOLERANCE;
 };
 
 export function indicativeVehicleValue(
@@ -70,9 +69,10 @@ export function indicativeVehicleValue(
   if (input.vehicleCategory === "public_service" || input.vehicleCategory === "specialist") {
     return null;
   }
+  if (!normalise(input.make ?? "") || isUnidentifiedModel(input.model)) return null;
 
   const blob = normalise(`${input.make ?? ""} ${input.model ?? ""}`);
-  if (!blob || isUnpriced(blob)) return null;
+  if (!blob || isIneligibleVehicle(blob)) return null;
 
   const year = input.year;
   if (year == null || !Number.isFinite(year) || year < 1975 || year > nowYear + 1) {
@@ -100,7 +100,6 @@ export function indicativeVehicleValue(
 
   return {
     amountGbp: roundHundred(amount),
-    tolerance: INDICATIVE_VALUE_TOLERANCE,
   };
 }
 
@@ -120,9 +119,38 @@ function normalise(value: string): string {
     .trim();
 }
 
+function isUnidentifiedModel(model: string | null | undefined): boolean {
+  const key = normalise(model ?? "");
+  if (!key) return true;
+  return /^(?:unknown|unidentified|not known|n a|na|none|null|other)(?: (?:unknown|unidentified|not known|n a|na|none|null|other))*$/.test(key);
+}
+
+/** Trucks, buses and other vehicles that must not use a car or van guide. */
+function isIneligibleVehicle(blob: string): boolean {
+  return isUnpriced(blob) || isHeavyCommercial(blob) || isAgricultural(blob);
+}
+
 function isUnpriced(blob: string): boolean {
-  return /\b(bus|coach|tram|motorcycle|motorbike|scooter|moped|quad|tractor|excavator|forklift|digger|telehandler|ambulance|fire engine|fire appliance|hgv|lorry|truck|actros|ferrari|lamborghini|mclaren|bentley|rolls royce|aston martin|bugatti|enviro\d*|streetlite|streetdeck|gemini|routemaster|citaro|metrodecker)\b/.test(blob)
+  return /\b(buses?|coaches?|tram|motorcycle|motorbike|scooter|moped|quad|tractor|excavator|forklift|digger|telehandler|ambulance|fire engine|fire appliance|hgv|lorry|trucks?|actros|ferrari|lamborghini|mclaren|bentley|rolls royce|aston martin|bugatti|enviro\d*|streetlite|streetdeck|gemini|routemaster|citaro|metrodecker)\b/.test(blob)
     || (/\bporsche\b/.test(blob) && /\b911\b/.test(blob));
+}
+
+/**
+ * Heavy commercials are rejected before any car or van anchor.
+ * Light vans such as Sprinter, Transit and Trafic are not in this list.
+ */
+function isHeavyCommercial(blob: string): boolean {
+  return /\b(daf|scania|fuso|econic|atego|axor|arocs|antos|unimog|zetros|stralis|trakker|eurocargo|dennis eagle)\b/.test(blob)
+    || /\bs way\b/.test(blob)
+    || /\bman\b/.test(blob)
+    || (/\bvolvo\b/.test(blob) && /\b(fh|fm|fmx|fe|fl)\b/.test(blob))
+    || (/\biveco\b/.test(blob) && /\b(stralis|trakker|eurocargo|s way)\b/.test(blob))
+    || (/\bford\b/.test(blob) && /\bcargo\b/.test(blob))
+    || /\b(horse ?box|refuse|dustcart|road sweeper|gully)\b/.test(blob);
+}
+
+function isAgricultural(blob: string): boolean {
+  return /\b(combine|harvester|agricultural|john deere|new holland|massey ferguson|fendt|case ih|claas|kubota|jcb)\b/.test(blob);
 }
 
 function isTaxi(blob: string): boolean {

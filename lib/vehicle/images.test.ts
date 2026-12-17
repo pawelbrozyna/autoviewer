@@ -668,6 +668,23 @@ run("distinct derivative models never fall through to the base model", () => {
   assert.equal(matchCatalogModel("BMW", "220I"), "2 Series");
 });
 
+run("production lookups without a matching image stay on the placeholder", () => {
+  const cases: Array<[string, string, number, string]> = [
+    ["VOLKSWAGEN", "ID7 MATCH PRO S +", 2025, "2025-09-04"],
+    ["BMW", "220I M SPORT AUTO", 2022, "2022-08-27"],
+    ["DAF TRUCKS", "UNKNOWN", 2026, "2026-09-01"],
+    ["MERCEDES", "ECONIC", 2020, "2020-11-26"],
+  ];
+  for (const [make, model, year, firstRegistrationDate] of cases) {
+    const result = resolveVehicleImage({ make, model, year, firstRegistrationDate });
+    assert.equal(result.match, "placeholder", `${make} ${model}`);
+    assert.equal(result.record, null, `${make} ${model}`);
+  }
+  assert.equal(matchCatalogModel("MERCEDES", "ECONIC"), null);
+  assert.equal(matchCatalogModel("VOLKSWAGEN", "ID7 MATCH PRO S +"), null);
+  assert.equal(matchCatalogModel("DAF TRUCKS", "UNKNOWN"), null);
+});
+
 run("MG bare numbers and MG MOTOR UK make", () => {
   assert.equal(
     resolveVehicleImage({ make: "MG", model: "3", year: 2020 }).src,

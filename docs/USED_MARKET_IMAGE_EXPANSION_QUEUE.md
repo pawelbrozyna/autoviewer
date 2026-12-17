@@ -4,7 +4,7 @@ Audit date: 16 December 2026. Existing uncatalogued files were registered on 16 
 
 Current catalogue: 1,313 records. 69 files remain excluded in data/vehicle-image-exclusions.json. The figures below describe the 16 December registration, before the later body-style rows.
 
-Registration: 1,129 catalogue rows became 1,271. 142 files were added. 111 files stayed on disk at that point and were listed in data/vehicle-image-exclusions.json. The 159 rows below are still the generation queue, because those WebP files do not exist.
+Registration: 1,129 catalogue rows became 1,271. 142 files were added. 111 files stayed on disk at that point and were listed in data/vehicle-image-exclusions.json. The 165 rows below are still the generation queue, because those WebP files do not exist. Six rows were added on 17 December 2026 from production lookups. No image files were generated for them.
 
 ## Catalogue check
 
@@ -114,7 +114,7 @@ XK8 X100 is already catalogue priority 770. Do not treat the XKR files as a miss
 
 ## Generation queue
 
-159 new illustrations. P1 37, P2 17, P3 105. Not padded toward 250.
+165 new illustrations. P1 43, P2 17, P3 105. Not padded toward 250. Rows 160-165 were added on 17 December 2026 and have no WebP yet.
 
 | # | Band | Make | Model | Generation | Body | Facelift | Years | Filename | Reason |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -277,3 +277,9 @@ XK8 X100 is already catalogue priority 770. Do not treat the XKR files as a miss
 | 157 | P3 | Subaru | Impreza | GD bugeye | saloon | Original | 2001-2002 | `subaru-impreza-gd-bugeye-saloon-2001-2002.webp` | Impreza art stops at GC8 in 2000. New-age GD is a different car. |
 | 158 | P3 | Subaru | Impreza | GD blobeye | saloon | Facelift | 2003-2005 | `subaru-impreza-gd-blobeye-saloon-2003-2005.webp` | Second GD face. Not the same lamps as the bugeye. |
 | 159 | P3 | Subaru | Impreza | GD hawkeye | saloon | Facelift | 2006-2007 | `subaru-impreza-gd-hawkeye-saloon-2006-2007.webp` | Third GD face, the last of this shape. |
+| 160 | P1 | Volkswagen | ID.7 | Mk1 | saloon | Original | 2024-2026 | `volkswagen-id-7-mk1-saloon-2024-2026.webp` | No ID.7 file. ID.3 and ID.4 must not stand in for a 2025 ID.7 Match Pro S+. |
+| 161 | P1 | BMW | 2 Series | G42 | coupe | Original | 2022-2026 | `bmw-2-series-g42-coupe-2022-2026.webp` | The F22 coupe image ends in 2021. A 2022 220i is this body and must not use the F22. |
+| 162 | P1 | BMW | 2 Series Gran Coupe | F44 | saloon | Original | 2020-2026 | `bmw-2-series-gran-coupe-f44-saloon-2020-2026.webp` | No Gran Coupe image. The matcher uses this model only when the name says Gran Coupe. |
+| 163 | P1 | BMW | 2 Series Active Tourer | U06 | mpv | Original | 2022-2026 | `bmw-2-series-active-tourer-u06-mpv-2022-2026.webp` | The F45 Active Tourer image ends in 2021. U06 is the next body. |
+| 164 | P1 | BMW | 2 Series Gran Tourer | F46 | mpv | Original | 2015-2021 | `bmw-2-series-gran-tourer-f46-mpv-2015-2021.webp` | No Gran Tourer image. It is a different model name from the Active Tourer. |
+| 165 | P1 | Mercedes-Benz | Econic | NGT | truck | Original | 2013-2026 | `mercedes-benz-econic-ngt-truck-2013-2026.webp` | No Econic file. A 2020 Econic must not use an E-Class or any other Mercedes car image. |

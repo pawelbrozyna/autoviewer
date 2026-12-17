@@ -26,7 +26,7 @@ export default function TermsPage() {
         </h1>
 
         <div className="prose-av mt-4 md:mt-5">
-          <p>Last updated: 16 December 2026</p>
+          <p>Last updated: 17 December 2026</p>
           <h2>Service</h2>
           <p>
             AutoViewer provides tools to help users review vehicle-related
@@ -39,17 +39,15 @@ export default function TermsPage() {
             subscription, and it is supplied immediately after payment.
           </p>
           <p>
-            By paying, you agree that supply starts immediately and that the
-            14-day cancellation right ends for that report.
+            Before payment you are asked to request immediate supply. When
+            supply of that digital report starts, the 14-day cancellation right
+            ends for it.
           </p>
           <p>
-            There is no refund once the report has been provided. Supplying it
-            uses paid data from our suppliers, and that cost is incurred when the
-            report is provided.
-          </p>
-          <p>
-            If we take payment and do not provide the report, or if the same
-            report is charged twice, contact us and we will refund that payment.
+            That acknowledgement does not remove your statutory rights. If the
+            report is not supplied, you are charged twice, or the digital
+            content is faulty, contact us and we will refund or otherwise put
+            that right where the law requires it.
           </p>
           <h2>No affiliation</h2>
           <p>

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Download, LoaderCircle, Mail, Share2, X } from "lucide-react";
 import { downloadVehicleReportPdf } from "@/lib/reports/pdf";
 import { shareVehicleReport } from "@/lib/reports/share";
+import { IndicativeValueButton } from "@/components/vehicle/IndicativeValueButton";
 import type { VehicleRecord } from "@/types/vehicle";
 
 export const reportActionButtonClass =
@@ -124,7 +125,8 @@ export function ExampleReportActions({
 
   return (
     <>
-      <div className="grid grid-cols-3 gap-2 md:flex md:flex-wrap">
+      <div className="grid grid-cols-3 gap-2 md:flex md:flex-wrap md:items-center md:justify-end">
+        <IndicativeValueButton vehicle={vehicle} variant="action" className="md:mr-auto" />
         <button
           type="button"
           className={reportTileClass}
