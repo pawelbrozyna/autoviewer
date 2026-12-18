@@ -15,7 +15,12 @@ import {
 } from "@/lib/vehicle/vehicle-category";
 import { motDateLabel } from "@/lib/vehicle/mot-status";
 import { statusLabel } from "@/lib/vehicle/missing-data";
+import { formatCo2Emissions } from "@/lib/vehicle/dvla-fields";
 import { checkedItems } from "@/lib/reports/checked-items";
+import {
+  dvlaSpecificationRows,
+  ulezFactValue,
+} from "@/lib/reports/dvla-spec-rows";
 import { freeReportSummary } from "@/lib/reports/report-summary";
 import {
   FREE_ADVISORY_LIMIT,
@@ -344,7 +349,7 @@ export function FreeReportHtml({
     {
       label: "Engine size",
       value:
-        summary.engineCapacity != null
+        summary.engineCapacity != null && summary.engineCapacity > 0
           ? `${summary.engineCapacity.toLocaleString("en-GB")} cc`
           : "Not available",
       icon: "engine",
@@ -352,10 +357,7 @@ export function FreeReportHtml({
     { label: "Tax status", value: statusLabel(summary.tax.status), icon: "car" },
     {
       label: "CO2 emissions",
-      value:
-        details.co2Emissions != null
-          ? `${details.co2Emissions} g/km`
-          : "Not available",
+      value: formatCo2Emissions(details.co2Emissions, fuelValue) ?? "Not available",
       icon: "co2",
     },
     {
@@ -376,7 +378,11 @@ export function FreeReportHtml({
           : "Not available",
       icon: "info",
     },
-    { label: "ULEZ status", value: "Not checked", icon: "check" },
+    {
+      label: "ULEZ status",
+      value: ulezFactValue(details.euroStatus),
+      icon: "check",
+    },
   ];
 
   const checks = checkedItems(vehicle);
@@ -426,28 +432,19 @@ export function FreeReportHtml({
     ["Colour", details.colour],
     [
       "Engine",
-      details.engineCapacity != null
+      details.engineCapacity != null && details.engineCapacity > 0
         ? `${details.engineCapacity.toLocaleString("en-GB")} cc`
         : null,
     ],
     ["Fuel", details.fuelType],
     ["Transmission", details.transmission],
     ["Power", summary.powerBhp != null ? `${summary.powerBhp} bhp` : null],
-    [
-      "CO2",
-      details.co2Emissions != null ? `${details.co2Emissions} g/km` : null,
-    ],
-    ["Euro status", details.euroStatus],
     ["MOT test number", motSlice.shown[0]?.motTestNumber ?? null],
-    ["First registered", formatPdfDate(details.monthOfFirstRegistration)],
-    ["Tax status", statusLabel(summary.tax.status)],
     [
       motDateLabel(summary.motStatus.status, "MOT expiry"),
       formatPdfDate(summary.motStatus.expiryDate),
     ],
-    ["V5C issued", formatPdfDate(details.dateOfLastV5CIssued)],
-    ["Wheelplan", details.wheelplan],
-    ["Type approval", details.typeApproval],
+    ...dvlaSpecificationRows(vehicle, formatPdfDate),
   ].filter(
     (item): item is [string, string] =>
       typeof item[1] === "string" && item[1].length > 0 && item[1] !== "Not available",

@@ -31,6 +31,12 @@ import {
 } from "@/lib/vehicle/vehicle-resolution";
 import { calculateBuyerScore } from "@/lib/vehicle/score";
 import {
+  categoryHintFromDvla,
+  displayCo2Emissions,
+  mapMotStatus,
+  resolveRegistrationMonths,
+} from "@/lib/vehicle/dvla-fields";
+import {
   resolveVehicleYear,
   rewriteVehicleDateYear,
   yearFromVehicleDate,
@@ -63,31 +69,6 @@ function isMockModeEnabled(): boolean {
     process.env.USE_MOCK_DATA === "true" &&
     process.env.NODE_ENV !== "production"
   );
-}
-
-function mapMotStatus(
-  expiry?: string | null,
-  raw?: string | null,
-): VehicleRecord["summary"]["motStatus"] {
-  if (raw) {
-    const lower = raw.toLowerCase();
-    if (lower.includes("valid") || lower.includes("no details held")) {
-      return { status: "Valid", expiryDate: expiry ?? null };
-    }
-    if (lower.includes("not valid") || lower.includes("expired")) {
-      return { status: "Expired", expiryDate: expiry ?? null };
-    }
-  }
-  if (expiry) {
-    const exp = new Date(expiry).getTime();
-    if (!Number.isNaN(exp)) {
-      return {
-        status: exp >= Date.now() ? "Valid" : "Expired",
-        expiryDate: expiry,
-      };
-    }
-  }
-  return { status: "Unknown", expiryDate: expiry ?? null };
 }
 
 function mapFirstMotStatus(
@@ -351,12 +332,23 @@ export async function lookupVehicle(
     }
     year = resolvedYear.year;
     firstRegistrationDate = rewriteVehicleDateYear(firstRegistrationDate, yearEvidence);
-    const monthOfFirstRegistration =
-      rewriteVehicleDateYear(detailsPart?.details.monthOfFirstRegistration, yearEvidence)?.match(
-        /^\d{4}-\d{2}/,
-      )?.[0] ??
-      firstRegistrationDate?.match(/^\d{4}-\d{2}/)?.[0] ??
-      null;
+
+    const registrationMonths = resolveRegistrationMonths({
+      dvlaMonthOfFirstRegistration: rewriteVehicleDateYear(
+        detailsPart?.details.monthOfFirstRegistration,
+        yearEvidence,
+      ),
+      manufactureDate: rewriteVehicleDateYear(manufactureDate, yearEvidence),
+      dvsaRegistrationDate: rewriteVehicleDateYear(dvsaRegistrationDate, yearEvidence),
+      firstUsedDate: rewriteVehicleDateYear(firstUsedDate, yearEvidence),
+      yearOfManufacture: year,
+    });
+    const monthOfFirstRegistration = registrationMonths.monthOfFirstRegistration;
+    const ukRegistrationMonth = registrationMonths.ukRegistrationMonth;
+    // Prefer the original first-registration month for image generation boundaries.
+    if (monthOfFirstRegistration) {
+      firstRegistrationDate = monthOfFirstRegistration;
+    }
 
     const buyerScore = calculateBuyerScore({
       yearOfManufacture: year,
@@ -380,6 +372,11 @@ export async function lookupVehicle(
       local: localKnowledge,
     });
 
+    const categoryHint = categoryHintFromDvla({
+      typeApproval: detailsPart?.details.typeApproval,
+      wheelplan: detailsPart?.details.wheelplan,
+    });
+
     // Image uses merged identity so local make/model can drive the generic
     // matcher when no registration-scoped image mapping exists.
     const image = resolveVehicleImageByPriority(registration, {
@@ -391,6 +388,7 @@ export async function lookupVehicle(
       fuelType,
       engineCapacity,
       wheelplan: detailsPart?.details.wheelplan,
+      vehicleType: categoryHint,
       bodyType: identity.modelVariant,
     });
     if (image.imageMatchAmbiguous) {
@@ -412,6 +410,16 @@ export async function lookupVehicle(
         `Identity fields enriched from local ${localKnowledge.source} mapping where verified.`,
       );
     }
+    if (ukRegistrationMonth) {
+      notes.push(
+        "UK registration month differs from the original first registration. This vehicle may be an import.",
+      );
+    }
+
+    const co2Emissions = displayCo2Emissions(
+      detailsPart?.details.co2Emissions,
+      fuelType,
+    );
 
     const record: VehicleRecord = {
       summary: {
@@ -451,7 +459,8 @@ export async function lookupVehicle(
         engineCapacity,
         yearOfManufacture: year,
         monthOfFirstRegistration,
-        co2Emissions: detailsPart?.details.co2Emissions ?? null,
+        ukRegistrationMonth,
+        co2Emissions,
         euroStatus: detailsPart?.details.euroStatus ?? null,
         transmission: detailsPart?.details.transmission ?? null,
         wheelplan: detailsPart?.details.wheelplan ?? null,

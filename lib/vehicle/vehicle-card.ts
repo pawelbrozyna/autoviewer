@@ -1,4 +1,5 @@
 import { reportVehicleTitle } from "@/lib/vehicle/report-title";
+import { formatCo2Emissions } from "@/lib/vehicle/dvla-fields";
 import type { VehicleRecord } from "@/types/vehicle";
 
 export type VehicleCardStatKey =
@@ -19,7 +20,8 @@ export type VehicleCardStat = {
   value: string;
 };
 
-export const VEHICLE_CARD_MAX_STATS = 9;
+/** Six data tiles on the mobile card. Indicative Value is rendered separately. */
+export const VEHICLE_CARD_MAX_STATS = 6;
 
 export const VEHICLE_CARD_DISCLAIMER = "Illustrative image. Actual vehicle may differ.";
 
@@ -36,7 +38,7 @@ export type VehicleCardData = {
   imageSrc: string | null;
   imageAlt: string;
   disclaimer: string;
-  /** Up to nine facts in priority order. */
+  /** Up to six facts in priority order. */
   stats: VehicleCardStat[];
   isDemo: boolean;
 };
@@ -89,15 +91,21 @@ export function buildVehicleCardData(vehicle: VehicleRecord): VehicleCardData {
   const taxStatus = summary.tax.status;
   const hasEngine = engineCapacity != null && engineCapacity > 0;
   const transmission = (summary.transmission || details.transmission)?.trim() || null;
+  const registeredMonth =
+    details.monthOfFirstRegistration ?? details.ukRegistrationMonth ?? null;
 
-  // Body type and drive type sit between MOT and tax in priority once a source provides them.
+  // Keep the six highest-value tiles. Indicative Value sits beside them on the card.
   const stats = [
     stat("fuel", "Fuel", summary.fuelType || details.fuelType),
     stat("engine", "Engine", hasEngine ? `${engineCapacity.toLocaleString("en-GB")} cc` : null),
     stat("transmission", "Gearbox", transmission),
     stat("mileage", "Mileage", latestMileage(vehicle)),
-    stat("firstRegistered", "Registered", formatShortMonthYear(details.monthOfFirstRegistration)),
-    stat("co2", "CO₂", details.co2Emissions != null ? `${details.co2Emissions} g/km` : null),
+    stat("firstRegistered", "Registered", formatShortMonthYear(registeredMonth)),
+    stat(
+      "co2",
+      "CO₂",
+      formatCo2Emissions(details.co2Emissions, summary.fuelType || details.fuelType),
+    ),
     stat("euro", "Euro", formatEuroStatus(details.euroStatus)),
     stat("mot", "MOT", motStatus !== "Unknown" ? motStatus : null),
     stat("tax", "Tax", taxStatus !== "Unknown" ? taxStatus : null),

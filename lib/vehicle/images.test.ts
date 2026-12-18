@@ -685,6 +685,52 @@ run("production lookups without a matching image stay on the placeholder", () =>
   assert.equal(matchCatalogModel("DAF TRUCKS", "UNKNOWN"), null);
 });
 
+run("ID3 without a dot resolves to catalogue ID.3", () => {
+  assert.equal(matchCatalogModel("VOLKSWAGEN", "ID3 1ST EDITION"), "ID.3");
+  assert.equal(matchCatalogModel("VOLKSWAGEN", "ID.3 LIFE"), "ID.3");
+  assert.equal(
+    resolveVehicleImage({
+      make: "VOLKSWAGEN",
+      model: "ID3 1ST EDITION",
+      year: 2021,
+      firstRegistrationDate: "2021-02-24",
+      fuelType: "Electric",
+    }).filename,
+    "volkswagen-id-3-mk1-2020-2026.webp",
+  );
+});
+
+run("DVLA category hints select van or motorcycle families without inventing car bodies", () => {
+  const bike = resolveVehicleImage({
+    make: "YAMAHA",
+    model: "MT 125 ABS",
+    year: 2018,
+    firstRegistrationDate: "2018-03-06",
+    vehicleType: "motorcycle",
+    wheelplan: "2 WHEEL",
+  });
+  assert.equal(bike.filename, "yamaha-mt-125-2014-2019.webp");
+
+  const van = resolveVehicleImage({
+    make: "FORD",
+    model: "TRANSIT",
+    year: 2018,
+    firstRegistrationDate: "2018-02-14",
+    vehicleType: "van",
+  });
+  assert.equal(van.filename, "ford-transit-mk8-2014-2019.webp");
+
+  // M1 / rigid axle alone must not invent hatchback vs saloon.
+  const car = resolveVehicleImage({
+    make: "VOLKSWAGEN",
+    model: "CC",
+    year: 2014,
+    firstRegistrationDate: "2014-12-18",
+    wheelplan: "2 AXLE RIGID BODY",
+  });
+  assert.equal(car.filename, "volkswagen-cc-2012-2017.webp");
+});
+
 run("MG bare numbers and MG MOTOR UK make", () => {
   assert.equal(
     resolveVehicleImage({ make: "MG", model: "3", year: 2020 }).src,

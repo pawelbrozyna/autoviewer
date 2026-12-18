@@ -1,4 +1,5 @@
 import type { VehicleDetails, TaxStatus } from "@/types/vehicle";
+import { mapTaxStatus } from "@/lib/vehicle/dvla-fields";
 import { normalizeRegistration } from "@/lib/vehicle/registration";
 
 const DEFAULT_URL =
@@ -37,14 +38,7 @@ export class DvlaApiError extends Error {
   }
 }
 
-function mapTaxStatus(raw?: string): TaxStatus {
-  const value = (raw ?? "").toLowerCase();
-  if (value.includes("sorn")) return { status: "SORN", dueDate: null };
-  if (value.includes("taxed")) return { status: "Taxed" };
-  if (value.includes("untaxed") || value.includes("not taxed"))
-    return { status: "Untaxed" };
-  return { status: "Unknown" };
-}
+export { mapTaxStatus } from "@/lib/vehicle/dvla-fields";
 
 export function mapDvlaToDetails(data: DvlaVehicleResponse): {
   details: VehicleDetails;

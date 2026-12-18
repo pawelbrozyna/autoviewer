@@ -252,6 +252,9 @@ const STRICT_MODEL_ALIASES: Record<
     // Passat CC (2008-2012) before bare CC (2012-2017).
     { pattern: /^passat cc\b/, model: "Passat CC" },
     { pattern: /^cc\b/, model: "CC" },
+    // DVSA often omits the dot: ID3 / ID4. Compact "id3" is only 3 chars, so alias.
+    { pattern: /^id\.?\s*3\b/, model: "ID.3" },
+    { pattern: /^id\.?\s*4\b/, model: "ID.4" },
     { pattern: /^id\s*buzz\b.*\b(?:cargo|commerce|commercial)\b/, model: "ID. Buzz Cargo" },
     // No passenger ID. Buzz image: it stays on the placeholder.
     { pattern: /^id\s*buzz\b/, model: "ID. Buzz" },
@@ -823,6 +826,16 @@ function openBodyStyles(text: string): string[] {
 }
 
 function normalizeBodyHints(input: VehicleImageInput): string[] {
+  // vehicleType may already be a safe DVLA category hint (van/motorcycle/scooter).
+  const vehicleTypeKey = normalizeKey(input.vehicleType ?? "");
+  if (
+    vehicleTypeKey === "van" ||
+    vehicleTypeKey === "motorcycle" ||
+    vehicleTypeKey === "scooter"
+  ) {
+    return [vehicleTypeKey];
+  }
+
   const text = normalizeKey(
     [input.model, input.derivative, input.bodyType, input.vehicleType, input.wheelplan]
       .filter(Boolean)
@@ -832,7 +845,8 @@ function normalizeBodyHints(input: VehicleImageInput): string[] {
   const rules: Array<[string, RegExp]> = [
     ["van", /\b(van|cargo|commercial|panel van|minibus)\b/],
     ["pickup", /\b(pickup|pick up)\b/],
-    ["motorcycle", /\b(motorcycle|motorbike|bike)\b/],
+    // DVLA wheelplan "2 WHEEL" is a safe motorcycle category hint, not a car body.
+    ["motorcycle", /\b(motorcycle|motorbike|bike|2\s*wheel)\b/],
     ["scooter", /\b(scooter|moped)\b/],
     ["mpv", /\b(mpv|people carrier)\b/],
     ["estate", /\b(estate|touring|wagon|avant|tourer)\b/],

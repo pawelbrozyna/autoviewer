@@ -39,16 +39,17 @@ function dvsaOnly(): VehicleRecord {
   };
 }
 
-run("demo vehicle fills nine tiles in priority order, mileage ahead of year", () => {
+run("demo vehicle fills six tiles in priority order, mileage ahead of year", () => {
   const card = buildVehicleCardData(demo);
+  assert.equal(VEHICLE_CARD_MAX_STATS, 6);
   assert.equal(card.stats.length, VEHICLE_CARD_MAX_STATS);
   assert.deepEqual(
     card.stats.map((item) => item.key),
-    ["fuel", "engine", "transmission", "mileage", "firstRegistered", "co2", "euro", "mot", "tax"],
+    ["fuel", "engine", "transmission", "mileage", "firstRegistered", "co2"],
   );
   assert.deepEqual(
-    card.stats.map((item) => item.value).slice(0, 8),
-    ["Petrol", "1,242 cc", "Manual", "48,320 mi", "Mar 2019", "111 g/km", "Euro 6", "Valid"],
+    card.stats.map((item) => item.value),
+    ["Petrol", "1,242 cc", "Manual", "48,320 mi", "Mar 2019", "111 g/km"],
   );
 });
 
@@ -63,6 +64,25 @@ run("missing fields are omitted, never padded or inferred", () => {
     ["fuel", "engine", "mileage", "firstRegistered", "mot", "year"],
   );
   assert.ok(card.stats.every((item) => !/not available|unknown/i.test(item.value)));
+  assert.ok(card.stats.length <= VEHICLE_CARD_MAX_STATS);
+});
+
+run("zero CO2 is omitted on the card unless the fuel is zero-emission", () => {
+  const vehicle = dvsaOnly();
+  vehicle.details.co2Emissions = 0;
+  vehicle.summary.fuelType = "Petrol";
+  vehicle.details.fuelType = "Petrol";
+  assert.ok(!buildVehicleCardData(vehicle).stats.some((item) => item.key === "co2"));
+
+  vehicle.summary.fuelType = "Electric";
+  vehicle.details.fuelType = "Electric";
+  // Re-fill earlier slots so CO2 can still appear within the six-tile cap.
+  vehicle.summary.transmission = "Automatic";
+  vehicle.details.transmission = "Automatic";
+  vehicle.details.euroStatus = null;
+  const electric = buildVehicleCardData(vehicle);
+  const co2 = electric.stats.find((item) => item.key === "co2");
+  assert.equal(co2?.value, "0 g/km");
 });
 
 run("mileage keeps the unit recorded at the MOT and is omitted when absent", () => {

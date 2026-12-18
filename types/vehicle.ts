@@ -65,7 +65,13 @@ export interface VehicleDetails {
   fuelType?: string | null;
   engineCapacity?: number | null;
   yearOfManufacture?: number | null;
+  /** Original first registration month (YYYY-MM). */
   monthOfFirstRegistration?: string | null;
+  /**
+   * UK registration month when it differs from the original first registration
+   * (typical for grey imports that were registered abroad first).
+   */
+  ukRegistrationMonth?: string | null;
   co2Emissions?: number | null;
   euroStatus?: string | null;
   transmission?: string | null;

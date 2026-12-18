@@ -153,6 +153,10 @@ export function buildReportNotes(
           },
         ]
       : []),
+    {
+      badge: "ULEZ",
+      text: "ULEZ is not confirmed from Euro status alone. Check TfL for this vehicle.",
+    },
     ...vehicle.dataQuality.notes.slice(0, 2).map((note) => ({
       badge: "DATA NOTE",
       text: note,

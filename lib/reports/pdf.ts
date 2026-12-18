@@ -21,7 +21,12 @@ import {
 } from "@/lib/reports/pdf-limits";
 import { absoluteUrl } from "@/lib/seo/metadata";
 import { motDateLabel } from "@/lib/vehicle/mot-status";
+import { formatCo2Emissions } from "@/lib/vehicle/dvla-fields";
 import { statusLabel } from "@/lib/vehicle/missing-data";
+import {
+  dvlaSpecificationRows,
+  ulezFactValue,
+} from "@/lib/reports/dvla-spec-rows";
 import { checkedItems } from "@/lib/reports/checked-items";
 import {
   freeReportSummary,
@@ -1074,11 +1079,15 @@ export async function generateVehicleReportPdf(
     ],
     ["Engine size", summary.engineCapacity != null ? `${summary.engineCapacity.toLocaleString("en-GB")} cc` : "Not available"],
     ["Tax status", statusLabel(summary.tax.status)],
-    ["CO2 emissions", details.co2Emissions != null ? `${details.co2Emissions} g/km` : "Not available"],
+    [
+      "CO2 emissions",
+      formatCo2Emissions(details.co2Emissions, summary.fuelType || details.fuelType) ??
+        "Not available",
+    ],
     ["Tax due date", formatDate(summary.tax.dueDate)],
     ["Euro status", details.euroStatus ?? "Not available"],
     ["Overall score", vehicle.buyerScore?.score != null ? `${vehicle.buyerScore.score}/100` : "Not available"],
-    ["ULEZ status", "Not checked"],
+    ["ULEZ status", ulezFactValue(details.euroStatus)],
   ];
   const factIcons: ReportIconName[] = [
     "shield-check",
@@ -1726,7 +1735,7 @@ export async function generateVehicleReportPdf(
     ["Colour", details.colour],
     [
       "Engine",
-      details.engineCapacity != null
+      details.engineCapacity != null && details.engineCapacity > 0
         ? `${details.engineCapacity.toLocaleString("en-GB")} cc`
         : null,
     ],
@@ -1736,23 +1745,12 @@ export async function generateVehicleReportPdf(
       "Power",
       summary.powerBhp != null ? `${summary.powerBhp} bhp` : null,
     ],
-    [
-      "CO2",
-      details.co2Emissions != null
-        ? `${details.co2Emissions} g/km`
-        : null,
-    ],
-    ["Euro status", details.euroStatus],
     ["MOT test number", motRows[0]?.motTestNumber ?? null],
-    ["First registered", formatDate(details.monthOfFirstRegistration)],
-    ["Tax status", statusLabel(summary.tax.status)],
     [
       motDateLabel(summary.motStatus.status, "MOT expiry"),
       formatDate(summary.motStatus.expiryDate),
     ],
-    ["V5C issued", formatDate(details.dateOfLastV5CIssued)],
-    ["Wheelplan", details.wheelplan],
-    ["Type approval", details.typeApproval],
+    ...dvlaSpecificationRows(vehicle, formatDate),
   ].filter(
     (item): item is [string, string] =>
       typeof item[1] === "string" && item[1] !== "Not available",

@@ -17,6 +17,7 @@ import {
 import { reportVehicleTitle } from "@/lib/vehicle/report-title";
 import { motDateLabel } from "@/lib/vehicle/mot-status";
 import { DATA_NOT_AVAILABLE, statusLabel } from "@/lib/vehicle/missing-data";
+import { dvlaSpecificationRows } from "@/lib/reports/dvla-spec-rows";
 import {
   PAID_ADVISORY_LIMIT,
   PAID_MILEAGE_LIMIT,
@@ -720,17 +721,13 @@ export async function generateFullReportPdf(
     ["Colour", details.colour],
     [
       "Engine",
-      details.engineCapacity != null
+      details.engineCapacity != null && details.engineCapacity > 0
         ? `${details.engineCapacity.toLocaleString("en-GB")} cc`
         : null,
     ],
     ["Fuel", details.fuelType],
     ["Transmission", details.transmission],
     ["Power", summary.powerBhp != null ? `${summary.powerBhp} bhp` : null],
-    ["CO2", details.co2Emissions != null ? `${details.co2Emissions} g/km` : null],
-    ["Euro status", details.euroStatus],
-    ["First registered", formatDate(details.monthOfFirstRegistration)],
-    ["Tax status", statusLabel(summary.tax.status)],
     ["MOT status", statusLabel(summary.motStatus.status)],
     [
       motDateLabel(summary.motStatus.status, "MOT expiry"),
@@ -742,6 +739,7 @@ export async function generateFullReportPdf(
         ? `${summary.latestMileage.toLocaleString("en-GB")} miles`
         : null,
     ],
+    ...dvlaSpecificationRows(vehicle, formatDate),
   ].filter(
     (item): item is [string, string] =>
       typeof item[1] === "string" && item[1] !== "Not available",
