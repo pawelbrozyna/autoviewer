@@ -462,7 +462,6 @@ run("nearest-generation fallback never crosses into a different generation", () 
     ["BMW", "X1", 2008],
     ["BMW", "X5", 2010],
     ["MERCEDES-BENZ", "E 220", 1998],
-    ["FORD", "MONDEO", 1998],
     ["AUDI", "A4", 2003],
     ["CITROEN", "C3", 2025],
   ];
@@ -471,6 +470,17 @@ run("nearest-generation fallback never crosses into a different generation", () 
     assert.equal(result.match, "placeholder", `${make} ${model} ${year}`);
     assert.equal(result.src, null, `${make} ${model} ${year}`);
   }
+});
+
+run("used-market queue 51-71 fills former Mondeo and Cayman gaps", () => {
+  assert.equal(
+    resolveVehicleImage({ make: "FORD", model: "MONDEO", year: 1998 }).filename,
+    "ford-mondeo-mk2-hatchback-1996-2000.webp",
+  );
+  assert.equal(
+    resolveVehicleImage({ make: "PORSCHE", model: "718 CAYMAN", year: 2018 }).filename,
+    "porsche-cayman-718-coupe-2016-2024.webp",
+  );
 });
 
 run("former generation gaps resolve to their own new generation", () => {
@@ -649,7 +659,6 @@ run("distinct derivative models never fall through to the base model", () => {
     ["TOYOTA", "COROLLA CROSS", 2023],
     ["RENAULT", "MEGANE E-TECH", 2023],
     ["RENAULT", "SCENIC E-TECH", 2024],
-    ["FORD", "FOCUS C-MAX", 2005],
     ["VOLKSWAGEN", "GOLF PLUS", 2010],
     ["VOLKSWAGEN", "GOLF SV", 2016],
     ["TOYOTA", "PRIUS+", 2015],
@@ -663,6 +672,11 @@ run("distinct derivative models never fall through to the base model", () => {
     const result = resolveVehicleImage({ make, model, year });
     assert.equal(result.match, "placeholder", `${make} ${model}`);
   }
+  // DVSA Focus C-Max is the C-Max catalogue model, not Focus.
+  assert.equal(
+    resolveVehicleImage({ make: "FORD", model: "FOCUS C-MAX", year: 2005 }).filename,
+    "ford-c-max-mk1-original-mpv-2003-2006.webp",
+  );
   assert.equal(matchCatalogModel("Toyota", "COROLLA"), "Corolla");
   assert.equal(matchCatalogModel("Volkswagen", "GOLF GTI"), "Golf");
   assert.equal(matchCatalogModel("BMW", "220I"), "2 Series");
@@ -1153,6 +1167,7 @@ run("959-1008 older generations resolve from DVSA-style names", () => {
     ["MERCEDES-BENZ", "E220 CDI AVANTGARDE", "2006-06", "mercedes-benz-e-class-w211-2002-2009.webp"],
     ["MINI", "COOPER", "2004-06", "mini-hatch-r50-2001-2006.webp"],
     ["VAUXHALL", "ZAFIRA DESIGN 16V", "2003-06", "vauxhall-zafira-a-1999-2005.webp"],
+    ["FORD", "MONDEO ZETEC", "2001-06", "ford-mondeo-mk3-original-saloon-2000-2003.webp"],
     ["FORD", "MONDEO ZETEC", "2004-06", "ford-mondeo-mk3-2000-2007.webp"],
     ["MERCEDES-BENZ", "SPRINTER 313 CDI MWB", "2004-06", "mercedes-benz-sprinter-t1n-2000-2006.webp"],
     ["FIAT", "DUCATO 35 MULTIJET LWB", "2010-06", "fiat-ducato-x250-2006-2014.webp"],
@@ -1163,7 +1178,8 @@ run("959-1008 older generations resolve from DVSA-style names", () => {
     ["NISSAN", "NAVARA ACENTA DCI 4X4 D/C", "2010-06", "nissan-navara-d40-2005-2015.webp"],
     ["MITSUBISHI", "L200 WARRIOR DI-D 4X4", "2010-06", "mitsubishi-l200-series-4-2006-2015.webp"],
     ["VOLKSWAGEN", "PASSAT SE TDI", "2002-06", "volkswagen-passat-b5-1997-2005.webp"],
-    ["FORD", "KA STYLE", "2004-06", "ford-ka-mk1-1996-2008.webp"],
+    ["FORD", "KA STYLE", "2000-06", "ford-ka-mk1-1996-2008.webp"],
+    ["FORD", "KA STYLE", "2004-06", "ford-ka-mk1-facelift-hatchback-2002-2008.webp"],
     ["TOYOTA", "PRIUS T SPIRIT VVT-I", "2007-06", "toyota-prius-xw20-2004-2009.webp"],
     ["BMW", "X1 XDRIVE20D SE", "2012-06", "bmw-x1-e84-2009-2015.webp"],
     ["MERCEDES-BENZ", "VITO 111 CDI LONG", "2007-06", "mercedes-benz-vito-w639-2003-2010.webp"],
@@ -1275,6 +1291,8 @@ const FILENAMES_WITH_NARROWED_RANGES = new Set([
   "nissan-elgrand-e52-2011-2026.webp",
   "jaguar-xkr-x100-1996-2005.webp",
   "isuzu-trooper-mk2-1992-2005.webp",
+  // Filename keeps 2000; catalogue starts in 2003 so the early Mk3 face can match.
+  "ford-mondeo-mk3-2000-2007.webp",
 ]);
 /** LFB specialist bodies keep the year(s) then a body-role suffix after them. */
 const FILENAMES_WITH_SPECIALIST_BODY_SUFFIX = new Set([

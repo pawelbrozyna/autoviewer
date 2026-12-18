@@ -1,0 +1,1312 @@
+﻿{
+  "audit": "dvla-live-integration",
+  "dvlaKeyConfigured": true,
+  "dvlaUrlHost": "driver-vehicle-licensing.api.gov.uk",
+  "caseCount": 10
+}
+{
+  "reg": "OV64RYA",
+  "label": "modern car (VW CC)",
+  "ms": 1671,
+  "dvlaOk": true,
+  "dvsaOk": true,
+  "dvlaErr": null,
+  "dvsaErr": null,
+  "dvlaRaw": {
+    "registrationNumber": "OV64RYA",
+    "taxStatus": "Taxed",
+    "taxDueDate": "2027-10-01",
+    "motStatus": "Valid",
+    "motExpiryDate": "2027-05-25",
+    "make": "VOLKSWAGEN",
+    "yearOfManufacture": 2014,
+    "engineCapacity": 1968,
+    "co2Emissions": 133,
+    "fuelType": "DIESEL",
+    "markedForExport": false,
+    "colour": "GREY",
+    "typeApproval": "M1",
+    "wheelplan": "2 AXLE RIGID BODY",
+    "revenueWeight": 2110,
+    "dateOfLastV5CIssued": "2022-11-17",
+    "euroStatus": null,
+    "realDrivingEmissions": null,
+    "monthOfFirstRegistration": "2014-12"
+  },
+  "dvsaRaw": {
+    "make": "VOLKSWAGEN",
+    "model": "CC",
+    "primaryColour": "Grey",
+    "fuelType": "Diesel",
+    "engineSize": "1968",
+    "manufactureDate": "2014-12-18",
+    "registrationDate": "2014-12-18",
+    "firstUsedDate": "2014-12-18",
+    "motTestDueDate": null,
+    "hasOutstandingRecall": "Unknown",
+    "motTestCount": 10
+  },
+  "comparisons": {
+    "make": {
+      "dvla": "VOLKSWAGEN",
+      "dvsa": "VOLKSWAGEN",
+      "result": "match"
+    },
+    "model": {
+      "dvla": "(empty from DVLA)",
+      "dvsa": "CC",
+      "result": "differ"
+    },
+    "colour": {
+      "dvla": "GREY",
+      "dvsa": "Grey",
+      "result": "match"
+    },
+    "fuelType": {
+      "dvla": "DIESEL",
+      "dvsa": "Diesel",
+      "result": "match"
+    },
+    "engine": {
+      "dvla": 1968,
+      "dvsa": "1968",
+      "result": "match"
+    },
+    "year": {
+      "dvla": 2014,
+      "dvsa": "2014-12-18",
+      "result": "differ"
+    },
+    "firstReg": {
+      "dvla": "2014-12",
+      "dvsa": "2014-12-18",
+      "result": "differ"
+    }
+  },
+  "mappedTax": {
+    "status": "Taxed",
+    "dueDate": "2027-10-01",
+    "markedForExport": false
+  },
+  "mappedMotExpiry": "2027-05-25",
+  "mappedMotStatusRaw": "Valid",
+  "merged": {
+    "sources": [
+      "DVLA",
+      "DVSA"
+    ],
+    "vehicle": "2014 Volkswagen CC",
+    "colour": "Grey",
+    "fuel": "Diesel",
+    "engineCc": 1968,
+    "firstRegistered": "2014-12",
+    "tax": {
+      "status": "Taxed",
+      "dueDate": "2027-10-01",
+      "markedForExport": false
+    },
+    "mot": {
+      "status": "Valid",
+      "expiryDate": "2027-05-25"
+    },
+    "co2": 133,
+    "euro": null,
+    "v5c": "2022-11-17",
+    "wheelplan": "2 AXLE RIGID BODY",
+    "typeApproval": "M1",
+    "revenueWeight": 2110,
+    "markedForExport": false,
+    "rde": null,
+    "motTests": 10,
+    "latestMileage": 70535,
+    "image": "/cars/volkswagen-cc-2012-2017.webp",
+    "imageReason": "Matched make, model and year to one catalogue generation.",
+    "cardWouldShow": {
+      "tax": "Taxed",
+      "mot": "Valid",
+      "co2": 133,
+      "euro": null,
+      "colour": "Grey",
+      "registered": "2014-12"
+    }
+  },
+  "imageProbe": {
+    "chosen": "/cars/volkswagen-cc-2012-2017.webp",
+    "confidence": "high",
+    "reason": "Matched make, model and year to one catalogue generation.",
+    "fallback": false,
+    "ambiguous": false,
+    "withWheelplan": "volkswagen-cc-2012-2017.webp",
+    "withoutWheelplan": "volkswagen-cc-2012-2017.webp"
+  }
+}
+{
+  "reg": "RWF342E",
+  "label": "classic (1967 Crown)",
+  "ms": 1082,
+  "dvlaOk": true,
+  "dvsaOk": true,
+  "dvlaErr": null,
+  "dvsaErr": null,
+  "dvlaRaw": {
+    "registrationNumber": "RWF342E",
+    "taxStatus": "Untaxed",
+    "taxDueDate": "2023-07-14",
+    "motStatus": "No results returned",
+    "motExpiryDate": null,
+    "make": "TOYOTA",
+    "yearOfManufacture": 1967,
+    "engineCapacity": 1897,
+    "co2Emissions": 0,
+    "fuelType": "PETROL",
+    "markedForExport": true,
+    "colour": "WHITE",
+    "typeApproval": null,
+    "wheelplan": "2 AXLE RIGID BODY",
+    "revenueWeight": 2150,
+    "dateOfLastV5CIssued": "2022-01-25",
+    "euroStatus": null,
+    "realDrivingEmissions": null,
+    "monthOfFirstRegistration": "2022-02"
+  },
+  "dvsaRaw": {
+    "make": "TOYOTA",
+    "model": "CROWN",
+    "primaryColour": "White",
+    "fuelType": "Petrol",
+    "engineSize": null,
+    "manufactureDate": "1967-12-31",
+    "registrationDate": "1967-12-31",
+    "firstUsedDate": null,
+    "motTestDueDate": null,
+    "hasOutstandingRecall": "Unknown",
+    "motTestCount": 0
+  },
+  "comparisons": {
+    "make": {
+      "dvla": "TOYOTA",
+      "dvsa": "TOYOTA",
+      "result": "match"
+    },
+    "model": {
+      "dvla": "(empty from DVLA)",
+      "dvsa": "CROWN",
+      "result": "differ"
+    },
+    "colour": {
+      "dvla": "WHITE",
+      "dvsa": "White",
+      "result": "match"
+    },
+    "fuelType": {
+      "dvla": "PETROL",
+      "dvsa": "Petrol",
+      "result": "match"
+    },
+    "engine": {
+      "dvla": 1897,
+      "dvsa": null,
+      "result": "dvsa-only"
+    },
+    "year": {
+      "dvla": 1967,
+      "dvsa": "1967-12-31",
+      "result": "differ"
+    },
+    "firstReg": {
+      "dvla": "2022-02",
+      "dvsa": "1967-12-31",
+      "result": "differ"
+    }
+  },
+  "mappedTax": {
+    "status": "Taxed",
+    "dueDate": "2023-07-14",
+    "markedForExport": true
+  },
+  "mappedMotExpiry": null,
+  "mappedMotStatusRaw": "No results returned",
+  "merged": {
+    "sources": [
+      "DVLA",
+      "DVSA"
+    ],
+    "vehicle": "1967 Toyota Crown",
+    "colour": "White",
+    "fuel": "Petrol",
+    "engineCc": 1897,
+    "firstRegistered": "2022-02",
+    "tax": {
+      "status": "Taxed",
+      "dueDate": "2023-07-14",
+      "markedForExport": true
+    },
+    "mot": {
+      "status": "Unknown",
+      "expiryDate": null
+    },
+    "co2": 0,
+    "euro": null,
+    "v5c": "2022-01-25",
+    "wheelplan": "2 AXLE RIGID BODY",
+    "typeApproval": null,
+    "revenueWeight": 2150,
+    "markedForExport": true,
+    "rde": null,
+    "motTests": 0,
+    "latestMileage": null,
+    "image": "/cars/toyota-crown-s50-1967-1970.webp",
+    "imageReason": "Matched make, model and year to one catalogue generation.",
+    "cardWouldShow": {
+      "tax": "Taxed",
+      "mot": "Unknown",
+      "co2": 0,
+      "euro": null,
+      "colour": "White",
+      "registered": "2022-02"
+    }
+  },
+  "imageProbe": {
+    "chosen": "/cars/toyota-crown-s50-1967-1970.webp",
+    "confidence": "high",
+    "reason": "Matched make, model and year to one catalogue generation.",
+    "fallback": false,
+    "ambiguous": false,
+    "withWheelplan": "toyota-crown-s50-1967-1970.webp",
+    "withoutWheelplan": "toyota-crown-s50-1967-1970.webp"
+  }
+}
+{
+  "reg": "BA69UCC",
+  "label": "imported (2020 Crown S220)",
+  "ms": 1101,
+  "dvlaOk": true,
+  "dvsaOk": true,
+  "dvlaErr": null,
+  "dvsaErr": null,
+  "dvlaRaw": {
+    "registrationNumber": "BA69UCC",
+    "taxStatus": "Taxed",
+    "taxDueDate": "2027-08-01",
+    "motStatus": "Valid",
+    "motExpiryDate": "2027-05-18",
+    "make": "TOYOTA",
+    "yearOfManufacture": 2020,
+    "engineCapacity": 2496,
+    "co2Emissions": 0,
+    "fuelType": "HYBRID ELECTRIC",
+    "markedForExport": false,
+    "colour": "BLACK",
+    "typeApproval": null,
+    "wheelplan": "2 AXLE RIGID BODY",
+    "revenueWeight": 2035,
+    "dateOfLastV5CIssued": "2026-07-30",
+    "euroStatus": "EURO 6",
+    "realDrivingEmissions": null,
+    "monthOfFirstRegistration": "2020-02"
+  },
+  "dvsaRaw": {
+    "make": "TOYOTA",
+    "model": "CROWN",
+    "primaryColour": "Black",
+    "fuelType": "Hybrid Electric (Clean)",
+    "engineSize": "2487",
+    "manufactureDate": "2020-02-01",
+    "registrationDate": "2020-02-01",
+    "firstUsedDate": "2020-02-01",
+    "motTestDueDate": null,
+    "hasOutstandingRecall": "Unknown",
+    "motTestCount": 2
+  },
+  "comparisons": {
+    "make": {
+      "dvla": "TOYOTA",
+      "dvsa": "TOYOTA",
+      "result": "match"
+    },
+    "model": {
+      "dvla": "(empty from DVLA)",
+      "dvsa": "CROWN",
+      "result": "differ"
+    },
+    "colour": {
+      "dvla": "BLACK",
+      "dvsa": "Black",
+      "result": "match"
+    },
+    "fuelType": {
+      "dvla": "HYBRID ELECTRIC",
+      "dvsa": "Hybrid Electric (Clean)",
+      "result": "differ"
+    },
+    "engine": {
+      "dvla": 2496,
+      "dvsa": "2487",
+      "result": "differ"
+    },
+    "year": {
+      "dvla": 2020,
+      "dvsa": "2020-02-01",
+      "result": "differ"
+    },
+    "firstReg": {
+      "dvla": "2020-02",
+      "dvsa": "2020-02-01",
+      "result": "differ"
+    }
+  },
+  "mappedTax": {
+    "status": "Taxed",
+    "dueDate": "2027-08-01",
+    "markedForExport": false
+  },
+  "mappedMotExpiry": "2027-05-18",
+  "mappedMotStatusRaw": "Valid",
+  "merged": {
+    "sources": [
+      "DVLA",
+      "DVSA"
+    ],
+    "vehicle": "2020 Toyota Crown",
+    "colour": "Black",
+    "fuel": "Hybrid Electric (Clean)",
+    "engineCc": 2487,
+    "firstRegistered": "2020-02",
+    "tax": {
+      "status": "Taxed",
+      "dueDate": "2027-08-01",
+      "markedForExport": false
+    },
+    "mot": {
+      "status": "Valid",
+      "expiryDate": "2027-05-18"
+    },
+    "co2": 0,
+    "euro": "EURO 6",
+    "v5c": "2026-07-30",
+    "wheelplan": "2 AXLE RIGID BODY",
+    "typeApproval": null,
+    "revenueWeight": 2035,
+    "markedForExport": false,
+    "rde": null,
+    "motTests": 2,
+    "latestMileage": 12502,
+    "image": "/cars/toyota-crown-s220-2019-2021.webp",
+    "imageReason": "Matched make, model and year to one catalogue generation.",
+    "cardWouldShow": {
+      "tax": "Taxed",
+      "mot": "Valid",
+      "co2": 0,
+      "euro": "EURO 6",
+      "colour": "Black",
+      "registered": "2020-02"
+    }
+  },
+  "imageProbe": {
+    "chosen": "/cars/toyota-crown-s220-2019-2021.webp",
+    "confidence": "high",
+    "reason": "Matched make, model and year to one catalogue generation.",
+    "fallback": false,
+    "ambiguous": false,
+    "withWheelplan": "toyota-crown-s220-2019-2021.webp",
+    "withoutWheelplan": "toyota-crown-s220-2019-2021.webp"
+  }
+}
+{
+  "reg": "YM67HHV",
+  "label": "van (Ford Transit)",
+  "ms": 2059,
+  "dvlaOk": true,
+  "dvsaOk": true,
+  "dvlaErr": null,
+  "dvsaErr": null,
+  "dvlaRaw": {
+    "registrationNumber": "YM67HHV",
+    "taxStatus": "Taxed",
+    "taxDueDate": "2027-08-01",
+    "motStatus": "Valid",
+    "motExpiryDate": "2027-03-11",
+    "make": "FORD",
+    "yearOfManufacture": 2018,
+    "engineCapacity": 1995,
+    "co2Emissions": 163,
+    "fuelType": "DIESEL",
+    "markedForExport": false,
+    "colour": "WHITE",
+    "typeApproval": "N1",
+    "wheelplan": "2 AXLE RIGID BODY",
+    "revenueWeight": 3140,
+    "dateOfLastV5CIssued": "2025-08-11",
+    "euroStatus": null,
+    "realDrivingEmissions": null,
+    "monthOfFirstRegistration": "2018-02"
+  },
+  "dvsaRaw": {
+    "make": "FORD",
+    "model": "TRANSIT",
+    "primaryColour": "White",
+    "fuelType": "Diesel",
+    "engineSize": "1995",
+    "manufactureDate": "2018-02-14",
+    "registrationDate": "2018-02-14",
+    "firstUsedDate": "2018-02-14",
+    "motTestDueDate": null,
+    "hasOutstandingRecall": "Unknown",
+    "motTestCount": 10
+  },
+  "comparisons": {
+    "make": {
+      "dvla": "FORD",
+      "dvsa": "FORD",
+      "result": "match"
+    },
+    "model": {
+      "dvla": "(empty from DVLA)",
+      "dvsa": "TRANSIT",
+      "result": "differ"
+    },
+    "colour": {
+      "dvla": "WHITE",
+      "dvsa": "White",
+      "result": "match"
+    },
+    "fuelType": {
+      "dvla": "DIESEL",
+      "dvsa": "Diesel",
+      "result": "match"
+    },
+    "engine": {
+      "dvla": 1995,
+      "dvsa": "1995",
+      "result": "match"
+    },
+    "year": {
+      "dvla": 2018,
+      "dvsa": "2018-02-14",
+      "result": "differ"
+    },
+    "firstReg": {
+      "dvla": "2018-02",
+      "dvsa": "2018-02-14",
+      "result": "differ"
+    }
+  },
+  "mappedTax": {
+    "status": "Taxed",
+    "dueDate": "2027-08-01",
+    "markedForExport": false
+  },
+  "mappedMotExpiry": "2027-03-11",
+  "mappedMotStatusRaw": "Valid",
+  "merged": {
+    "sources": [
+      "DVLA",
+      "DVSA"
+    ],
+    "vehicle": "2018 Ford Transit",
+    "colour": "White",
+    "fuel": "Diesel",
+    "engineCc": 1995,
+    "firstRegistered": "2018-02",
+    "tax": {
+      "status": "Taxed",
+      "dueDate": "2027-08-01",
+      "markedForExport": false
+    },
+    "mot": {
+      "status": "Valid",
+      "expiryDate": "2027-03-11"
+    },
+    "co2": 163,
+    "euro": null,
+    "v5c": "2025-08-11",
+    "wheelplan": "2 AXLE RIGID BODY",
+    "typeApproval": "N1",
+    "revenueWeight": 3140,
+    "markedForExport": false,
+    "rde": null,
+    "motTests": 10,
+    "latestMileage": 45278,
+    "image": "/cars/ford-transit-mk8-2014-2019.webp",
+    "imageReason": "Matched make, model and year to one catalogue generation.",
+    "cardWouldShow": {
+      "tax": "Taxed",
+      "mot": "Valid",
+      "co2": 163,
+      "euro": null,
+      "colour": "White",
+      "registered": "2018-02"
+    }
+  },
+  "imageProbe": {
+    "chosen": "/cars/ford-transit-mk8-2014-2019.webp",
+    "confidence": "high",
+    "reason": "Matched make, model and year to one catalogue generation.",
+    "fallback": false,
+    "ambiguous": false,
+    "withWheelplan": "ford-transit-mk8-2014-2019.webp",
+    "withoutWheelplan": "ford-transit-mk8-2014-2019.webp"
+  }
+}
+{
+  "reg": "WU18VLY",
+  "label": "motorcycle (Yamaha MT-125)",
+  "ms": 1409,
+  "dvlaOk": true,
+  "dvsaOk": true,
+  "dvlaErr": null,
+  "dvsaErr": null,
+  "dvlaRaw": {
+    "registrationNumber": "WU18VLY",
+    "taxStatus": "Untaxed",
+    "taxDueDate": "2026-12-01",
+    "motStatus": "Not valid",
+    "motExpiryDate": "2026-12-12",
+    "make": "YAMAHA",
+    "yearOfManufacture": 2018,
+    "engineCapacity": 124,
+    "co2Emissions": 0,
+    "fuelType": "PETROL",
+    "markedForExport": false,
+    "colour": "GREY",
+    "typeApproval": "L3",
+    "wheelplan": "2 WHEEL",
+    "revenueWeight": null,
+    "dateOfLastV5CIssued": "2025-12-29",
+    "euroStatus": null,
+    "realDrivingEmissions": null,
+    "monthOfFirstRegistration": "2018-03"
+  },
+  "dvsaRaw": {
+    "make": "YAMAHA",
+    "model": "MT 125 ABS",
+    "primaryColour": "Grey",
+    "fuelType": "Petrol",
+    "engineSize": "124",
+    "manufactureDate": "2018-03-06",
+    "registrationDate": "2018-03-06",
+    "firstUsedDate": "2018-03-06",
+    "motTestDueDate": null,
+    "hasOutstandingRecall": "Unknown",
+    "motTestCount": 6
+  },
+  "comparisons": {
+    "make": {
+      "dvla": "YAMAHA",
+      "dvsa": "YAMAHA",
+      "result": "match"
+    },
+    "model": {
+      "dvla": "(empty from DVLA)",
+      "dvsa": "MT 125 ABS",
+      "result": "differ"
+    },
+    "colour": {
+      "dvla": "GREY",
+      "dvsa": "Grey",
+      "result": "match"
+    },
+    "fuelType": {
+      "dvla": "PETROL",
+      "dvsa": "Petrol",
+      "result": "match"
+    },
+    "engine": {
+      "dvla": 124,
+      "dvsa": "124",
+      "result": "match"
+    },
+    "year": {
+      "dvla": 2018,
+      "dvsa": "2018-03-06",
+      "result": "differ"
+    },
+    "firstReg": {
+      "dvla": "2018-03",
+      "dvsa": "2018-03-06",
+      "result": "differ"
+    }
+  },
+  "mappedTax": {
+    "status": "Taxed",
+    "dueDate": "2026-12-01",
+    "markedForExport": false
+  },
+  "mappedMotExpiry": "2026-12-12",
+  "mappedMotStatusRaw": "Not valid",
+  "merged": {
+    "sources": [
+      "DVLA",
+      "DVSA"
+    ],
+    "vehicle": "2018 Yamaha MT 125 Abs",
+    "colour": "Grey",
+    "fuel": "Petrol",
+    "engineCc": 124,
+    "firstRegistered": "2018-03",
+    "tax": {
+      "status": "Taxed",
+      "dueDate": "2026-12-01",
+      "markedForExport": false
+    },
+    "mot": {
+      "status": "Valid",
+      "expiryDate": "2026-12-12"
+    },
+    "co2": 0,
+    "euro": null,
+    "v5c": "2025-12-29",
+    "wheelplan": "2 WHEEL",
+    "typeApproval": "L3",
+    "revenueWeight": null,
+    "markedForExport": false,
+    "rde": null,
+    "motTests": 6,
+    "latestMileage": 12520,
+    "image": "/cars/yamaha-mt-125-2014-2019.webp",
+    "imageReason": "Matched make, model and year to one catalogue generation.",
+    "cardWouldShow": {
+      "tax": "Taxed",
+      "mot": "Valid",
+      "co2": 0,
+      "euro": null,
+      "colour": "Grey",
+      "registered": "2018-03"
+    }
+  },
+  "imageProbe": {
+    "chosen": "/cars/yamaha-mt-125-2014-2019.webp",
+    "confidence": "high",
+    "reason": "Matched make, model and year to one catalogue generation.",
+    "fallback": false,
+    "ambiguous": false,
+    "withWheelplan": "yamaha-mt-125-2014-2019.webp",
+    "withoutWheelplan": "yamaha-mt-125-2014-2019.webp"
+  }
+}
+{
+  "reg": "PN06YSE",
+  "label": "previously DVSA-miss / no MOT",
+  "ms": 650,
+  "dvlaOk": false,
+  "dvsaOk": false,
+  "dvlaErr": {
+    "name": "DvlaApiError",
+    "code": "NOT_FOUND",
+    "status": 404,
+    "message": "Vehicle not found"
+  },
+  "dvsaErr": {
+    "name": "DvsaApiError",
+    "code": "NOT_FOUND",
+    "status": 404,
+    "message": "No MOT record found for PN06YSE"
+  },
+  "dvlaRaw": null,
+  "dvsaRaw": null,
+  "comparisons": {
+    "make": {
+      "dvla": null,
+      "dvsa": null,
+      "result": "both-null"
+    },
+    "model": {
+      "dvla": "(empty from DVLA)",
+      "dvsa": null,
+      "result": "dvsa-only"
+    },
+    "colour": {
+      "dvla": null,
+      "dvsa": null,
+      "result": "both-null"
+    },
+    "fuelType": {
+      "dvla": null,
+      "dvsa": null,
+      "result": "both-null"
+    },
+    "engine": {
+      "dvla": null,
+      "dvsa": null,
+      "result": "both-null"
+    },
+    "year": {
+      "dvla": null,
+      "dvsa": null,
+      "result": "both-null"
+    },
+    "firstReg": {
+      "dvla": null,
+      "dvsa": null,
+      "result": "both-null"
+    }
+  },
+  "mappedTax": null,
+  "mappedMotExpiry": null,
+  "mappedMotStatusRaw": null,
+  "merged": {
+    "error": {
+      "code": "NOT_FOUND",
+      "message": "We couldn't find that registration."
+    }
+  },
+  "imageProbe": null
+}
+{
+  "reg": "EF70SNK",
+  "label": "electric (VW ID.3)",
+  "ms": 1281,
+  "dvlaOk": true,
+  "dvsaOk": true,
+  "dvlaErr": null,
+  "dvsaErr": null,
+  "dvlaRaw": {
+    "registrationNumber": "EF70SNK",
+    "taxStatus": "Taxed",
+    "taxDueDate": "2027-01-01",
+    "motStatus": "Valid",
+    "motExpiryDate": "2027-02-28",
+    "make": "VOLKSWAGEN",
+    "yearOfManufacture": 2021,
+    "engineCapacity": 0,
+    "co2Emissions": 0,
+    "fuelType": "ELECTRICITY",
+    "markedForExport": false,
+    "colour": "WHITE",
+    "typeApproval": "M1",
+    "wheelplan": "2 AXLE RIGID BODY",
+    "revenueWeight": 2260,
+    "dateOfLastV5CIssued": "2023-04-13",
+    "euroStatus": null,
+    "realDrivingEmissions": null,
+    "monthOfFirstRegistration": "2021-02"
+  },
+  "dvsaRaw": {
+    "make": "VOLKSWAGEN",
+    "model": "ID3 1ST EDITION",
+    "primaryColour": "White",
+    "fuelType": "Electric",
+    "engineSize": null,
+    "manufactureDate": "2021-02-24",
+    "registrationDate": "2021-02-24",
+    "firstUsedDate": "2021-02-24",
+    "motTestDueDate": null,
+    "hasOutstandingRecall": "Unknown",
+    "motTestCount": 3
+  },
+  "comparisons": {
+    "make": {
+      "dvla": "VOLKSWAGEN",
+      "dvsa": "VOLKSWAGEN",
+      "result": "match"
+    },
+    "model": {
+      "dvla": "(empty from DVLA)",
+      "dvsa": "ID3 1ST EDITION",
+      "result": "differ"
+    },
+    "colour": {
+      "dvla": "WHITE",
+      "dvsa": "White",
+      "result": "match"
+    },
+    "fuelType": {
+      "dvla": "ELECTRICITY",
+      "dvsa": "Electric",
+      "result": "differ"
+    },
+    "engine": {
+      "dvla": 0,
+      "dvsa": null,
+      "result": "dvsa-only"
+    },
+    "year": {
+      "dvla": 2021,
+      "dvsa": "2021-02-24",
+      "result": "differ"
+    },
+    "firstReg": {
+      "dvla": "2021-02",
+      "dvsa": "2021-02-24",
+      "result": "differ"
+    }
+  },
+  "mappedTax": {
+    "status": "Taxed",
+    "dueDate": "2027-01-01",
+    "markedForExport": false
+  },
+  "mappedMotExpiry": "2027-02-28",
+  "mappedMotStatusRaw": "Valid",
+  "merged": {
+    "sources": [
+      "DVLA",
+      "DVSA"
+    ],
+    "vehicle": "2021 Volkswagen ID3 1ST Edition",
+    "colour": "White",
+    "fuel": "Electric",
+    "engineCc": 0,
+    "firstRegistered": "2021-02",
+    "tax": {
+      "status": "Taxed",
+      "dueDate": "2027-01-01",
+      "markedForExport": false
+    },
+    "mot": {
+      "status": "Valid",
+      "expiryDate": "2027-02-28"
+    },
+    "co2": 0,
+    "euro": null,
+    "v5c": "2023-04-13",
+    "wheelplan": "2 AXLE RIGID BODY",
+    "typeApproval": "M1",
+    "revenueWeight": 2260,
+    "markedForExport": false,
+    "rde": null,
+    "motTests": 3,
+    "latestMileage": 38567,
+    "image": null,
+    "imageReason": "No catalogue model matched Volkswagen ID3 1ST Edition",
+    "cardWouldShow": {
+      "tax": "Taxed",
+      "mot": "Valid",
+      "co2": 0,
+      "euro": null,
+      "colour": "White",
+      "registered": "2021-02"
+    }
+  },
+  "imageProbe": {
+    "chosen": null,
+    "confidence": "low",
+    "reason": "No catalogue model matched Volkswagen ID3 1ST Edition",
+    "fallback": true,
+    "ambiguous": false,
+    "withWheelplan": null,
+    "withoutWheelplan": null
+  }
+}
+{
+  "reg": "EY76NXH",
+  "label": "truck (production DAF candidate)",
+  "ms": 1029,
+  "dvlaOk": true,
+  "dvsaOk": true,
+  "dvlaErr": null,
+  "dvsaErr": null,
+  "dvlaRaw": {
+    "registrationNumber": "EY76NXH",
+    "taxStatus": "Taxed",
+    "taxDueDate": "2027-09-01",
+    "motStatus": "No details held by DVLA",
+    "motExpiryDate": null,
+    "make": "DAF TRUCKS",
+    "yearOfManufacture": 2026,
+    "engineCapacity": 6690,
+    "co2Emissions": 0,
+    "fuelType": "DIESEL",
+    "markedForExport": false,
+    "colour": "RED",
+    "typeApproval": "N3",
+    "wheelplan": "2 AXLE RIGID BODY",
+    "revenueWeight": 18000,
+    "dateOfLastV5CIssued": "2026-09-01",
+    "euroStatus": "EURO VI E",
+    "realDrivingEmissions": null,
+    "monthOfFirstRegistration": "2026-09"
+  },
+  "dvsaRaw": {
+    "make": "DAF TRUCKS",
+    "model": "UNKNOWN",
+    "primaryColour": "Red",
+    "fuelType": "Diesel",
+    "engineSize": null,
+    "manufactureDate": "2026-09-01",
+    "registrationDate": "2026-09-01",
+    "firstUsedDate": null,
+    "motTestDueDate": null,
+    "hasOutstandingRecall": "Unknown",
+    "motTestCount": 0
+  },
+  "comparisons": {
+    "make": {
+      "dvla": "DAF TRUCKS",
+      "dvsa": "DAF TRUCKS",
+      "result": "match"
+    },
+    "model": {
+      "dvla": "(empty from DVLA)",
+      "dvsa": "UNKNOWN",
+      "result": "differ"
+    },
+    "colour": {
+      "dvla": "RED",
+      "dvsa": "Red",
+      "result": "match"
+    },
+    "fuelType": {
+      "dvla": "DIESEL",
+      "dvsa": "Diesel",
+      "result": "match"
+    },
+    "engine": {
+      "dvla": 6690,
+      "dvsa": null,
+      "result": "dvsa-only"
+    },
+    "year": {
+      "dvla": 2026,
+      "dvsa": "2026-09-01",
+      "result": "differ"
+    },
+    "firstReg": {
+      "dvla": "2026-09",
+      "dvsa": "2026-09-01",
+      "result": "differ"
+    }
+  },
+  "mappedTax": {
+    "status": "Taxed",
+    "dueDate": "2027-09-01",
+    "markedForExport": false
+  },
+  "mappedMotExpiry": null,
+  "mappedMotStatusRaw": "No details held by DVLA",
+  "merged": {
+    "sources": [
+      "DVLA",
+      "DVSA"
+    ],
+    "vehicle": "2026 Daf Trucks Vehicle",
+    "colour": "Red",
+    "fuel": "Diesel",
+    "engineCc": 6690,
+    "firstRegistered": "2026-09",
+    "tax": {
+      "status": "Taxed",
+      "dueDate": "2027-09-01",
+      "markedForExport": false
+    },
+    "mot": {
+      "status": "Valid",
+      "expiryDate": null
+    },
+    "co2": 0,
+    "euro": "EURO VI E",
+    "v5c": "2026-09-01",
+    "wheelplan": "2 AXLE RIGID BODY",
+    "typeApproval": "N3",
+    "revenueWeight": 18000,
+    "markedForExport": false,
+    "rde": null,
+    "motTests": 0,
+    "latestMileage": null,
+    "image": null,
+    "imageReason": "No catalogue model matched Daf Trucks Vehicle",
+    "cardWouldShow": {
+      "tax": "Taxed",
+      "mot": "Valid",
+      "co2": 0,
+      "euro": "EURO VI E",
+      "colour": "Red",
+      "registered": "2026-09"
+    }
+  },
+  "imageProbe": {
+    "chosen": null,
+    "confidence": "low",
+    "reason": "No catalogue model matched Daf Trucks Vehicle",
+    "fallback": true,
+    "ambiguous": false,
+    "withWheelplan": null,
+    "withoutWheelplan": null
+  }
+}
+{
+  "reg": "AY70RYH",
+  "label": "commercial (production Econic candidate)",
+  "ms": 1508,
+  "dvlaOk": true,
+  "dvsaOk": true,
+  "dvlaErr": null,
+  "dvsaErr": null,
+  "dvlaRaw": {
+    "registrationNumber": "AY70RYH",
+    "taxStatus": "Taxed",
+    "taxDueDate": "2027-12-01",
+    "motStatus": "No details held by DVLA",
+    "motExpiryDate": null,
+    "make": "MERCEDES-BENZ",
+    "yearOfManufacture": 2020,
+    "engineCapacity": 7698,
+    "co2Emissions": 0,
+    "fuelType": "DIESEL",
+    "markedForExport": false,
+    "colour": "BLUE",
+    "typeApproval": "N3",
+    "wheelplan": "3 AXLE RIGID BODY",
+    "revenueWeight": 26000,
+    "dateOfLastV5CIssued": "2020-11-26",
+    "euroStatus": "EURO VI",
+    "realDrivingEmissions": null,
+    "monthOfFirstRegistration": "2020-11"
+  },
+  "dvsaRaw": {
+    "make": "MERCEDES",
+    "model": "ECONIC",
+    "primaryColour": "Blue",
+    "fuelType": "Diesel",
+    "engineSize": "7698",
+    "manufactureDate": "2020-11-26",
+    "registrationDate": "2020-11-26",
+    "firstUsedDate": "2020-11-26",
+    "motTestDueDate": null,
+    "hasOutstandingRecall": "Unknown",
+    "motTestCount": 6
+  },
+  "comparisons": {
+    "make": {
+      "dvla": "MERCEDES-BENZ",
+      "dvsa": "MERCEDES",
+      "result": "differ"
+    },
+    "model": {
+      "dvla": "(empty from DVLA)",
+      "dvsa": "ECONIC",
+      "result": "differ"
+    },
+    "colour": {
+      "dvla": "BLUE",
+      "dvsa": "Blue",
+      "result": "match"
+    },
+    "fuelType": {
+      "dvla": "DIESEL",
+      "dvsa": "Diesel",
+      "result": "match"
+    },
+    "engine": {
+      "dvla": 7698,
+      "dvsa": "7698",
+      "result": "match"
+    },
+    "year": {
+      "dvla": 2020,
+      "dvsa": "2020-11-26",
+      "result": "differ"
+    },
+    "firstReg": {
+      "dvla": "2020-11",
+      "dvsa": "2020-11-26",
+      "result": "differ"
+    }
+  },
+  "mappedTax": {
+    "status": "Taxed",
+    "dueDate": "2027-12-01",
+    "markedForExport": false
+  },
+  "mappedMotExpiry": null,
+  "mappedMotStatusRaw": "No details held by DVLA",
+  "merged": {
+    "sources": [
+      "DVLA",
+      "DVSA"
+    ],
+    "vehicle": "2020 Mercedes Econic",
+    "colour": "Blue",
+    "fuel": "Diesel",
+    "engineCc": 7698,
+    "firstRegistered": "2020-11",
+    "tax": {
+      "status": "Taxed",
+      "dueDate": "2027-12-01",
+      "markedForExport": false
+    },
+    "mot": {
+      "status": "Valid",
+      "expiryDate": "2027-09-30"
+    },
+    "co2": 0,
+    "euro": "EURO VI",
+    "v5c": "2020-11-26",
+    "wheelplan": "3 AXLE RIGID BODY",
+    "typeApproval": "N3",
+    "revenueWeight": 26000,
+    "markedForExport": false,
+    "rde": null,
+    "motTests": 6,
+    "latestMileage": 623696,
+    "image": null,
+    "imageReason": "No catalogue model matched Mercedes Econic",
+    "cardWouldShow": {
+      "tax": "Taxed",
+      "mot": "Valid",
+      "co2": 0,
+      "euro": "EURO VI",
+      "colour": "Blue",
+      "registered": "2020-11"
+    }
+  },
+  "imageProbe": {
+    "chosen": null,
+    "confidence": "low",
+    "reason": "No catalogue model matched Mercedes Econic",
+    "fallback": true,
+    "ambiguous": false,
+    "withWheelplan": null,
+    "withoutWheelplan": null
+  }
+}
+{
+  "reg": "XGZ6333",
+  "label": "modern BMW (production 220i candidate)",
+  "ms": 1464,
+  "dvlaOk": true,
+  "dvsaOk": true,
+  "dvlaErr": null,
+  "dvsaErr": null,
+  "dvlaRaw": {
+    "registrationNumber": "XGZ6333",
+    "taxStatus": "Taxed",
+    "taxDueDate": "2027-06-01",
+    "motStatus": "Valid",
+    "motExpiryDate": "2027-08-31",
+    "make": "BMW",
+    "yearOfManufacture": 2022,
+    "engineCapacity": 1998,
+    "co2Emissions": 148,
+    "fuelType": "PETROL",
+    "markedForExport": false,
+    "colour": "WHITE",
+    "typeApproval": "M1",
+    "wheelplan": "2 AXLE RIGID BODY",
+    "revenueWeight": null,
+    "dateOfLastV5CIssued": "2025-05-16",
+    "euroStatus": "EURO 6 AP",
+    "realDrivingEmissions": "2",
+    "monthOfFirstRegistration": "2022-08"
+  },
+  "dvsaRaw": {
+    "make": "BMW",
+    "model": "220I M SPORT AUTO",
+    "primaryColour": "White",
+    "fuelType": "Petrol",
+    "engineSize": "1998",
+    "manufactureDate": "2022-08-27",
+    "registrationDate": "2022-08-27",
+    "firstUsedDate": "2022-08-27",
+    "motTestDueDate": null,
+    "hasOutstandingRecall": "No",
+    "motTestCount": 3
+  },
+  "comparisons": {
+    "make": {
+      "dvla": "BMW",
+      "dvsa": "BMW",
+      "result": "match"
+    },
+    "model": {
+      "dvla": "(empty from DVLA)",
+      "dvsa": "220I M SPORT AUTO",
+      "result": "differ"
+    },
+    "colour": {
+      "dvla": "WHITE",
+      "dvsa": "White",
+      "result": "match"
+    },
+    "fuelType": {
+      "dvla": "PETROL",
+      "dvsa": "Petrol",
+      "result": "match"
+    },
+    "engine": {
+      "dvla": 1998,
+      "dvsa": "1998",
+      "result": "match"
+    },
+    "year": {
+      "dvla": 2022,
+      "dvsa": "2022-08-27",
+      "result": "differ"
+    },
+    "firstReg": {
+      "dvla": "2022-08",
+      "dvsa": "2022-08-27",
+      "result": "differ"
+    }
+  },
+  "mappedTax": {
+    "status": "Taxed",
+    "dueDate": "2027-06-01",
+    "markedForExport": false
+  },
+  "mappedMotExpiry": "2027-08-31",
+  "mappedMotStatusRaw": "Valid",
+  "merged": {
+    "sources": [
+      "DVLA",
+      "DVSA"
+    ],
+    "vehicle": "2022 BMW 220I M Sport Auto",
+    "colour": "White",
+    "fuel": "Petrol",
+    "engineCc": 1998,
+    "firstRegistered": "2022-08",
+    "tax": {
+      "status": "Taxed",
+      "dueDate": "2027-06-01",
+      "markedForExport": false
+    },
+    "mot": {
+      "status": "Valid",
+      "expiryDate": "2027-08-31"
+    },
+    "co2": 148,
+    "euro": "EURO 6 AP",
+    "v5c": "2025-05-16",
+    "wheelplan": "2 AXLE RIGID BODY",
+    "typeApproval": "M1",
+    "revenueWeight": null,
+    "markedForExport": false,
+    "rde": "2",
+    "motTests": 3,
+    "latestMileage": 39084,
+    "image": null,
+    "imageReason": "No catalogue image covers this year within the same generation; a different generation would be misleading.",
+    "cardWouldShow": {
+      "tax": "Taxed",
+      "mot": "Valid",
+      "co2": 148,
+      "euro": "EURO 6 AP",
+      "colour": "White",
+      "registered": "2022-08"
+    }
+  },
+  "imageProbe": {
+    "chosen": null,
+    "confidence": "low",
+    "reason": "No catalogue image covers this year within the same generation; a different generation would be misleading.",
+    "fallback": true,
+    "ambiguous": false,
+    "withWheelplan": null,
+    "withoutWheelplan": null
+  }
+}
+
+SUMMARY
+{
+  "total": 10,
+  "dvlaOk": 9,
+  "dvsaOk": 9,
+  "mergedOk": 9,
+  "sourcesDvlaDvsa": 9,
+  "taxKnown": 9,
+  "co2Present": 9,
+  "euroPresent": 4,
+  "v5cPresent": 9,
+  "wheelplanChangedImage": 0
+}

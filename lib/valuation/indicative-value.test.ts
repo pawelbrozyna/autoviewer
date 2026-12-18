@@ -26,7 +26,7 @@ run("ordinary cars get one midpoint", () => {
     { make: "Suzuki", model: "Swift 1.2 Dualjet SZ5", year: 2019, mileage: 48320, fuelType: "Petrol" },
     { nowYear },
   );
-  assert.deepEqual(value, { amountGbp: 8100 });
+  assert.deepEqual(value, { amountGbp: 6400 });
 });
 
 run("a newer premium SUV prices above an older supermini", () => {
@@ -61,26 +61,33 @@ run("buses, fleets and rare exotics have no number", () => {
 });
 
 run("an identified model without its own class row still gets the ordinary guide", () => {
-  assert.equal(price({ make: "Kia", model: "Proceed GT", year: 2020, mileage: 35000 }), 10500);
+  assert.equal(price({ make: "Kia", model: "Proceed GT", year: 2020, mileage: 35000 }), 8900);
 });
 
 run("passenger cars keep the current guide", () => {
-  assert.equal(price({ make: "Ford", model: "Fiesta", year: 2018, mileage: 40000 }), 7400);
-  assert.equal(price({ make: "BMW", model: "320d", year: 2018, mileage: 60000 }), 15000);
-  assert.equal(price({ make: "Volvo", model: "XC60", year: 2019, mileage: 50000 }), 21500);
+  assert.equal(price({ make: "Ford", model: "Fiesta", year: 2018, mileage: 40000 }), 6000);
+  assert.equal(price({ make: "BMW", model: "320d", year: 2018, mileage: 60000 }), 12700);
+  assert.equal(price({ make: "Volvo", model: "XC60", year: 2019, mileage: 50000 }), 17800);
   assert.equal(
     price({ make: "Mercedes-Benz", model: "GLC 220 d AMG Line", year: 2022, mileage: 42150 }),
-    30300,
+    23900,
+  );
+});
+
+run("2021 CX-5 sits near late-2026 UK used medians", () => {
+  assert.equal(
+    price({ make: "Mazda", model: "CX-5 Sport", year: 2021, mileage: 24566, fuelType: "Petrol" }),
+    15500,
   );
 });
 
 run("supported vans keep the current guide", () => {
   assert.equal(
     price({ make: "Ford", model: "Transit Custom 300", year: 2019, mileage: 60000, fuelType: "Diesel" }),
-    10600,
+    9800,
   );
-  assert.equal(price({ make: "Mercedes-Benz", model: "Sprinter", year: 2019, mileage: 40000 }), 10900);
-  assert.equal(price({ make: "Renault", model: "Trafic", year: 2018, mileage: 70000 }), 9400);
+  assert.equal(price({ make: "Mercedes-Benz", model: "Sprinter", year: 2019, mileage: 40000 }), 10600);
+  assert.equal(price({ make: "Renault", model: "Trafic", year: 2018, mileage: 70000 }), 8600);
 });
 
 run("trucks, buses, specialist and agricultural vehicles are not priced", () => {

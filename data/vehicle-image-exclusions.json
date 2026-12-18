@@ -2,12 +2,36 @@
   "role": "Intentionally unregistered files kept in public/cars. Each file remains because it repeats a registered picture, or because stored DVSA responses do not state the body, derivative or facelift that would select it.",
   "exclusions": [
     {
+      "filename": "audi-a3-8l-facelift-hatchback-2000-2003.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
+      "filename": "audi-a3-8l-hatchback-1996-2000.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
+      "filename": "audi-a4-b5-facelift-saloon-1999-2001.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
+      "filename": "audi-a4-b5-saloon-1995-1998.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
+      "filename": "audi-a4-b6-saloon-2001-2004.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
       "filename": "bmw-z3-e36-7-roadster-1995-2002.webp",
       "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
     },
     {
       "filename": "bmw-z3-e36-8-coupe-1998-2002.webp",
       "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "bmw-z4-e89-roadster-2009-2016.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
     },
     {
       "filename": "daihatsu-copen-l880-l881-roadster-2002-2012.webp",
@@ -102,6 +126,10 @@
       "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
     },
     {
+      "filename": "honda-nsx-na1-coupe-1990-2005.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
       "filename": "isuzu-trooper-ubs-mk1-lwb-suv-five-door-1984-1991.webp",
       "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
     },
@@ -120,6 +148,22 @@
     {
       "filename": "isuzu-trooper-ubs-mk2-original-swb-suv-three-door-1992-1998.webp",
       "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "jaguar-xj-x308-saloon-1997-2003.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
+      "filename": "jaguar-xj-x350-saloon-2003-2007.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
+      "filename": "jaguar-xj-x351-saloon-2010-2019.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
+      "filename": "jaguar-xj-x358-saloon-2007-2009.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
     },
     {
       "filename": "jaguar-xkr-x100-convertible-1998-2004.webp",
@@ -142,6 +186,18 @@
       "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
     },
     {
+      "filename": "lotus-elise-s3-roadster-2011-2021.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
+      "filename": "lotus-exige-s2-coupe-2004-2011.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
+      "filename": "lotus-exige-s3-coupe-2012-2021.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
       "filename": "mazda-bongo-friendee-1995-2005.webp",
       "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
     },
@@ -162,8 +218,16 @@
       "reason": "Overlaps the catalogued long-wheelbase G-Class. The short body cannot be selected on its own."
     },
     {
+      "filename": "mg-mgf-roadster-1995-2002.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
       "filename": "mg-tf-tf-modern-roadster-2002-2011.webp",
       "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
+    },
+    {
+      "filename": "mg-zr-hatchback-2001-2005.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
     },
     {
       "filename": "mg-zs-x20-facelift-saloon-2004-2005.webp",
@@ -202,12 +266,60 @@
       "reason": "Autech 260RS overlaps the Series 2 Stagea. It is a special edition, not a separate selectable generation."
     },
     {
+      "filename": "peugeot-307-original-hatchback-2001-2005.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
+      "filename": "porsche-cayman-981-coupe-2013-2016.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
       "filename": "rover-45-hh-r-facelift-saloon-2004-2005.webp",
       "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
     },
     {
       "filename": "rover-45-hh-r-original-saloon-1999-2004.webp",
       "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "seat-ibiza-6j-original-hatchback-2008-2012.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
+      "filename": "seat-ibiza-6k2-hatchback-1999-2002.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
+      "filename": "seat-ibiza-6l-hatchback-2002-2008.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
+      "filename": "seat-leon-1m-hatchback-1999-2005.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
+      "filename": "skoda-octavia-1u-facelift-hatchback-2000-2004.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
+      "filename": "skoda-octavia-1u-hatchback-1998-2000.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
+      "filename": "skoda-octavia-1z-hatchback-2004-2008.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
+      "filename": "smart-fortwo-450-facelift-hatchback-2003-2006.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
+      "filename": "smart-fortwo-450-hatchback-1998-2002.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
+      "filename": "smart-fortwo-451-hatchback-2007-2014.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
     },
     {
       "filename": "subaru-legacy-gt-b4-be-b4-saloon-1998-2003.webp",
@@ -250,8 +362,20 @@
       "reason": "Duplicate of a generation already in the catalogue. Registering it would overlap that row."
     },
     {
+      "filename": "tvr-tuscan-coupe-2000-2006.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
+      "filename": "vauxhall-astra-f-facelift-hatchback-1994-1998.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
       "filename": "vauxhall-astra-f-uk-mk3-saloon-1991-1998.webp",
       "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "vauxhall-corsa-b-facelift-hatchback-1997-2000.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
     },
     {
       "filename": "vauxhall-omega-b-facelift-estate-1999-2003.webp",
@@ -276,6 +400,18 @@
     {
       "filename": "vauxhall-vectra-c-saloon-2002-2005.webp",
       "reason": "Extra body of the same model and years. The matcher cannot choose it, so the primary silhouette is the one that is registered."
+    },
+    {
+      "filename": "volvo-v70-mk1-p80-estate-1996-2000.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
+      "filename": "volvo-v70-mk2-p2-estate-2000-2004.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
+    },
+    {
+      "filename": "volvo-v70-mk2-p2-facelift-estate-2004-2007.webp",
+      "reason": "Approved used-market expansion queue item still awaiting catalogue registration (queue rows 17-50)."
     }
   ]
 }

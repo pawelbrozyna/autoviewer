@@ -2,9 +2,9 @@
 
 Audit date: 16 December 2026. Existing uncatalogued files were registered on 16 December 2026. No new images were generated.
 
-Current catalogue: 1,329 records after rows 1-16. 69 files remain excluded in data/vehicle-image-exclusions.json. The audit table below still describes the 16 December registration, before the later body-style rows.
+Current catalogue: 1,350 records after rows 1-16 and 51-71. 103 files remain excluded in data/vehicle-image-exclusions.json (including approved queue rows 17-50 awaiting registration). The audit table below still describes the 16 December registration, before the later body-style rows.
 
-Registration: 1,129 catalogue rows became 1,271. 142 files were added. 111 files stayed on disk at that point and were listed in data/vehicle-image-exclusions.json. Rows 1-16 were registered on 17 December 2026 as catalogue priorities 1314-1329. Those 16 WebP files are in public/cars and must not be generated again. The other 149 rows are still the generation queue, because those WebP files do not exist. Six rows were added on 17 December 2026 from production lookups. No image files were generated for them.
+Registration: 1,129 catalogue rows became 1,271. 142 files were added. 111 files stayed on disk at that point and were listed in data/vehicle-image-exclusions.json. Rows 1-16 were registered on 17 December 2026 as catalogue priorities 1314-1329. Rows 51-71 were registered on 18 December 2026 as catalogue priorities 1330-1350. Those WebP files are in public/cars and must not be generated again. Rows 17-50 are on disk and excluded until registered. Rows 72-165 remain the generation queue where files are still missing. Six rows were added on 17 December 2026 from production lookups. No image files were generated for them.
 
 ## Catalogue check
 
@@ -114,7 +114,7 @@ XK8 X100 is already catalogue priority 770. Do not treat the XKR files as a miss
 
 ## Generation queue
 
-149 illustrations still to generate. P1 27, P2 17, P3 105. Rows 1-16 are completed. Not padded toward 250. Rows 160-165 were added on 17 December 2026 and have no WebP yet.
+128 illustrations still to generate or finish registering. Rows 1-16 and 51-71 are completed. Rows 17-50 are on disk and excluded until registered. Not padded toward 250. Rows 160-165 were added on 17 December 2026 and have no WebP yet.
 
 | # | Band | Make | Model | Generation | Body | Facelift | Years | Filename | Reason |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -168,27 +168,27 @@ XK8 X100 is already catalogue priority 770. Do not treat the XKR files as a miss
 | 48 | P2 | MG | MGF | MGF | roadster | Original | 1995-2002 | `mg-mgf-roadster-1995-2002.webp` | TF is already catalogued and is a different nose. DVSA model is MGF. |
 | 49 | P2 | MG | ZR | ZR | hatchback | Original | 2001-2005 | `mg-zr-hatchback-2001-2005.webp` | No ZR file. ZS and ZT files exist and must not stand in for it. |
 | 50 | P2 | Porsche | Cayman | 981 | coupe | Original | 2013-2016 | `porsche-cayman-981-coupe-2013-2016.webp` | 987.1 and 987.2 files exist. 981 is the next body. |
-| 51 | P2 | Porsche | Cayman | 718 | coupe | Original | 2016-2024 | `porsche-cayman-718-coupe-2016-2024.webp` | Ten years of used Caymans have no image after 987. |
-| 52 | P2 | Toyota | MR2 | Mk3 W30 | roadster | Original | 2000-2007 | `toyota-mr2-mk3-w30-roadster-2000-2007.webp` | SW20 ends in 1999, so a 2000 roadster can currently be shown as the coupe. |
-| 53 | P2 | Alfa Romeo | 156 | 932 | saloon | Original | 1998-2002 | `alfa-romeo-156-saloon-1998-2002.webp` | No 156. GTV 916 must not be reused. |
-| 54 | P2 | Alfa Romeo | 156 | 932 | saloon | Facelift | 2003-2005 | `alfa-romeo-156-facelift-saloon-2003-2005.webp` | 2003 lamps and grille are a different front. |
-| 55 | P3 | Ford | Mondeo | Mk1 | hatchback | Original | 1993-1996 | `ford-mondeo-mk1-hatchback-1993-1996.webp` | Mondeo coverage starts at Mk3 in 2000. Mk1 was a core fleet car. |
-| 56 | P3 | Ford | Mondeo | Mk2 | hatchback | Original | 1996-2000 | `ford-mondeo-mk2-hatchback-1996-2000.webp` | 1996 oval Mondeo is not the Mk1 and not the Mk3. |
-| 57 | P3 | Ford | Mondeo | Mk3 | saloon | Original | 2000-2003 | `ford-mondeo-mk3-original-saloon-2000-2003.webp` | The registered 2000-2007 image is the 2003 face. This early front is selected only after that row starts in 2003. |
-| 58 | P3 | Ford | Galaxy | Mk1 | mpv | Original | 1995-2000 | `ford-galaxy-mk1-mpv-1995-2000.webp` | Galaxy coverage starts at Mk2 in 2006. |
-| 59 | P3 | Ford | Galaxy | Mk1 | mpv | Facelift | 2000-2006 | `ford-galaxy-mk1-facelift-mpv-2000-2006.webp` | 2000 nose. Same shell as the early Sharan, but this is the Ford. |
-| 60 | P3 | Ford | Fusion | Mk1 | mpv | Original | 2002-2005 | `ford-fusion-original-mpv-2002-2005.webp` | Only the 2005 facelift is catalogued. |
-| 61 | P3 | Ford | C-Max | Mk1 | mpv | Original | 2003-2006 | `ford-c-max-mk1-original-mpv-2003-2006.webp` | Catalogue starts at the 2007 facelift. |
-| 62 | P3 | Ford | Ka | Mk1 | hatchback | Facelift | 2002-2008 | `ford-ka-mk1-facelift-hatchback-2002-2008.webp` | The 1996-2008 row is one face. Later start year lets 2002-2008 use this nose. |
-| 63 | P3 | Peugeot | 206 | T1 | hatchback | Original | 1998-2002 | `peugeot-206-original-hatchback-1998-2002.webp` | Only the 2003 facelift is catalogued, so earlier 206s borrow it or go blank. |
-| 64 | P3 | Peugeot | 106 | S2 | hatchback | Facelift | 1996-2003 | `peugeot-106-facelift-hatchback-1996-2003.webp` | Registered image is the early black-bumper 106. Later start year covers the facelift years. |
-| 65 | P3 | Peugeot | 306 | N5 | hatchback | Facelift | 1997-2002 | `peugeot-306-facelift-hatchback-1997-2002.webp` | Registered 306 is one 1993-2002 image. This is the later nose. |
-| 66 | P3 | Peugeot | 406 | D8 | saloon | Original | 1995-2004 | `peugeot-406-d8-saloon-1995-2004.webp` | No 406. It was a normal UK saloon and estate through the late 1990s. |
-| 67 | P3 | Peugeot | 407 | 6D | saloon | Original | 2004-2010 | `peugeot-407-6d-saloon-2004-2010.webp` | No 407 between the missing 406 and the catalogued 508. |
-| 68 | P3 | Citroen | Saxo | S8 | hatchback | Original | 1996-1999 | `citroen-saxo-hatchback-1996-1999.webp` | No Saxo. It was a standard cheap used car. |
-| 69 | P3 | Citroen | Saxo | S8 | hatchback | Facelift | 1999-2003 | `citroen-saxo-facelift-hatchback-1999-2003.webp` | 1999 lamps and bumpers. Most surviving Saxos are this face. |
-| 70 | P3 | Citroen | C3 | Mk1 | hatchback | Original | 2002-2005 | `citroen-c3-mk1-original-hatchback-2002-2005.webp` | Catalogue C3 Mk1 starts at the 2005 facelift. |
-| 71 | P3 | Citroen | Berlingo | Mk1 | mpv | Original | 1996-2008 | `citroen-berlingo-mk1-multispace-mpv-1996-2008.webp` | Passenger Multispace. Later rows are vans or the 2018 MPV. |
+| 51 | P2 | Porsche | Cayman | 718 | coupe | Original | 2016-2024 | `porsche-cayman-718-coupe-2016-2024.webp` | Completed. Registered 18 December 2026, priority 1330. |
+| 52 | P2 | Toyota | MR2 | Mk3 W30 | roadster | Original | 2000-2007 | `toyota-mr2-mk3-w30-roadster-2000-2007.webp` | Completed. Registered 18 December 2026, priority 1331. |
+| 53 | P2 | Alfa Romeo | 156 | 932 | saloon | Original | 1998-2002 | `alfa-romeo-156-saloon-1998-2002.webp` | Completed. Registered 18 December 2026, priority 1332. |
+| 54 | P2 | Alfa Romeo | 156 | 932 | saloon | Facelift | 2003-2005 | `alfa-romeo-156-facelift-saloon-2003-2005.webp` | Completed. Registered 18 December 2026, priority 1333. |
+| 55 | P3 | Ford | Mondeo | Mk1 | hatchback | Original | 1993-1996 | `ford-mondeo-mk1-hatchback-1993-1996.webp` | Completed. Registered 18 December 2026, priority 1334. |
+| 56 | P3 | Ford | Mondeo | Mk2 | hatchback | Original | 1996-2000 | `ford-mondeo-mk2-hatchback-1996-2000.webp` | Completed. Registered 18 December 2026, priority 1335. |
+| 57 | P3 | Ford | Mondeo | Mk3 | saloon | Original | 2000-2003 | `ford-mondeo-mk3-original-saloon-2000-2003.webp` | Completed. Registered 18 December 2026, priority 1336. Existing Mk3 face starts in 2003. |
+| 58 | P3 | Ford | Galaxy | Mk1 | mpv | Original | 1995-2000 | `ford-galaxy-mk1-mpv-1995-2000.webp` | Completed. Registered 18 December 2026, priority 1337. |
+| 59 | P3 | Ford | Galaxy | Mk1 | mpv | Facelift | 2000-2006 | `ford-galaxy-mk1-facelift-mpv-2000-2006.webp` | Completed. Registered 18 December 2026, priority 1338. |
+| 60 | P3 | Ford | Fusion | Mk1 | mpv | Original | 2002-2005 | `ford-fusion-original-mpv-2002-2005.webp` | Completed. Registered 18 December 2026, priority 1339. |
+| 61 | P3 | Ford | C-Max | Mk1 | mpv | Original | 2003-2006 | `ford-c-max-mk1-original-mpv-2003-2006.webp` | Completed. Registered 18 December 2026, priority 1340. |
+| 62 | P3 | Ford | Ka | Mk1 | hatchback | Facelift | 2002-2008 | `ford-ka-mk1-facelift-hatchback-2002-2008.webp` | Completed. Registered 18 December 2026, priority 1341. |
+| 63 | P3 | Peugeot | 206 | T1 | hatchback | Original | 1998-2002 | `peugeot-206-original-hatchback-1998-2002.webp` | Completed. Registered 18 December 2026, priority 1342. |
+| 64 | P3 | Peugeot | 106 | S2 | hatchback | Facelift | 1996-2003 | `peugeot-106-facelift-hatchback-1996-2003.webp` | Completed. Registered 18 December 2026, priority 1343. |
+| 65 | P3 | Peugeot | 306 | N5 | hatchback | Facelift | 1997-2002 | `peugeot-306-facelift-hatchback-1997-2002.webp` | Completed. Registered 18 December 2026, priority 1344. |
+| 66 | P3 | Peugeot | 406 | D8 | saloon | Original | 1995-2004 | `peugeot-406-d8-saloon-1995-2004.webp` | Completed. Registered 18 December 2026, priority 1345. |
+| 67 | P3 | Peugeot | 407 | 6D | saloon | Original | 2004-2010 | `peugeot-407-6d-saloon-2004-2010.webp` | Completed. Registered 18 December 2026, priority 1346. |
+| 68 | P3 | Citroen | Saxo | S8 | hatchback | Original | 1996-1999 | `citroen-saxo-hatchback-1996-1999.webp` | Completed. Registered 18 December 2026, priority 1347. |
+| 69 | P3 | Citroen | Saxo | S8 | hatchback | Facelift | 1999-2003 | `citroen-saxo-facelift-hatchback-1999-2003.webp` | Completed. Registered 18 December 2026, priority 1348. |
+| 70 | P3 | Citroen | C3 | Mk1 | hatchback | Original | 2002-2005 | `citroen-c3-mk1-original-hatchback-2002-2005.webp` | Completed. Registered 18 December 2026, priority 1349. |
+| 71 | P3 | Citroen | Berlingo | Mk1 | mpv | Original | 1996-2008 | `citroen-berlingo-mk1-multispace-mpv-1996-2008.webp` | Completed. Registered 18 December 2026, priority 1350. |
 | 72 | P3 | Renault | Clio | II | hatchback | Facelift | 2001-2005 | `renault-clio-ii-facelift-hatchback-2001-2005.webp` | The 1998-2005 row hides the 2001 phase, which is a different front. |
 | 73 | P3 | Renault | Megane | I | hatchback | Original | 1996-1999 | `renault-megane-i-phase-1-hatchback-1996-1999.webp` | Megane coverage starts at Megane II in 2002. |
 | 74 | P3 | Renault | Megane | I | hatchback | Facelift | 1999-2002 | `renault-megane-i-phase-2-hatchback-1999-2002.webp` | Phase 2 nose. A 1996 car must not use it. |

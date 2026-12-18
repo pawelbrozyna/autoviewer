@@ -166,7 +166,8 @@ const STRICT_MODEL_ALIASES: Record<
   ],
   ford: [
     { pattern: /^grand c max\b/, model: "C-Max" },
-    { pattern: /^focus c max\b/, model: "Focus C-Max" },
+    // DVSA often labels early C-Max as Focus C-Max.
+    { pattern: /^focus c max\b/, model: "C-Max" },
     // Stated open-top Focus before the estate alias. Plain Focus stays the hatch.
     { pattern: /^focus\b.*\b(?:cc|cabriolet|cabrio|convertible)\b/, model: "Focus CC" },
     { pattern: /^focus\b.*\bestate\b/, model: "Focus Estate" },
@@ -371,6 +372,20 @@ const YEAR_MODEL_ALIASES: Record<
       toYear: 2018,
       model: "6 Series F12/F13",
     },
+  ],
+  citroen: [
+    // Mk1 Multispace shares the Berlingo catalogue row; Mk2 Multispace stays its own model.
+    {
+      pattern: /^berlingo multispace\b/,
+      fromYear: 1996,
+      toYear: 2007,
+      model: "Berlingo",
+    },
+  ],
+  porsche: [
+    // DVSA often leads with the 718 platform code.
+    { pattern: /^718\b.*\bcayman\b/, fromYear: 2016, toYear: 2024, model: "Cayman" },
+    { pattern: /^718\b(?!.*\bboxster\b)/, fromYear: 2016, toYear: 2024, model: "Cayman" },
   ],
 };
 

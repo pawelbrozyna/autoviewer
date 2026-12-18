@@ -1,8 +1,8 @@
 {
   "library": "AutoViewer vehicle image library v12",
-  "count": 1329,
+  "count": 1350,
   "format": "webp",
-  "selectionBasis": "Prioritised for UK used-vehicle and vehicle-parc relevance. Positions 1-300 cover common UK cars; 301-340 vans and light commercial vehicles; 341-370 motorcycles; 371-400 scooters; 401-450 pickups, larger/older commercial vans and van-based MPVs; 451-500 add high-priority UK used-car gaps, current EVs/hybrids and premium used models; 501-600 fill UK everyday-road gaps (2005-2020 hatchbacks, MPVs, budget family cars and small crossovers). 601-666 add current generations and facelifts of top sellers, new brands (BYD, Jaecoo, Omoda), London taxis, older common vans, used-car gaps and common UK buses. 667-678 fill real-lookup gaps and adjacent generations (Rifter, Partner Tepee, Fabia Mk1, Infiniti Q30, Smart #1, EQE saloon and SUV, Actros trucks, GB Kite Electroliner, BYD BD11 and B12). 679-689 add common London bus bodies (New Routemaster, Gemini 2 and 3, Enviro400 City, Enviro200 Mk1, MCV, StreetLite, MetroDecker EV, Enviro100EV, Enviro400EV). 690-746 add older UK cars (Jaguar X-Type, Saab 9-3, Citroen Xsara), Honda Stepwgn imports, Yadea scooters and common UK trucks (DAF, Scania, MAN, Volvo, Iveco, Renault Trucks, Mercedes-Benz Atego and Arocs). 747-873 add classic and modern-classic generations (British classics, older Ford, Vauxhall, Land Rover, VW, BMW, Mercedes-Benz and Porsche, French and Italian classics, Japanese modern classics). 874-881 add the Volkswagen Multivan T7, Porsche 911 996-992 and BMW 6 Series E63/E64, F06 Gran Coupe and 6 Series GT G32. 882-948 add luxury, supercar, JDM import and drift coverage (Rolls-Royce, Bentley, Aston Martin, Range Rover L322, Toyota, Lexus SC, Nissan, Mazda RX, Lamborghini, Ferrari, McLaren, Audi R8); 911, 916 and 917 share the images of 910, 915 and 913. 949-958 fill real-lookup gaps: Kia Sorento BL, XM, MQ4 and MQ4 facelift, Volkswagen Sharan Mk1 and Mk2, DAF XB, Volvo V50 and Suzuki Grand Vitara Mk1 and Mk2; 188 covers the whole Sorento UM 2015-2020 because the 2018 facelift looks almost the same. 959-1008 fill older and adjacent generations of common UK cars and vans found in real lookups (VW Transporter T5, Ford Transit Mk6, BMW E87/E60/E84/F15, Audi B7/C6/8R/8U/8J, Mercedes-Benz W169/W203/W211/W246/W167, Sprinter T1N, Vito W639, Discovery L319, Range Rover Sport L320, Astra G, Zafira A, Combo C, Vivaro A, Trafic II, Ducato X250, Dispatch II, Mondeo Mk3, Ka Mk1, Mustang S550, Jaguar XF X250/X260, Navara D40, L200 Series 4, Passat B5, Touran 1T3, Prius XW20, Yaris XP10, XC90 Mk1, V70 Mk3, MG ZS EV facelift, HR-V Mk3, CUPRA Leon, Santa Fe TM, Sportage KM, Tucson JM, Mazda6 GJ, MX-5 NC, 508 Mk1). 1009-1013 add street-test finds: Toyota Estima XR50, Dacia Spring facelift, Volkswagen ID. Buzz Cargo, Toyota Avensis T25 and Nissan Serena C26. pendingVehicles lists catalogued generations whose image is not generated yet; the matcher resolves them to the placeholder until each record moves into vehicles with its file. 1014-1072 add Sheffield Council visual families (minibuses, tippers, beavertails, Lutons, crew vans, plant and equipment). pendingVehicles 1073-1088 hold London Fire Brigade specialist-body families from the LFB Fleet List March 2025 audit (pumping appliances, FRU, CSU, DIM, FIU, HDU, hose layer, resilience/OSU, turntable ladders, AWD, Zepa, GP van and marked-red minibus); these are emergency-service body records and do not replace generic van/truck images. This is a practical image-bucket catalogue, not an exact sales ranking. 1100-1123 add AutoViewer audit-set classics and modern classics for Bongo, MG TF, Z3, Puma Mk1, Omega B, XKR, Copen, FTO, Trooper, Elgrand and Toyota Crown generations. 1124-1129 add Jaecoo 5/E5/8 and Omoda E5/7/9 Mk1 UK range coverage. 1130 onwards register existing uncatalogued illustrations for used and classic vehicles that were already drawn, one primary body per generation. Later registrations add a body or facelift only when the production year, an explicit body or derivative word, or electric fuel distinguishes it. Coupe, convertible, cabriolet and roadster stay separate. An unqualified model name keeps the body already registered for that generation. 1314-1329 register the first 16 used-market expansion images: Fiesta Mk3 and early Mk6, Escort Mk5 and Mk6, Polo 6N, 6N2 and 9N, Micra K11 and early K12, Punto 176 and 188, and Ibiza 6K.",
+  "selectionBasis": "Prioritised for UK used-vehicle and vehicle-parc relevance. Positions 1-300 cover common UK cars; 301-340 vans and light commercial vehicles; 341-370 motorcycles; 371-400 scooters; 401-450 pickups, larger/older commercial vans and van-based MPVs; 451-500 add high-priority UK used-car gaps, current EVs/hybrids and premium used models; 501-600 fill UK everyday-road gaps (2005-2020 hatchbacks, MPVs, budget family cars and small crossovers). 601-666 add current generations and facelifts of top sellers, new brands (BYD, Jaecoo, Omoda), London taxis, older common vans, used-car gaps and common UK buses. 667-678 fill real-lookup gaps and adjacent generations (Rifter, Partner Tepee, Fabia Mk1, Infiniti Q30, Smart #1, EQE saloon and SUV, Actros trucks, GB Kite Electroliner, BYD BD11 and B12). 679-689 add common London bus bodies (New Routemaster, Gemini 2 and 3, Enviro400 City, Enviro200 Mk1, MCV, StreetLite, MetroDecker EV, Enviro100EV, Enviro400EV). 690-746 add older UK cars (Jaguar X-Type, Saab 9-3, Citroen Xsara), Honda Stepwgn imports, Yadea scooters and common UK trucks (DAF, Scania, MAN, Volvo, Iveco, Renault Trucks, Mercedes-Benz Atego and Arocs). 747-873 add classic and modern-classic generations (British classics, older Ford, Vauxhall, Land Rover, VW, BMW, Mercedes-Benz and Porsche, French and Italian classics, Japanese modern classics). 874-881 add the Volkswagen Multivan T7, Porsche 911 996-992 and BMW 6 Series E63/E64, F06 Gran Coupe and 6 Series GT G32. 882-948 add luxury, supercar, JDM import and drift coverage (Rolls-Royce, Bentley, Aston Martin, Range Rover L322, Toyota, Lexus SC, Nissan, Mazda RX, Lamborghini, Ferrari, McLaren, Audi R8); 911, 916 and 917 share the images of 910, 915 and 913. 949-958 fill real-lookup gaps: Kia Sorento BL, XM, MQ4 and MQ4 facelift, Volkswagen Sharan Mk1 and Mk2, DAF XB, Volvo V50 and Suzuki Grand Vitara Mk1 and Mk2; 188 covers the whole Sorento UM 2015-2020 because the 2018 facelift looks almost the same. 959-1008 fill older and adjacent generations of common UK cars and vans found in real lookups (VW Transporter T5, Ford Transit Mk6, BMW E87/E60/E84/F15, Audi B7/C6/8R/8U/8J, Mercedes-Benz W169/W203/W211/W246/W167, Sprinter T1N, Vito W639, Discovery L319, Range Rover Sport L320, Astra G, Zafira A, Combo C, Vivaro A, Trafic II, Ducato X250, Dispatch II, Mondeo Mk3, Ka Mk1, Mustang S550, Jaguar XF X250/X260, Navara D40, L200 Series 4, Passat B5, Touran 1T3, Prius XW20, Yaris XP10, XC90 Mk1, V70 Mk3, MG ZS EV facelift, HR-V Mk3, CUPRA Leon, Santa Fe TM, Sportage KM, Tucson JM, Mazda6 GJ, MX-5 NC, 508 Mk1). 1009-1013 add street-test finds: Toyota Estima XR50, Dacia Spring facelift, Volkswagen ID. Buzz Cargo, Toyota Avensis T25 and Nissan Serena C26. pendingVehicles lists catalogued generations whose image is not generated yet; the matcher resolves them to the placeholder until each record moves into vehicles with its file. 1014-1072 add Sheffield Council visual families (minibuses, tippers, beavertails, Lutons, crew vans, plant and equipment). pendingVehicles 1073-1088 hold London Fire Brigade specialist-body families from the LFB Fleet List March 2025 audit (pumping appliances, FRU, CSU, DIM, FIU, HDU, hose layer, resilience/OSU, turntable ladders, AWD, Zepa, GP van and marked-red minibus); these are emergency-service body records and do not replace generic van/truck images. This is a practical image-bucket catalogue, not an exact sales ranking. 1100-1123 add AutoViewer audit-set classics and modern classics for Bongo, MG TF, Z3, Puma Mk1, Omega B, XKR, Copen, FTO, Trooper, Elgrand and Toyota Crown generations. 1124-1129 add Jaecoo 5/E5/8 and Omoda E5/7/9 Mk1 UK range coverage. 1130 onwards register existing uncatalogued illustrations for used and classic vehicles that were already drawn, one primary body per generation. Later registrations add a body or facelift only when the production year, an explicit body or derivative word, or electric fuel distinguishes it. Coupe, convertible, cabriolet and roadster stay separate. An unqualified model name keeps the body already registered for that generation. 1314-1329 register the first 16 used-market expansion images: Fiesta Mk3 and early Mk6, Escort Mk5 and Mk6, Polo 6N, 6N2 and 9N, Micra K11 and early K12, Punto 176 and 188, and Ibiza 6K. 1330-1350 register used-market queue items 51-71: Cayman 718, MR2 W30, Alfa 156, Mondeo Mk1-Mk3 original, Galaxy Mk1, Fusion and C-Max originals, Ka Mk1 facelift, Peugeot 206/106/306/406/407, Saxo, C3 Mk1 original and Berlingo Mk1 Multispace. The existing Mondeo Mk3 image starts in 2003 so the early Mk3 face can match 2000-2002.",
   "imageStandard": {
     "format": "webp",
     "size": "1000x750",
@@ -9757,8 +9757,8 @@
       "priority": 974,
       "make": "Ford",
       "model": "Mondeo",
-      "generation": "Mk3",
-      "yearFrom": 2000,
+      "generation": "Mk3 facelift",
+      "yearFrom": 2003,
       "yearTo": 2007,
       "bodyType": "hatchback-saloon-estate",
       "filename": "ford-mondeo-mk3-2000-2007.webp"
@@ -13312,6 +13312,216 @@
       "yearTo": 1999,
       "bodyType": "hatchback",
       "filename": "seat-ibiza-6k-hatchback-1993-1999.webp"
+    },
+    {
+      "priority": 1330,
+      "make": "Porsche",
+      "model": "Cayman",
+      "generation": "718",
+      "yearFrom": 2016,
+      "yearTo": 2024,
+      "bodyType": "coupe",
+      "filename": "porsche-cayman-718-coupe-2016-2024.webp"
+    },
+    {
+      "priority": 1331,
+      "make": "Toyota",
+      "model": "MR2",
+      "generation": "Mk3 W30",
+      "yearFrom": 2000,
+      "yearTo": 2007,
+      "bodyType": "roadster",
+      "filename": "toyota-mr2-mk3-w30-roadster-2000-2007.webp"
+    },
+    {
+      "priority": 1332,
+      "make": "Alfa Romeo",
+      "model": "156",
+      "generation": "932",
+      "yearFrom": 1998,
+      "yearTo": 2002,
+      "bodyType": "saloon",
+      "filename": "alfa-romeo-156-saloon-1998-2002.webp"
+    },
+    {
+      "priority": 1333,
+      "make": "Alfa Romeo",
+      "model": "156",
+      "generation": "932 facelift",
+      "yearFrom": 2003,
+      "yearTo": 2005,
+      "bodyType": "saloon",
+      "filename": "alfa-romeo-156-facelift-saloon-2003-2005.webp"
+    },
+    {
+      "priority": 1334,
+      "make": "Ford",
+      "model": "Mondeo",
+      "generation": "Mk1",
+      "yearFrom": 1993,
+      "yearTo": 1996,
+      "bodyType": "hatchback",
+      "filename": "ford-mondeo-mk1-hatchback-1993-1996.webp"
+    },
+    {
+      "priority": 1335,
+      "make": "Ford",
+      "model": "Mondeo",
+      "generation": "Mk2",
+      "yearFrom": 1996,
+      "yearTo": 2000,
+      "bodyType": "hatchback",
+      "filename": "ford-mondeo-mk2-hatchback-1996-2000.webp"
+    },
+    {
+      "priority": 1336,
+      "make": "Ford",
+      "model": "Mondeo",
+      "generation": "Mk3 original",
+      "yearFrom": 2000,
+      "yearTo": 2003,
+      "bodyType": "saloon",
+      "filename": "ford-mondeo-mk3-original-saloon-2000-2003.webp"
+    },
+    {
+      "priority": 1337,
+      "make": "Ford",
+      "model": "Galaxy",
+      "generation": "Mk1",
+      "yearFrom": 1995,
+      "yearTo": 2000,
+      "bodyType": "mpv",
+      "filename": "ford-galaxy-mk1-mpv-1995-2000.webp"
+    },
+    {
+      "priority": 1338,
+      "make": "Ford",
+      "model": "Galaxy",
+      "generation": "Mk1 facelift",
+      "yearFrom": 2000,
+      "yearTo": 2006,
+      "bodyType": "mpv",
+      "filename": "ford-galaxy-mk1-facelift-mpv-2000-2006.webp"
+    },
+    {
+      "priority": 1339,
+      "make": "Ford",
+      "model": "Fusion",
+      "generation": "original",
+      "yearFrom": 2002,
+      "yearTo": 2005,
+      "bodyType": "mpv",
+      "filename": "ford-fusion-original-mpv-2002-2005.webp"
+    },
+    {
+      "priority": 1340,
+      "make": "Ford",
+      "model": "C-Max",
+      "generation": "Mk1 original",
+      "yearFrom": 2003,
+      "yearTo": 2006,
+      "bodyType": "mpv",
+      "filename": "ford-c-max-mk1-original-mpv-2003-2006.webp"
+    },
+    {
+      "priority": 1341,
+      "make": "Ford",
+      "model": "Ka",
+      "generation": "Mk1 facelift",
+      "yearFrom": 2002,
+      "yearTo": 2008,
+      "bodyType": "hatchback",
+      "filename": "ford-ka-mk1-facelift-hatchback-2002-2008.webp"
+    },
+    {
+      "priority": 1342,
+      "make": "Peugeot",
+      "model": "206",
+      "generation": "Mk1",
+      "yearFrom": 1998,
+      "yearTo": 2002,
+      "bodyType": "hatchback",
+      "filename": "peugeot-206-original-hatchback-1998-2002.webp"
+    },
+    {
+      "priority": 1343,
+      "make": "Peugeot",
+      "model": "106",
+      "generation": "Mk1 facelift",
+      "yearFrom": 1996,
+      "yearTo": 2003,
+      "bodyType": "hatchback",
+      "filename": "peugeot-106-facelift-hatchback-1996-2003.webp"
+    },
+    {
+      "priority": 1344,
+      "make": "Peugeot",
+      "model": "306",
+      "generation": "Mk1 facelift",
+      "yearFrom": 1997,
+      "yearTo": 2002,
+      "bodyType": "hatchback",
+      "filename": "peugeot-306-facelift-hatchback-1997-2002.webp"
+    },
+    {
+      "priority": 1345,
+      "make": "Peugeot",
+      "model": "406",
+      "generation": "D8",
+      "yearFrom": 1995,
+      "yearTo": 2004,
+      "bodyType": "saloon",
+      "filename": "peugeot-406-d8-saloon-1995-2004.webp"
+    },
+    {
+      "priority": 1346,
+      "make": "Peugeot",
+      "model": "407",
+      "generation": "6D",
+      "yearFrom": 2004,
+      "yearTo": 2010,
+      "bodyType": "saloon",
+      "filename": "peugeot-407-6d-saloon-2004-2010.webp"
+    },
+    {
+      "priority": 1347,
+      "make": "Citroen",
+      "model": "Saxo",
+      "generation": "S8",
+      "yearFrom": 1996,
+      "yearTo": 1999,
+      "bodyType": "hatchback",
+      "filename": "citroen-saxo-hatchback-1996-1999.webp"
+    },
+    {
+      "priority": 1348,
+      "make": "Citroen",
+      "model": "Saxo",
+      "generation": "S8 facelift",
+      "yearFrom": 1999,
+      "yearTo": 2003,
+      "bodyType": "hatchback",
+      "filename": "citroen-saxo-facelift-hatchback-1999-2003.webp"
+    },
+    {
+      "priority": 1349,
+      "make": "Citroen",
+      "model": "C3",
+      "generation": "Mk1 original",
+      "yearFrom": 2002,
+      "yearTo": 2005,
+      "bodyType": "hatchback",
+      "filename": "citroen-c3-mk1-original-hatchback-2002-2005.webp"
+    },
+    {
+      "priority": 1350,
+      "make": "Citroen",
+      "model": "Berlingo",
+      "generation": "Mk1",
+      "yearFrom": 1996,
+      "yearTo": 2008,
+      "bodyType": "mpv",
+      "filename": "citroen-berlingo-mk1-multispace-mpv-1996-2008.webp"
     }
   ],
   "pendingVehicles": [],
